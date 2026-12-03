@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = "https://makhailya.github.io/"
 COMMON = (
-    "index.html", "404.html", "sitemap.xml",
+    "index.html", "404.html", "sitemap.xml", "google77f3108c0e058c36.html",
     "assets/fonts/OFL-Onest.txt", "assets/fonts/OFL-Unbounded.txt",
     "assets/fonts/onest-latin-cyrillic.woff2", "assets/fonts/unbounded-latin-cyrillic.woff2",
     "assets/images/favicon.svg",
