@@ -9,6 +9,8 @@ from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 ROOT = Path(sys.argv[1]).resolve()
+GOOGLE_VERIFICATION_FILE = "google77f3108c0e058c36.html"
+GOOGLE_VERIFICATION_CONTENT = "google-site-verification: google77f3108c0e058c36.html"
 
 
 class Page(HTMLParser):
@@ -49,7 +51,11 @@ def local_path(url, base):
 
 
 def check():
-    pages = {file: Page(file) for file in ROOT.rglob("*.html")}
+    verification_file = ROOT / GOOGLE_VERIFICATION_FILE
+    require(verification_file.is_file(), "Missing Google Search Console verification file")
+    require(verification_file.read_text(encoding="utf-8") == GOOGLE_VERIFICATION_CONTENT,
+            "Invalid Google Search Console verification file")
+    pages = {file: Page(file) for file in ROOT.rglob("*.html") if file != verification_file}
     index = ROOT / "index.html"
     base, = pages[index].attr("link", "href", rel="canonical")
     sitemap = ElementTree.parse(ROOT / "sitemap.xml")
