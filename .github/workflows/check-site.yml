@@ -1,0 +1,18 @@
+name: Check static site
+"on": [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          python3 scripts/package_site.py "$RUNNER_TEMP/public"
+          python3 scripts/check_site.py "$RUNNER_TEMP/public"
+      - run: |
+          python3 scripts/package_site.py "$RUNNER_TEMP/custom" --public-url https://service.example.net/
+          python3 scripts/check_site.py "$RUNNER_TEMP/custom"
+          test -f "$RUNNER_TEMP/custom/robots.txt"
