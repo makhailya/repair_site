@@ -22,7 +22,7 @@ MASSAGE = (
     "assets/images/social.jpg", "assets/images/social-selector.jpg",
     "assets/images/social-selector.svg", "assets/images/repair-devices.svg",
 )
-REPAIR = ("css/repair.css", "assets/images/social-repair.jpg")
+REPAIR = ("css/repair.css", "js/repair.js", "assets/images/social-repair.jpg")
 
 
 def https_base(value):

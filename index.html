@@ -19,11 +19,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://makhailya.github.io/repair_site/assets/images/social-repair.jpg">
   <meta name="twitter:image:alt" content="Ноутбук и смартфон. Ремонт и настройка техники — MAKHAILYA.">
-  <meta name="theme-color" content="#0B1220">
+  <meta name="theme-color" content="#080b13">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/onest-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/unbounded-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/repair.css">
+  <script defer src="js/repair.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,84 +59,193 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
-
   <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="wordmark" href="./" aria-label="MAKHAILYA — главная страница">MAKHAILYA<span class="wordmark__dot" aria-hidden="true">.</span></a>
-      <nav class="site-nav" aria-label="Основная навигация">
+    <div class="shell glass">
+      <a class="wordmark" href="./" aria-label="MAKHAILYA — главная"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18V6l7 7 7-7v12M8 18h.01m8 0h.01"/></svg></span><span>MAKHAILYA</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <a href="#services">Услуги</a>
         <a href="#diagnostics">Диагностика</a>
+        <a href="#area">О мастере</a>
         <a href="#contacts">Контакты</a>
+        <a class="site-nav__max" href="https://max.ru/u/f9LHodD0cOIB7mhF1W9egVANSVlksXalcjjn6Z7frRyfU5WS0oW3mKRy0R8" target="_blank" rel="noopener noreferrer">Написать в MAX</a>
       </nav>
+      <div class="header-actions">
+        <button class="icon-button motion-toggle" type="button" aria-label="Декоративная анимация" title="Включить или приостановить анимацию" aria-pressed="true" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="pause-icon" d="M9 6v12m6-12v12"/><path class="play-icon" d="m9 6 9 6-9 6Z"/></svg>
+        </button>
+        <a class="button button--nav" href="https://max.ru/u/f9LHodD0cOIB7mhF1W9egVANSVlksXalcjjn6Z7frRyfU5WS0oW3mKRy0R8" target="_blank" rel="noopener noreferrer">Написать в MAX<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+        <button class="icon-button menu-toggle" type="button" aria-label="Меню" aria-controls="site-nav" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__grid">
+      <div class="shell hero__layout">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="eyebrow__marker" aria-hidden="true"></span>Техника · Программы · Сети</p>
-          <h1 id="hero-title">Ремонт техники в Балтыме и Верхней Пышме</h1>
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span>Балтым · Верхняя Пышма</p>
+          <h1 id="hero-title">Ремонт техники <span>в Балтыме и Верхней Пышме</span></h1>
           <p class="hero__lead">Диагностика и ремонт компьютеров и ноутбуков, программная помощь со смартфонами и настройка домашней сети.</p>
-          <a class="button button--primary" href="#contacts">
-            Обсудить ремонт
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6"/></svg>
-          </a>
+          <div class="hero__actions">
+            <a class="button button--primary" href="https://max.ru/u/f9LHodD0cOIB7mhF1W9egVANSVlksXalcjjn6Z7frRyfU5WS0oW3mKRy0R8" target="_blank" rel="noopener noreferrer">Обсудить ремонт в MAX<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+            <a class="button button--secondary" href="#services">К услугам<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          </div>
         </div>
-
-        <figure class="equipment" aria-label="Схематичная иллюстрация компьютера, смартфона и сетевого оборудования">
-          <div class="equipment__label"><span class="status-dot" aria-hidden="true"></span>СЕРВИС · MAKHAILYA</div>
-          <svg class="equipment__art" viewBox="0 0 620 470" fill="none" aria-hidden="true" focusable="false">
+        <div class="hero__visual" data-motion>
+          <svg class="hero-art" viewBox="0 0 760 624" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <defs>
-              <linearGradient id="screen" x1="154" y1="83" x2="442" y2="332" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#172C47"/>
-                <stop offset="1" stop-color="#101A2A"/>
-              </linearGradient>
-              <linearGradient id="device" x1="145" y1="72" x2="454" y2="344" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9BCBFF"/>
-                <stop offset="1" stop-color="#4D8FE0"/>
-              </linearGradient>
+              <radialGradient id="stage-glow"><stop stop-color="#214fa5" stop-opacity=".85"/><stop offset=".62" stop-color="#142d64" stop-opacity=".55"/><stop offset="1" stop-color="#0b1325" stop-opacity="0"/></radialGradient>
+              <linearGradient id="stage-ring" x1="120" y1="506" x2="568" y2="122" gradientUnits="userSpaceOnUse"><stop stop-color="#1b3562" stop-opacity=".2"/><stop offset=".45" stop-color="#506ca9"/><stop offset=".76" stop-color="#87bdff"/><stop offset="1" stop-color="#2b4a82" stop-opacity=".12"/></linearGradient>
+              <linearGradient id="device-edge" x2="1" y2="1"><stop stop-color="#d8e6fc"/><stop offset=".23" stop-color="#65769b"/><stop offset=".65" stop-color="#243551"/><stop offset="1" stop-color="#839dc9"/></linearGradient>
+              <linearGradient id="display" x2="1" y2="1"><stop stop-color="#172745"/><stop offset=".4" stop-color="#0c142a"/><stop offset=".78" stop-color="#112957"/><stop offset="1" stop-color="#234995"/></linearGradient>
+              <linearGradient id="display-wave" x2="1" y2=".35"><stop stop-color="#63c7ff" stop-opacity="0"/><stop offset=".45" stop-color="#71caff"/><stop offset=".72" stop-color="#8d8dff"/><stop offset="1" stop-color="#837bff" stop-opacity=".15"/></linearGradient>
+              <linearGradient id="deck" x2="1" y2="1"><stop stop-color="#667fa8"/><stop offset=".3" stop-color="#303f5e"/><stop offset=".75" stop-color="#1d2943"/><stop offset="1" stop-color="#6b81a8"/></linearGradient>
+              <pattern id="circuit-dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#7098e3" opacity=".22"/></pattern>
+              <pattern id="display-grid" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0V27" stroke="#698ab8" stroke-opacity=".16"/></pattern>
+              <pattern id="keys" width="21" height="13" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="18" height="10" rx="2" fill="#111a2b" stroke="#7b93b8" stroke-opacity=".44"/></pattern>
+              <clipPath id="screen-clip"><rect x="11" y="11" width="335" height="209" rx="8"/></clipPath>
+              <path id="trace-a" pathLength="100" d="M23 215h87l42 42h56l34-34h71"/>
+              <path id="trace-b" pathLength="100" d="M74 561h124l52-52h113l29-29h118l63-63h167"/>
+              <path id="trace-c" pathLength="100" d="M322 78h185l52 52h78l39 39h64"/>
+              <path id="trace-d" pathLength="100" d="M29 394h93l36 36h92l39-39h153l38-38h195l43 43h26"/>
             </defs>
-            <path class="circuit circuit--one" d="M32 127h73l25-25h55m-153 178h87l31-31h38m-90 161h83l37-37h64M492 91h62l29 29v53m-94 221h68l30-30v-48m-94-47h56l21-21h47"/>
-            <circle class="circuit-node" cx="33" cy="127" r="4"/><circle class="circuit-node" cx="33" cy="280" r="4"/><circle class="circuit-node" cx="32" cy="410" r="4"/>
-            <circle class="circuit-node" cx="583" cy="173" r="4"/><circle class="circuit-node" cx="585" cy="316" r="4"/><circle class="circuit-node" cx="494" cy="91" r="4"/>
-            <rect x="112" y="62" width="353" height="245" rx="20" fill="#1A293D" stroke="url(#device)" stroke-width="2"/>
-            <rect x="128" y="78" width="321" height="213" rx="12" fill="url(#screen)"/>
-            <path d="M153 249h105l28-28 28 14 38-65 31 35h41" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M160 266h82m22 0h34m22 0h52" stroke="#B8C5D6" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="288.5" cy="91.5" r="3.5" fill="#60A5FA"/>
-            <path d="M82 307h414l-34 40H116l-34-40Z" fill="#263A52" stroke="#6BA8ED" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M251 317h76l10 15h-96l10-15Z" fill="#0B1220" stroke="#43658D"/>
-            <rect x="427" y="204" width="93" height="172" rx="17" fill="#18283C" stroke="#87BFFF" stroke-width="2"/>
-            <rect x="436" y="220" width="75" height="132" rx="9" fill="#0D1928" stroke="#334B68"/>
-            <path d="M450 304h21l13-22 10 13 11-27" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="473.5" cy="364.5" r="3.5" fill="#87BFFF"/>
-            <rect x="167" y="367" width="128" height="48" rx="12" fill="#16263A" stroke="#527AA7" stroke-width="1.5"/>
-            <path d="M195 386c15-14 42-14 57 0m-44 10c8-7 23-7 31 0m-12 9h.01" stroke="#87BFFF" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M183 359v-11m96 11v-11" stroke="#527AA7" stroke-width="1.5"/>
-            <circle cx="184" cy="380" r="2" fill="#60A5FA"/><circle cx="193" cy="380" r="2" fill="#60A5FA"/>
-            <path d="M336 388h48m-24-24v48" stroke="#60A5FA" stroke-opacity=".25" stroke-width="1"/>
-            <circle cx="360" cy="388" r="23" stroke="#60A5FA" stroke-opacity=".45"/>
+            <ellipse cx="432" cy="302" rx="354" ry="298" fill="url(#stage-glow)"/>
+            <rect x="23" y="52" width="715" height="505" fill="url(#circuit-dots)"/>
+            <ellipse cx="418" cy="468" rx="321" ry="120" fill="url(#stage-glow)" opacity=".55"/>
+            <g stroke="url(#stage-ring)">
+              <circle cx="415" cy="301" r="236" stroke-dasharray="2 7" opacity=".67"/>
+              <circle cx="415" cy="301" r="211" opacity=".85"/>
+              <circle cx="415" cy="301" r="191" opacity=".33"/>
+              <path d="M205 307a211 211 0 0 1 124-198m251 62a211 211 0 0 1 47 115" stroke-width="2.5"/>
+              <ellipse cx="418" cy="468" rx="278" ry="78" opacity=".65"/>
+              <ellipse cx="418" cy="468" rx="234" ry="60" opacity=".33"/>
+            </g>
+            <g stroke="#365588" stroke-width="1.25" stroke-linejoin="round">
+              <use href="#trace-a"/><use href="#trace-b"/><use href="#trace-c"/><use href="#trace-d"/>
+              <path d="M23 232h77l49 49h99M29 410h85l38 38h112l33-33h96M184 598h41l59-59h117l26-26h54m113 0h46l26-26h69M546 106h59l34 34h36l21 21h41"/>
+            </g>
+            <g class="circuit-flow" stroke="#97e2ff" stroke-width="2.2" stroke-linecap="round">
+              <use class="circuit circuit--a" href="#trace-a"/><use class="circuit circuit--b" href="#trace-b"/>
+              <use class="circuit circuit--c" href="#trace-c"/><use class="circuit circuit--d" href="#trace-d"/>
+            </g>
+            <g fill="#0c1931" stroke="#6289c9">
+              <circle cx="23" cy="215" r="4"/><circle cx="74" cy="561" r="4"/><circle cx="322" cy="78" r="4"/>
+              <circle cx="29" cy="394" r="4"/><circle cx="740" cy="169" r="4"/><circle cx="740" cy="417" r="4"/>
+              <path d="M104 137h20m-10-10v20M699 292h20m-10-10v20M129 489h18m-9-9v18"/>
+            </g>
+            <g fill="#a2c6ff"><circle cx="548" cy="537" r="2"/><circle cx="618" cy="502" r="2.5"/><circle cx="116" cy="319" r="2"/><circle cx="660" cy="210" r="2"/></g>
           </svg>
-          <figcaption class="equipment__caption"><span>КОМПЬЮТЕР · СМАРТФОН · WI-FI</span></figcaption>
-        </figure>
+          <div class="circuit-lights" aria-hidden="true">
+            <span class="circuit-light" data-trace="a"></span>
+            <span class="circuit-light" data-trace="b"></span>
+            <span class="circuit-light" data-trace="c"></span>
+            <span class="circuit-light" data-trace="d"></span>
+          </div>
+          <div class="device-parallax" aria-hidden="true">
+            <div class="device-motion">
+              <svg class="hero-devices" viewBox="0 0 760 624" fill="none" focusable="false">
+                  <g class="device-laptop">
+                    <g transform="matrix(.98 .13 -.09 .95 184 131)">
+                      <rect x="-3" y="1" width="365" height="234" rx="15" fill="#10192c" stroke="#435e87" stroke-width="2"/>
+                      <rect width="357" height="231" rx="13" fill="#0b1020" stroke="url(#device-edge)" stroke-width="2"/>
+                      <g clip-path="url(#screen-clip)">
+                        <rect x="11" y="11" width="335" height="209" fill="url(#display)"/>
+                        <rect x="11" y="11" width="335" height="209" fill="url(#display-grid)"/>
+                        <path d="M-25 210C83 228 104 169 169 154S258 179 289 99s66-79 111-65v222H-25Z" fill="#3c57c1" opacity=".17"/>
+                        <path d="M-25 210C83 228 104 169 169 154S258 179 289 99s66-79 111-65M-24 225c108 18 129-41 194-56s102 22 133-58 66-79 111-65" stroke="url(#display-wave)" stroke-width="2.8"/>
+                        <path d="M31 111h46l12-16 13 29 15-49 14 36h55l13-14 14 14h79" stroke="#a8e7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="292" cy="111" r="3" fill="#b9f1ff"/>
+                        <path d="M30 46h57m-57 8h32m208 128h55m-39 9h39" stroke="#91bdfb" stroke-opacity=".68" stroke-linecap="round"/>
+                        <path d="M11 11h206L11 154Z" fill="#b8d5ff" opacity=".055"/>
+                      </g>
+                      <circle cx="178" cy="5.5" r="1.6" fill="#8099b6"/>
+                    </g>
+                    <g transform="matrix(.98 .13 -.74 .5 163 350)">
+                      <rect y="10" width="365" height="132" rx="9" fill="#18263e" stroke="#526785" stroke-width="2"/>
+                      <rect width="365" height="132" rx="9" fill="url(#deck)" stroke="url(#device-edge)" stroke-width="2"/>
+                      <rect x="31" y="14" width="304" height="65" rx="4" fill="url(#keys)"/>
+                      <rect x="124" y="87" width="116" height="34" rx="4" fill="#334360" stroke="#6b80a3"/>
+                      <path d="M157 133h48" stroke="#aec4e4" stroke-opacity=".75" stroke-width="3"/>
+                    </g>
+                  </g>
+                  <g class="device-router">
+                    <g transform="translate(431 455)">
+                      <path d="M109 19 118-74m20 87 16-75" stroke="#121e36" stroke-width="9" stroke-linecap="round"/>
+                      <path d="m109 19 9-93m20 87 16-75" stroke="#546991" stroke-width="2" stroke-linecap="round"/>
+                      <path d="m13 26 122 10 39-27v16q0 7-6 10l-28 20-124-10q-8-1-8-8v-9Z" fill="#19263e" stroke="#47618a"/>
+                      <path d="M13 26 51-1l117 10q8 1 3 6l-34 25L14 30q-5-1-1-4Z" fill="url(#deck)" stroke="url(#device-edge)"/>
+                      <path d="m46 24 83 7m-74-13 83 7m-73-14 83 7" stroke="#8ba4cf" stroke-opacity=".36"/>
+                      <path d="m27 37 1 .1m8 .6 1 .1m8 .8 1 .1" stroke="#8eedff" stroke-width="2.4" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                  <g class="device-phone">
+                    <g transform="matrix(.94 .13 -.13 .94 568 222)">
+                      <rect x="2" y="2" width="106" height="198" rx="20" fill="#233456" stroke="#536994"/>
+                      <rect width="103" height="198" rx="20" fill="#0c1427" stroke="url(#device-edge)" stroke-width="2.4"/>
+                      <rect x="7" y="8" width="89" height="182" rx="13" fill="url(#display)"/>
+                      <circle cx="51" cy="82" r="28" fill="#6ba6ff" fill-opacity=".09" stroke="#5dd8ff" stroke-opacity=".46" stroke-width="2"/>
+                      <circle cx="51" cy="82" r="21" stroke="#5dd8ff" stroke-opacity=".34"/>
+                      <path d="m40 82 8 8 15-17" stroke="#9cdfff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      <rect x="17" y="125" width="69" height="15" rx="4" fill="#91aeff" fill-opacity=".17"/>
+                      <rect x="17" y="145" width="69" height="15" rx="4" fill="#91aeff" fill-opacity=".12"/>
+                      <path d="M24 132h30m-30 20h22M38 179h27" stroke="#a4c7ff" stroke-opacity=".8" stroke-linecap="round"/>
+                      <rect x="37" y="12" width="29" height="6" rx="3" fill="#090f21"/>
+                    </g>
+                  </g>
+                  <g transform="matrix(.87 .2 -.68 .72 300 489)">
+                    <rect width="85" height="51" rx="6" fill="#1d3050" stroke="#7c9bcc"/>
+                    <path d="M12 0v-8m12 8v-8m12 8v-8m12 8v-8m12 8v-8m12 8v-8M12 51v8m12-8v8m12-8v8m12-8v8m12-8v8m12-8v8" stroke="#688abd" stroke-width="2"/>
+                    <rect x="15" y="10" width="55" height="31" rx="3" fill="#101c32" stroke="#425c84"/>
+                    <rect x="29" y="17" width="27" height="17" rx="2" fill="#294971" stroke="#799ccc"/>
+                  </g>
+              </svg>
+              <div class="display-scan-mask"><span class="display-scan-light"></span></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="hero__gridline" aria-hidden="true"></div>
     </section>
 
-    <section class="services" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span class="eyebrow__marker" aria-hidden="true"></span>Направления</p>
-            <h2 id="services-title">Чем могу помочь</h2>
+    <section class="section shell" id="services" aria-labelledby="services-title">
+      <div class="section-heading">
+        <h2 id="services-title">Чем могу помочь</h2>
+        <p>Опишите задачу — вместе определим, с чего начать.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card service-card--computers" aria-labelledby="computers-title" data-reveal style="--order: 0" data-motion>
+          <div class="service-card__visual" aria-hidden="true">
+            <span class="service-card__icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H4zM2 20h20"/></svg></span>
+            <div class="service-art-stack">
+              <svg class="service-art" viewBox="0 0 280 210" fill="none">
+                <path d="M5 53h38l27 27m161-43 16-16h28m-273 133h48l28-28m121 58h25l31-31h20" stroke="#698ed2" opacity=".6"/>
+                <circle cx="142" cy="106" r="96" stroke="#799eff" stroke-dasharray="2 7" opacity=".5"/>
+                <circle cx="142" cy="106" r="75" stroke="#415a86"/>
+                <path d="M77 98V45q0-6 6-6h112q6 0 6 6v53" fill="#172944" stroke="#83a6dd" stroke-width="1.5"/>
+                <rect x="83" y="46" width="112" height="48" rx="3" fill="#101d36"/>
+                <path d="M91 77h18l10-13 13 16 15-23 13 15h25" stroke="#9bdcff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M77 98h124l24 27q2 3-3 3H56q-5 0-3-3l24-27Z" fill="#29416a" stroke="#83a6dd"/>
+                <path d="M85 104h107m-113 6h121m-74 10h28" stroke="#7798c9" stroke-linecap="round"/>
+                <g transform="rotate(-12 76 157)">
+                  <rect x="39" y="147" width="74" height="20" rx="4" fill="#1b3c58" stroke="#75bbec"/>
+                  <path d="M44 168h64M51 150v13m52-13v13" stroke="#e2bb79" stroke-opacity=".65"/>
+                  <path d="M58 157h7m8 0h7m8 0h7" stroke="#a2c6e7" stroke-width="5"/>
+                </g>
+                <g transform="rotate(13 140 175)">
+                  <rect x="111" y="160" width="62" height="29" rx="4" fill="#162842" stroke="#7ea5df"/>
+                  <rect x="121" y="167" width="20" height="14" rx="2" fill="#263e62" stroke="#709dd1"/>
+                  <path d="M148 171h16m-16 6h12" stroke="#9dc6f0" stroke-linecap="round"/>
+                </g>
+                <circle cx="209" cy="154" r="23" fill="#16263f" stroke="#8ab7fa"/>
+                <circle cx="209" cy="154" r="17" stroke="#4e709f"/>
+                <path d="M210 155q-13-15-16-2 2 7 16 2Zm0 0q20-3 11-13-7-2-11 13Zm0 0q-4 18 7 13 5-6-7-13Z" fill="#73a0df" fill-opacity=".72"/>
+                <circle cx="209" cy="154" r="3" fill="#b3ddff"/>
+              </svg>
+              <span class="service-signal service-signal--cooling"></span>
+            </div>
           </div>
-          <p class="section-heading__note">Опишите задачу — вместе определим, с чего начать.</p>
-        </div>
-
-        <div class="service-grid">
-          <article class="service-card" aria-labelledby="computers-title">
-            <div class="service-card__top"><span class="service-card__icon" aria-hidden="true">⌘</span></div>
+          <div class="service-card__copy">
             <h3 id="computers-title">Ноутбуки и компьютеры</h3>
             <ul>
               <li>Диагностика</li>
@@ -145,11 +254,30 @@
               <li>Замена термопасты</li>
               <li>Замена SSD и оперативной памяти</li>
             </ul>
-            <a class="text-link" href="#contacts" aria-label="Обсудить услугу: ноутбуки и компьютеры">Обсудить услугу <span aria-hidden="true">↗</span></a>
-          </article>
-
-          <article class="service-card" aria-labelledby="phones-title">
-            <div class="service-card__top"><span class="service-card__icon" aria-hidden="true">▯</span></div>
+            <a class="text-link" href="#contacts" aria-label="Обсудить услугу: ноутбуки и компьютеры">Обсудить услугу <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+          </div>
+        </article>
+        <article class="service-card service-card--phones" aria-labelledby="phones-title" data-reveal style="--order: 1" data-motion>
+          <div class="service-card__visual" aria-hidden="true">
+            <span class="service-card__icon"><svg viewBox="0 0 24 24" fill="none"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 14h2"/></svg></span>
+            <div class="service-art-stack">
+              <svg class="service-art" viewBox="0 0 280 164" fill="none">
+                <circle cx="142" cy="82" r="66" stroke="#866acf" stroke-dasharray="3 7"/>
+                <g transform="rotate(13 146 84)">
+                  <rect x="110" y="9" width="70" height="148" rx="17" fill="#171c3a" stroke="#c3a6ff" stroke-width="1.5"/>
+                  <rect x="117" y="16" width="56" height="133" rx="11" fill="#232856"/>
+                  <path d="M137 19h16" stroke="#0a1123" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="145" cy="65" r="17" fill="#6c5dc7" fill-opacity=".26" stroke="#a99aff"/>
+                  <path d="m138 64 5 5 9-10" stroke="#d7ccff" stroke-width="2"/>
+                  <rect class="phone-interface" x="125" y="98" width="40" height="13" rx="4" fill="#8270d4"/>
+                  <rect x="125" y="116" width="40" height="11" rx="4" fill="#554991"/>
+                </g>
+                <path d="M24 89h43l19 19h16m83-70h26l18-13h34" stroke="#6a5a9e"/>
+              </svg>
+              <span class="service-signal service-signal--phone"></span>
+            </div>
+          </div>
+          <div class="service-card__copy">
             <h3 id="phones-title">Смартфоны</h3>
             <ul>
               <li>Диагностика</li>
@@ -158,11 +286,28 @@
               <li>Восстановление доступа к собственному устройству</li>
               <li>Помощь с Google- и Xiaomi-аккаунтами через официальные процедуры с подтверждением владения</li>
             </ul>
-            <a class="text-link" href="#contacts" aria-label="Обсудить услугу: смартфоны">Обсудить услугу <span aria-hidden="true">↗</span></a>
-          </article>
-
-          <article class="service-card" aria-labelledby="software-title">
-            <div class="service-card__top"><span class="service-card__icon service-card__icon--wide" aria-hidden="true">{ }</span></div>
+            <a class="text-link" href="#contacts" aria-label="Обсудить услугу: смартфоны">Обсудить услугу <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+          </div>
+        </article>
+        <article class="service-card service-card--software" aria-labelledby="software-title" data-reveal style="--order: 0" data-motion>
+          <div class="service-card__visual" aria-hidden="true">
+            <span class="service-card__icon"><svg viewBox="0 0 24 24" fill="none"><path d="m5 7 5 5-5 5m8 0h6"/></svg></span>
+            <div class="service-art-stack">
+              <svg class="service-art" viewBox="0 0 280 164" fill="none">
+                <g transform="rotate(-5 140 80)">
+                  <rect x="45" y="25" width="190" height="111" rx="13" fill="#101d32" stroke="#6692c4"/>
+                  <path d="M45 51h190" stroke="#466287"/>
+                  <path d="M60 38h.01m8 0h.01m8 0h.01" stroke="#83b5e3" stroke-width="4" stroke-linecap="round"/>
+                  <path d="m66 76 9 8-9 8m16 0h12" stroke="#8ee4f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M112 76h95m-95 11h65m-65 11h79m-79 11h46" stroke="#648cbd" stroke-width="2" stroke-linecap="round"/>
+                  <path class="terminal-cursor" d="M66 110h12" stroke="#a1eaff" stroke-width="2"/>
+                </g>
+                <path d="M0 113h28l12-12m194-56 12-15h34M209 151h39l19-20" stroke="#466d9c"/>
+              </svg>
+              <span class="service-signal service-signal--terminal"></span>
+            </div>
+          </div>
+          <div class="service-card__copy">
             <h3 id="software-title">Программное обслуживание</h3>
             <ul>
               <li>Установка и переустановка Windows 10/11</li>
@@ -173,12 +318,32 @@
               <li>Оптимизация производительности</li>
               <li>Перенос и резервное копирование данных</li>
             </ul>
-            <a class="text-link" href="#contacts" aria-label="Обсудить услугу: программное обслуживание">Обсудить услугу <span aria-hidden="true">↗</span></a>
-          </article>
+            <a class="text-link" href="#contacts" aria-label="Обсудить услугу: программное обслуживание">Обсудить услугу <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+          </div>
+        </article>
+        <article class="service-card service-card--network" aria-labelledby="network-title" data-reveal style="--order: 1" data-motion>
+          <div class="service-card__visual" aria-hidden="true">
+            <span class="service-card__icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0m-9 4a4 4 0 0 1 6 0m-3 4h.01"/></svg></span>
+            <svg class="service-art" viewBox="0 0 280 164" fill="none">
+              <g fill="none" stroke="#63c7e9">
+                <circle cx="140" cy="84" r="59" stroke-opacity=".25"/>
+                <circle cx="140" cy="84" r="44" stroke-opacity=".43"/>
+                <circle class="network-ring" cx="140" cy="84" r="30" stroke-width="1.5"/>
+                <path d="M22 117h35l29-29h29m52-4h39l28-28h27m-121 52v26l18 18h48" stroke-opacity=".7"/>
+                <circle cx="22" cy="117" r="4" fill="#16253c"/>
+                <circle cx="261" cy="56" r="4" fill="#16253c"/>
+                <circle cx="206" cy="152" r="4" fill="#16253c"/>
 
-          <article class="service-card" aria-labelledby="network-title">
-            <div class="service-card__top"><span class="service-card__icon" aria-hidden="true">⌁</span></div>
-            <h3 id="network-title">Интернет, к которому вы привыкли</h3>
+                <path d="M113 88 104 44m62 44 10-44" stroke="#82b8de" stroke-width="3" stroke-linecap="round"/>
+                <path d="m96 107 17-22h53l18 22v10H96Z" fill="#183650" stroke="#89c5ee" stroke-linejoin="round"/>
+                <path d="M96 107h88m-52 5h.01m9 0h.01m9 0h.01" stroke="#9de4ff" stroke-width="2" stroke-linecap="round"/>
+                <path d="M127 64q13-12 26 0m-21 6q8-7 16 0m-8 7h.01" stroke="#a6eaff" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <span class="network-wave"></span>
+          </div>
+          <div class="service-card__copy">
+            <h3 id="network-title">Интернет и Wi-Fi</h3>
             <p class="service-card__description">Настрою для вас специальный роутер, который поможет пользоваться привычными сайтами и приложениями без сложных настроек на каждом устройстве.</p>
             <ul>
               <li>Доступ к привычным сайтам и сервисам</li>
@@ -187,23 +352,144 @@
               <li>Настройка домашнего Wi-Fi</li>
               <li>Помощь с установкой и подключением</li>
             </ul>
-            <a class="text-link" href="#contacts" aria-label="Узнать подробнее об интернете, к которому вы привыкли">Узнать подробнее <span aria-hidden="true">↗</span></a>
-          </article>
+            <a class="text-link" href="#router-focus" aria-label="Узнать подробнее о настройке интернета и Wi-Fi">Подробнее о настройке <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="diagnostics section" id="diagnostics" aria-labelledby="diagnostics-title">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 id="diagnostics-title">Диагностика<br>и стоимость</h2>
+          <p>При обращении укажите модель устройства и опишите, когда появилась проблема. Стоимость и объём работ уточняются при обращении.</p>
+        </div>
+        <div class="diagnostic-timeline" data-motion>
+          <div class="diagnostic-track" aria-hidden="true"><div class="diagnostic-signal"></div></div>
+          <ol class="diagnostic-flow" role="list" aria-label="Как может проходить работа">
+            <li data-reveal style="--order: 0"><h3>Описание проблемы</h3><p>Вы сообщаете модель и симптомы.</p></li>
+            <li data-reveal style="--order: 1"><h3>Диагностика</h3><p>Обсуждаем задачу и необходимые проверки.</p></li>
+            <li data-reveal style="--order: 2"><h3>Согласование</h3><p>Уточняем объём работ и стоимость.</p></li>
+            <li data-reveal style="--order: 3"><h3>Работа</h3><p>Выполняю согласованные работы.</p></li>
+            <li data-reveal style="--order: 4"><h3>Проверка</h3><p>Смотрим, решена ли исходная проблема.</p></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section class="container practical-info" aria-labelledby="diagnostics-title">
-      <div id="diagnostics">
-        <h2 id="diagnostics-title">Диагностика и стоимость</h2>
-        <p>При обращении укажите модель устройства и опишите, когда появилась проблема. Стоимость и объём работ уточняются при обращении.</p>
+    <section class="section shell router-focus" id="router-focus" aria-labelledby="router-focus-title">
+      <div class="router-focus__panel" data-motion>
+        <div class="router-focus__copy" data-reveal style="--order: 0">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Домашняя сеть · Wi-Fi · OpenWrt</p>
+          <h2 id="router-focus-title">Настройка роутеров и домашнего Wi‑Fi</h2>
+          <p class="router-focus__lead">Помогу выбрать и настроить роутер, разобраться с покрытием и подключить домашние устройства. На совместимом оборудовании настрою OpenWrt.</p>
+          <ul class="router-focus__tasks">
+            <li><span aria-hidden="true">01</span> Подбор и настройка роутера под ваши задачи</li>
+            <li><span aria-hidden="true">02</span> Домашний Wi‑Fi и помощь с покрытием</li>
+            <li><span aria-hidden="true">03</span> Прошивка и настройка OpenWrt на совместимом устройстве</li>
+            <li><span aria-hidden="true">04</span> Подключение смартфонов, ноутбуков и домашней техники</li>
+          </ul>
+          <a class="button button--primary router-focus__cta" href="https://max.ru/u/f9LHodD0cOIB7mhF1W9egVANSVlksXalcjjn6Z7frRyfU5WS0oW3mKRy0R8" target="_blank" rel="noopener noreferrer">
+            Обсудить настройку в MAX
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+          </a>
+          <p class="router-focus__note">Возможности OpenWrt зависят от модели и совместимости роутера.</p>
+        </div>
+
+        <div class="router-focus__visual" aria-hidden="true" data-reveal style="--order: 1">
+          <svg class="router-art" viewBox="0 0 700 500" fill="none" role="presentation">
+            <defs>
+              <radialGradient id="router-aura"><stop stop-color="#236bd1" stop-opacity=".35"/><stop offset="1" stop-color="#102143" stop-opacity="0"/></radialGradient>
+              <linearGradient id="router-case" x1="300" y1="250" x2="414" y2="341" gradientUnits="userSpaceOnUse"><stop stop-color="#314766"/><stop offset=".42" stop-color="#18263c"/><stop offset="1" stop-color="#0c1421"/></linearGradient>
+              <linearGradient id="router-line" x1="110" y1="260" x2="600" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#4d80d8" stop-opacity=".15"/><stop offset=".5" stop-color="#78c9ff" stop-opacity=".9"/><stop offset="1" stop-color="#4d80d8" stop-opacity=".15"/></linearGradient>
+              <linearGradient id="router-screen" x1="58" y1="194" x2="162" y2="254" gradientUnits="userSpaceOnUse"><stop stop-color="#142744"/><stop offset="1" stop-color="#0a1220"/></linearGradient>
+              <pattern id="router-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#8ab5ef" fill-opacity=".16"/></pattern>
+            </defs>
+
+            <ellipse cx="354" cy="270" rx="294" ry="205" fill="url(#router-aura)"/>
+            <ellipse cx="354" cy="270" rx="292" ry="206" fill="url(#router-grid)" opacity=".55"/>
+            <circle cx="354" cy="270" r="191" stroke="#507ab7" stroke-opacity=".16"/>
+            <circle cx="354" cy="270" r="145" stroke="#6897d2" stroke-opacity=".21" stroke-dasharray="3 9"/>
+            <circle cx="354" cy="270" r="98" stroke="#78bfff" stroke-opacity=".22"/>
+
+            <path d="M159 222h85l17 42m193-1 64-43h47M413 321l42 35h48" stroke="url(#router-line)" stroke-width="2"/>
+            <path d="M159 222h85l17 42m193-1 64-43h47M413 321l42 35h48" stroke="#8ccaff" stroke-opacity=".23" stroke-width="1" stroke-dasharray="3 8"/>
+            <circle class="router-art__node" cx="261" cy="264" r="4" fill="#c3efff"/>
+            <circle class="router-art__node" cx="454" cy="263" r="4" fill="#c3efff"/>
+            <circle class="router-art__node" cx="455" cy="356" r="4" fill="#c3efff"/>
+
+            <g class="router-art__laptop">
+              <rect x="55" y="181" width="109" height="77" rx="9" fill="#101b2c" stroke="#7aa0d3" stroke-width="1.5"/>
+              <rect x="62" y="188" width="95" height="62" rx="4" fill="url(#router-screen)"/>
+              <path d="M80 224h22l11-12 11 8 15-17" stroke="#76cfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m94 267 7-9h19l7 9m-45 0h57l9 7H73z" fill="#1b2c45" stroke="#7895bc" stroke-width="1.4" stroke-linejoin="round"/>
+              <circle cx="148" cy="198" r="2" fill="#74d4ff"/>
+            </g>
+
+            <g class="router-art__phone">
+              <rect x="541" y="202" width="58" height="108" rx="12" fill="#101a2b" stroke="#81a4d5" stroke-width="1.5"/>
+              <rect x="548" y="215" width="44" height="77" rx="5" fill="#142643"/>
+              <path d="M555 276h30m-30-10h21m-21-10h26" stroke="#79bfff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="570" cy="301" r="2" fill="#9ccaff"/>
+              <circle cx="570" cy="210" r="1.5" fill="#607b9f"/>
+            </g>
+
+            <g class="router-art__screen">
+              <rect x="500" y="343" width="112" height="68" rx="8" fill="#111c2c" stroke="#7196c9" stroke-width="1.5"/>
+              <rect x="507" y="350" width="98" height="53" rx="4" fill="#14243e"/>
+              <path d="M536 420h39m-20-9v9m-28 0h57" stroke="#7899c4" stroke-width="3" stroke-linecap="round"/>
+              <path d="M521 390v-11l8-7 9 7v11m-14-1v-8h10v8" stroke="#8bcfff" stroke-width="1.5" stroke-linejoin="round"/>
+            </g>
+
+            <g transform="translate(354 295) scale(1.3) translate(-354 -295)">
+            <g>
+              <path d="M320 261 307 184m82 77 13-77" stroke="#8fb4e2" stroke-width="5" stroke-linecap="round"/>
+              <path d="m302 185 5-11m100 11 4-11" stroke="#8bdfff" stroke-width="3" stroke-linecap="round"/>
+              <path d="m282 278 20-31h105l20 31v48H282z" fill="url(#router-case)" stroke="#8baed9" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M282 278h145" stroke="#91b9e8" stroke-opacity=".58" stroke-width="1.5"/>
+              <path d="M296 289h117m-117 7h117" stroke="#7790b2" stroke-opacity=".28" stroke-width="1"/>
+              <rect x="315" y="308" width="80" height="8" rx="4" fill="#0a111d" stroke="#3b5578"/>
+              <circle class="router-art__led router-art__led--a" cx="327" cy="312" r="2" fill="#9deaff"/>
+              <circle class="router-art__led router-art__led--b" cx="339" cy="312" r="2" fill="#65bfff"/>
+              <circle class="router-art__led router-art__led--c" cx="351" cy="312" r="2" fill="#8cc5ff"/>
+              <path d="M285 328q69 17 139 0" stroke="#56a8ff" stroke-opacity=".32" stroke-width="2"/>
+            </g>
+            </g>
+
+            <g class="router-art__label">
+              <rect x="301" y="128" width="106" height="27" rx="13.5" fill="#111d31" stroke="#375d91"/>
+              <circle cx="316" cy="141.5" r="3" fill="#76d7ff"/>
+              <text x="328" y="146" fill="#c0dcff" font-family="system-ui, sans-serif" font-size="11" letter-spacing="1.4">OPENWRT</text>
+            </g>
+          </svg>
+          <div class="router-focus__signal" aria-hidden="true">
+            <span class="router-focus__pulse-wave router-focus__pulse-wave--one"></span>
+            <span class="router-focus__pulse-wave router-focus__pulse-wave--two"></span>
+            <span class="router-focus__pulse-node router-focus__pulse-node--one"></span>
+            <span class="router-focus__pulse-node router-focus__pulse-node--two"></span>
+            <span class="router-focus__pulse-node router-focus__pulse-node--three"></span>
+          </div>
+        </div>
       </div>
-      <div id="area">
-        <h2>О мастере и географии</h2>
-        <p>Я Илья Маханек. Помогаю с компьютерами, смартфонами и домашними сетями в селе Балтым и Верхней Пышме, Свердловская область. Уточните удобный формат обращения по телефону или в мессенджере.</p>
+    </section>
+
+    <section class="section shell about" id="area" aria-labelledby="about-title">
+      <div class="about__art" aria-hidden="true">
+        <div class="about__chip"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18V6l7 7 7-7v12M8 18h.01m8 0h.01"/></svg></span></div>
+        <svg viewBox="0 0 480 300" fill="none"><path d="M0 63h82l45 45h63m100 76h66l45 45h79M0 237h88l58-58h44m100-63h43l53-53h94M114 0v38l22 22h48l28 28m158 212v-37l-39-39h-54l-28-28" stroke="currentColor"/><circle cx="240" cy="150" r="111" stroke="currentColor" stroke-dasharray="2 7"/><circle cx="240" cy="150" r="91" stroke="currentColor"/></svg>
       </div>
-      <div id="faq">
-        <h2>Частые вопросы</h2>
+      <div class="about__copy" data-reveal>
+        <p class="eyebrow">О мастере</p>
+        <h2 id="about-title">Илья Маханек</h2>
+        <p>Я помогаю с компьютерами, смартфонами и домашними сетями в селе Балтым и Верхней Пышме, Свердловская область.</p>
+        <p>Уточните удобный формат обращения по телефону или в мессенджере.</p>
+        <a class="text-link" href="#contacts">Как связаться<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section shell faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Частые вопросы</h2>
+      <div class="faq__items">
         <details>
           <summary>Можно ли установить SSD или добавить память?</summary>
           <p>Да, замена SSD и оперативной памяти входит в список услуг. Сообщите модель компьютера или ноутбука, чтобы обсудить совместимость.</p>
@@ -215,30 +501,37 @@
       </div>
     </section>
 
-    <section class="contact-section" id="contacts" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="contact-panel">
-          <div class="contact-panel__copy">
-            <p class="eyebrow"><span class="eyebrow__marker" aria-hidden="true"></span>На связи</p>
-            <h2 id="contact-title">Расскажите,<br>что случилось</h2>
-            <p>Напишите удобным способом — обсудим задачу и подходящий вариант помощи.</p>
-          </div>
-          <nav class="contact-links" aria-label="Контакты">
-            <a href="https://t.me/makhailya" target="_blank" rel="noopener noreferrer"><span>Telegram</span><span aria-hidden="true">↗</span></a>
-            <a href="https://max.ru/u/f9LHodD0cOIB7mhF1W9egVANSVlksXalcjjn6Z7frRyfU5WS0oW3mKRy0R8" target="_blank" rel="noopener noreferrer"><span>Max</span><span aria-hidden="true">↗</span></a>
-            <a href="https://wa.me/79126005161" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><span aria-hidden="true">↗</span></a>
-            <a href="tel:+79126005161"><span>+7 912 600-51-61</span><span aria-hidden="true">↗</span></a>
+    <section class="section shell contact-section" id="contacts" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div class="contact-panel__copy">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span>Балтым · Верхняя Пышма</p>
+          <h2 id="contact-title">Расскажите,<br>что случилось</h2>
+          <p>Напишите удобным способом — обсудим задачу и подходящий вариант помощи.</p>
+          <a class="button button--primary" href="https://max.ru/u/f9LHodD0cOIB7mhF1W9egVANSVlksXalcjjn6Z7frRyfU5WS0oW3mKRy0R8" target="_blank" rel="noopener noreferrer">Обсудить ремонт в MAX<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+          <nav class="contact-links" aria-label="Другие способы связи">
+            <a href="https://t.me/makhailya" target="_blank" rel="noopener noreferrer">Telegram<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+            <a href="https://wa.me/79126005161" target="_blank" rel="noopener noreferrer">WhatsApp<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+            <a href="tel:+79126005161">+7 912 600-51-61</a>
+            <a href="https://www.avito.ru/verhnyaya_pyshma/predlozheniya_uslug/kompyuternyy_master_pyshma_baltym_ekb_s_vyezdom_2504339999" target="_blank" rel="noopener noreferrer">Объявление на Авито<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
           </nav>
-          <div class="contact-panel__orb" aria-hidden="true"><span>MK</span></div>
         </div>
+        <svg class="contact-art" viewBox="0 0 470 390" fill="none" aria-hidden="true">
+          <g stroke="#618de2">
+            <circle cx="272" cy="195" r="149" stroke-dasharray="2 8"/><circle cx="272" cy="195" r="128" opacity=".45"/><circle cx="272" cy="195" r="107" opacity=".34"/>
+            <path d="M0 121h102l39 39h65m-206 90h95l28-28h70m151-71h64l42-42h20m-130 110h58l36 36h36M200 47v53l28 28m104 260v-83l-29-29" opacity=".6"/>
+            <circle cx="102" cy="121" r="4" fill="#14284c"/><circle cx="95" cy="250" r="4" fill="#14284c"/><circle cx="408" cy="151" r="4" fill="#14284c"/>
+          </g>
+          <rect x="207" y="130" width="130" height="130" rx="34" fill="#14264a" stroke="#80aaff" stroke-opacity=".8"/>
+          <path d="M236 224v-58l36 35 36-35v58m-61 0h.01m50 0h.01" stroke="#bce2ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <a class="site-footer__brand" href="./">© 2026 MAKHAILYA</a>
-      <nav class="site-nav site-nav--footer" aria-label="Разделы сайта">
+    <div class="shell footer__layout">
+      <a class="wordmark" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18V6l7 7 7-7v12M8 18h.01m8 0h.01"/></svg></span><span>© 2026 MAKHAILYA</span></a>
+      <nav aria-label="Разделы сайта">
         <a href="#services">Услуги</a>
         <a href="#diagnostics">Диагностика</a>
         <a href="#contacts">Контакты</a>

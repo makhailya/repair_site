@@ -1,0 +1,37 @@
+    <section class="section shell review-section" id="reviews" aria-labelledby="reviews-title">
+      <div class="section-heading">
+        <h2 id="reviews-title">Что говорят клиенты</h2>
+        <div class="review-section__source">
+          <p>Отзывы о ремонте техники и настройке роутеров с Авито.</p>
+          <!-- listing -->
+        </div>
+      </div>
+      <div class="review-toolbar" hidden>
+        <div class="review-filters" role="group" aria-label="Категории отзывов">
+          <button type="button" class="button button--secondary" data-filter="all" aria-pressed="true" aria-controls="review-track">Все отзывы</button>
+          <button type="button" class="button button--secondary" data-filter="repair" aria-pressed="false" aria-controls="review-track">Ремонт техники</button>
+          <button type="button" class="button button--secondary" data-filter="network" aria-pressed="false" aria-controls="review-track">Роутеры и Wi-Fi</button>
+        </div>
+        <div class="review-controls" role="group" aria-label="Прокрутка отзывов">
+          <button class="icon-button" type="button" data-review-scroll="-1" aria-controls="review-track" aria-label="Предыдущий отзыв">←</button>
+          <button class="icon-button" type="button" data-review-scroll="1" aria-controls="review-track" aria-label="Следующий отзыв">→</button>
+        </div>
+      </div>
+      <p class="review-sr review-status" role="status"></p>
+      <div class="review-rail" role="region" aria-label="Лента отзывов" tabindex="0">
+        <ul class="review-track" id="review-track" role="list">
+<!-- review cards -->
+        </ul>
+      </div>
+      <dialog class="review-dialog" aria-labelledby="review-dialog-title">
+        <div class="review-dialog__toolbar">
+          <h3 id="review-dialog-title">Скриншот отзыва</h3>
+          <form method="dialog"><button class="button button--secondary" type="submit" autofocus>Закрыть</button></form>
+        </div>
+        <div class="review-dialog__image" role="region" aria-label="Изображение и область прокрутки" tabindex="0"></div>
+        <div class="review-dialog__actions">
+          <button class="button button--secondary review-zoom" type="button" aria-pressed="false">Увеличить</button>
+          <a class="text-link review-full-image" href="./">Открыть WebP</a>
+        </div>
+      </dialog>
+    </section>
