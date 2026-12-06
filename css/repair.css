@@ -423,6 +423,113 @@ svg { display: block; }
 .diagnostic-flow h3 { font-size: 1.12rem; letter-spacing: -.03em; }
 .diagnostic-flow p { color: var(--muted); font-size: .91rem; margin-top: 7px; }
 
+.router-focus__panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #385178;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 82% 43%, #173c70a6, transparent 47%),
+    linear-gradient(135deg, #121e33, #0d1421 68%);
+  box-shadow: inset 0 1px #e6f3ff12, 0 22px 65px #02071352;
+}
+.router-focus__panel::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 25%, #7cb7ff05 52%, transparent 76%);
+}
+.router-focus__copy { position: relative; z-index: 1; padding: clamp(24px, 5vw, 58px); }
+.router-focus__copy h2 {
+  max-width: 13ch;
+  margin-top: 15px;
+  font-size: clamp(2.05rem, 4.4vw, 3.65rem);
+  letter-spacing: -.058em;
+}
+.router-focus__lead { max-width: 54ch; margin-top: 16px; color: var(--muted); }
+.router-focus__tasks {
+  display: grid;
+  gap: 1px 18px;
+  margin: 22px 0;
+  padding: 0;
+  list-style: none;
+}
+.router-focus__tasks li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: start;
+  gap: 10px;
+  min-width: 0;
+  padding-block: 11px;
+  border-top: 1px solid #2b3c58;
+  color: #d3deef;
+  font-size: .92rem;
+  line-height: 1.45;
+}
+.router-focus__tasks li span {
+  padding-top: 1px;
+  color: #82c8ff;
+  font-size: .73rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .08em;
+}
+.router-focus__cta { margin-top: 1px; }
+.router-focus__note { margin-top: 12px; color: #90a3c0; font-size: .82rem; }
+.router-focus__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 7 / 5;
+  padding: 0 12px 12px;
+  background: radial-gradient(ellipse at 50% 48%, #20498759, transparent 65%);
+}
+.router-art { position: relative; z-index: 1; width: min(100%, 650px); height: auto; overflow: visible; }
+.router-focus__signal {
+  position: absolute;
+  z-index: 0;
+  top: calc(50% - 6px);
+  right: 12px;
+  left: 12px;
+  aspect-ratio: 7 / 5;
+  max-width: 650px;
+  margin-inline: auto;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.router-focus__pulse-wave, .router-focus__pulse-node {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  opacity: 0;
+}
+.router-focus__pulse-wave {
+  top: 54%;
+  left: 50.57%;
+  width: 26%;
+  aspect-ratio: 1;
+  border: 1.5px solid #8edbff;
+}
+.router-focus__pulse-wave--two { border-color: #6caaff; }
+.router-focus__pulse-node {
+  width: 3.2%;
+  aspect-ratio: 1;
+  border: 1px solid #9de5ff;
+  background: #22547c80;
+  box-shadow: 0 0 8px #61caff75;
+}
+.router-focus__pulse-node--one { top: 52.8%; left: 37.3%; }
+.router-focus__pulse-node--two { top: 52.6%; left: 64.9%; }
+.router-focus__pulse-node--three { top: 71.2%; left: 65%; }
+.router-focus__pulse-wave, .router-focus__pulse-node { transform: translate(-50%, -50%); }
+.router-art__node { filter: drop-shadow(0 0 5px #82ceff); }
+.router-art__led { filter: drop-shadow(0 0 5px #7ccfff); }
+
 .about { display: grid; align-items: center; gap: 25px 56px; }
 .about__art {
   position: relative;
@@ -542,9 +649,13 @@ svg { display: block; }
   .diagnostic-track::before { background: linear-gradient(90deg, #365486, #79b7f4 52%, #33446a); }
   .diagnostic-flow li { padding: 25px 12px 15px; }
   .diagnostic-flow li::before { top: -34px; left: 6px; }
+  .router-focus__panel { grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr); align-items: center; }
+  .router-focus__visual { min-height: 100%; aspect-ratio: auto; padding: 12px 20px; }
+  .router-focus__signal { top: 50%; right: 20px; left: 20px; }
 }
 @media (min-width: 1150px) {
   .service-card--computers, .service-card--network { display: grid; grid-template-columns: 1.48fr 1fr; }
+  .router-focus__tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-card--computers .service-card__visual, .service-card--network .service-card__visual {
     grid-column: 2;
     grid-row: 1;
@@ -558,6 +669,9 @@ svg { display: block; }
     justify-content: center;
   }
   :is(.service-card--computers, .service-card--network) .text-link { margin-top: 0; }
+}
+@media (min-width: 660px) and (max-width: 859px) {
+  .router-focus__tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -583,6 +697,12 @@ svg { display: block; }
   [data-motion-ready] .service-signal { animation: service-sweep 4.6s ease-in-out infinite; }
   [data-motion-ready] .service-signal--phone { animation-delay: -1s; }
   [data-motion-ready] .service-signal--terminal { animation-delay: -2s; }
+  [data-motion-ready] .router-focus__pulse-wave--one { animation: router-wave 4.8s ease-out infinite; }
+  [data-motion-ready] .router-focus__pulse-wave--two { animation: router-wave 4.8s ease-out 2.4s infinite; }
+  [data-motion-ready] .router-focus__pulse-node { animation: router-node 5.4s ease-out infinite; }
+  [data-motion-ready] .router-focus__pulse-node--two { animation-delay: 1.8s; }
+  [data-motion-ready] .router-focus__pulse-node--three { animation-delay: 3.6s; }
+  [data-motion-running] :is(.router-focus__pulse-wave, .router-focus__pulse-node) { will-change: transform, opacity; }
   [data-motion-ready] .diagnostic-signal { animation: diagnostic-down 8s linear infinite; }
   [data-motion-ready] .diagnostic-flow li::after {
     animation: diagnostic-focus 8s infinite;
@@ -590,7 +710,7 @@ svg { display: block; }
   }
   [data-motion-running] .diagnostic-signal { will-change: transform, opacity; }
   [data-motion-running] .diagnostic-flow li::after { will-change: opacity; }
-  [data-motion-ready]:not([data-motion-running]) :is(.device-motion, .display-scan-light, .network-wave, .service-signal, .diagnostic-signal),
+  [data-motion-ready]:not([data-motion-running]) :is(.device-motion, .display-scan-light, .network-wave, .service-signal, .router-focus__pulse-wave, .router-focus__pulse-node, .diagnostic-signal),
   [data-motion-ready]:not([data-motion-running]) .diagnostic-flow li::after { animation-play-state: paused; }
   [data-entered] { animation: reveal .52s var(--ease) backwards; animation-delay: calc(var(--order, 0) * 70ms); }
   html[data-motion-paused] [data-entered] { animation: none; }
@@ -617,6 +737,15 @@ svg { display: block; }
 @keyframes pulse {
   from { opacity: .78; transform: translate3d(-50%, -50%, 0) scale(.8); }
   to { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(2.35); }
+}
+@keyframes router-wave {
+  0% { opacity: .46; transform: translate(-50%, -50%) scale(.82); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.34); }
+}
+@keyframes router-node {
+  0%, 100% { opacity: .12; transform: translate(-50%, -50%) scale(.78); }
+  24% { opacity: .75; transform: translate(-50%, -50%) scale(1.18); }
+  62% { opacity: .2; transform: translate(-50%, -50%) scale(1.48); }
 }
 @keyframes reveal { from { opacity: .58; transform: translateY(12px); } }
 @keyframes faq-in { from { opacity: .55; } to { opacity: 1; } }
