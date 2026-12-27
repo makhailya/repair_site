@@ -16,7 +16,7 @@ export const isRenderTier = tier => isValidTier(tier)&&tier!=='STATIC';
 export const CAMERA_MODES = ['CINEMATIC','FRONT','REAR','SIDE','TOP','BOTTOM','ORBIT','MACRO','PORTS','EXPLODED','MOBILE'];
 export const VARIANT_IDS = ['graphite','titanium','midnight'];
 export const PART_IDS = ['chassis','bottom','keyboard','trackpad','display','hinges','ports','feet','screws','vents'];
-export const defaults = Object.freeze({quality:'AUTO',camera:'CINEMATIC',variant:'graphite',lid:108,exposure:1.05,lighting:1,finish:.42,bodyColor:'',wireframe:false,rotate:true,paused:false,clean:false,hiddenParts:[],progress:0});
+export const defaults = Object.freeze({quality:'AUTO',camera:'CINEMATIC',variant:'titanium',lid:108,exposure:1.05,lighting:1,finish:.42,bodyColor:'',wireframe:false,rotate:true,paused:false,clean:false,hiddenParts:[],progress:0});
 export function sanitizeSettings(input={}) {
   const choose=(v,list,fallback)=>list.includes(v)?v:fallback;
   const num=(v,min,max,fallback)=>typeof v==='number'&&Number.isFinite(v)?Math.max(min,Math.min(max,v)):fallback;

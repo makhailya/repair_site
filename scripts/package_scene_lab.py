@@ -1,0 +1,41 @@
+"""Create a dev-only static package; no source tree, no .git, no arbitrary files."""
+import argparse
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+# Production packaging remains unchanged for REPAIR-3D-000..003.
+BASE = ('dev/scene-lab/index.html', 'dev/scene-lab/lab.css', 'dev/scene-lab/lab.js',
+        'dev/scene-lab/poster.webp', 'dev/scene-lab/poster-mobile.webp',
+        'js/scene/config.js', 'js/scene/camera.js', 'js/scene/app.js',
+        'js/vendor/three/LICENSE', 'js/vendor/three/README.md',
+        'js/vendor/three/three.core.js', 'js/vendor/three/three.module.js',
+        'js/vendor/three/addons/controls/OrbitControls.js')
+CORE = ('host.js', 'loop.js', 'quality.js', 'lifecycle.js', 'scroll.js', 'gpu-timer.js')
+WORLD = ('laptop.js', 'laptop-keys.js', 'laptop-ports.js', 'laptop-shapes.js', 'studio.js')
+
+
+def package(output: Path, *, partial=False):
+    files = BASE + tuple(f'js/scene/core/{name}' for name in CORE) + tuple(f'js/scene/world/{name}' for name in WORLD)
+    if partial:
+        files = tuple(f for f in files if f not in ('dev/scene-lab/poster.webp', 'dev/scene-lab/poster-mobile.webp'))
+    if any((ROOT / f).resolve() != ROOT / f or not (ROOT / f).is_file() for f in files):
+        raise ValueError('Missing or unsafe Scene Lab source')
+    subprocess.run([sys.executable, str(ROOT / 'scripts/package_site.py'), str(output)], check=True)
+    for name in files:
+        dest = output / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / name, dest)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--partial', action='store_true', help='Local intermediate capture only, no final poster')
+    args = parser.parse_args()
+    try:
+        package(args.output.resolve(), partial=args.partial)
+    except (ValueError, subprocess.CalledProcessError) as exc:
+        parser.error(str(exc))
