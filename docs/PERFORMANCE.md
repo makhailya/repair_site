@@ -21,3 +21,50 @@ MacBook Air M4, Chromium ANGLE Metal, одна 3D-сцена, warm steady пос
 61 calls / 47 118 triangles (studio + notebook), 61 geometries, 7 textures initial (9 after loading all 3 variant textures, stable over last 6 cycles + 10s), 13 programs. 12 cycles variant/lid/camera plus 10sec steady (13.85s total); screenshot context restore MAE 0.0 and initial memory 61/7 restored 61/7. Astra separate 3 model/studio dispose cycles on single renderer: 0 geometries, 1 renderer texture stable, 0 programs; no progressive growth observed (not proof of no leaks). 18 live browser viewport states all passed (Chromium/WebKit), 5 browser groups, 8 pure Node tests, 2 pytest packaging, Ruff clean. STATIC, no WebGL, Save-Data and reduced-motion poster, no heavy import except actual no-WebGL failure. BFCache synthetic lifecycle verified, not real BFCache navigation on iPhone.
 
 Final lab package 37 files 2,563,474 B (including unchanged 216355 B production pack); 13/13 production identical. Approx. 466,175 B gzip-compressed JS sum (computed locally, not actual network), additional raw JS/lab assets ~2.34 MB. Two posters total 47,734 B WebP. No production 3D requests at current stage. Full performance comparison comes with Hero integration; baseline public remains same. Four H.264 silent videos, final actual images and JSON tests in archive.
+
+## REPAIR-3D-004–006 — измерения 28.12.2026
+
+MacBook Air M4, Chromium ANGLE Metal. 26 steady profile/scene measurements, 36 camera states (9 widths × 2 modes × Chromium/WebKit). CPU submit = последний CPU замер команды render, не GPU; rAF среднее/p95, GPU через EXT_disjoint_timer_query_webgl2 (WebKit не предоставил timer). DPR emulation не physical iPhone.
+
+| View | Режим | Tier | Actual DPR | FPS | rAF p95 ms | CPU submit ms | GPU med/p95 ms | calls / tris |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| 1440×900 | closed | ULTRA | 1.800 | 60.0 | 18.2 | 1.80 | 6.85 / 6.95 | 61 / 47078 |
+| 1440×900 | closed | HIGH | 1.571 | 60.0 | 18.3 | 1.70 | 5.38 / 5.44 | 61 / 47078 |
+| 1440×900 | closed | MEDIUM | 1.302 | 60.0 | 17.9 | 1.60 | 3.88 / 3.94 | 61 / 47078 |
+| 1440×900 | closed | LOW | 1.039 | 60.0 | 18.4 | 1.60 | 1.53 / 2.55 | 61 / 47078 |
+| 1440×900 | open | ULTRA | 1.800 | 60.0 | 18.5 | 3.20 | 4.82 / 5.00 | 136 / 62341 |
+| 1440×900 | open | HIGH | 1.571 | 60.0 | 18.1 | 3.00 | 3.94 / 4.07 | 136 / 62341 |
+| 1440×900 | open | MEDIUM | 1.302 | 60.1 | 18.3 | 2.80 | 3.14 / 3.22 | 136 / 60553 |
+| 1440×900 | open | LOW | 1.039 | 59.9 | 18.0 | 1.70 | 2.31 / 2.39 | 136 / 57925 |
+| 1440×900 | pcb-macro | ULTRA | 1.800 | 60.1 | 18.0 | 1.50 | 6.46 / 6.57 | 37 / 17973 |
+| 1440×900 | fan | ULTRA | 1.800 | 60.0 | 18.1 | 1.20 | 4.37 / 4.52 | 18 / 7586 |
+| 1440×900 | flow | ULTRA | 1.800 | 60.0 | 18.3 | 1.70 | 4.07 / 4.18 | 49 / 22533 |
+| 1440×900 | thermal | ULTRA | 1.800 | 60.1 | 18.0 | 0.90 | 3.35 / 3.50 | 21 / 9570 |
+| 1440×900 | xray | ULTRA | 1.800 | 60.0 | 18.0 | 2.30 | 8.85 / 9.04 | 143 / 62179 |
+| 390×844 | closed | ULTRA | 2.000 | 60.0 | 18.0 | 1.50 | 1.19 / 2.31 | 61 / 47078 |
+| 390×844 | closed | HIGH | 1.750 | 60.1 | 17.1 | 1.60 | 0.91 / 1.77 | 61 / 47078 |
+| 390×844 | closed | MEDIUM | 1.500 | 60.0 | 18.0 | 1.60 | 0.78 / 1.42 | 61 / 47078 |
+| 390×844 | closed | LOW | 1.250 | 60.0 | 17.3 | 1.50 | 1.04 / 1.06 | 61 / 47078 |
+| 390×844 | open | ULTRA | 2.000 | 60.0 | 18.2 | 2.60 | 2.16 / 2.26 | 136 / 62341 |
+| 390×844 | open | HIGH | 1.750 | 60.0 | 18.2 | 2.10 | 1.83 / 1.90 | 136 / 62341 |
+| 390×844 | open | MEDIUM | 1.500 | 60.0 | 17.4 | 2.90 | 1.04 / 1.61 | 136 / 60553 |
+| 390×844 | open | LOW | 1.250 | 60.0 | 18.2 | 2.90 | 0.71 / 1.23 | 136 / 57925 |
+| 390×844 | pcb-macro | MEDIUM | 1.500 | 60.0 | 18.0 | 1.50 | 1.21 / 1.23 | 36 / 15993 |
+| 390×844 | fan | MEDIUM | 1.500 | 60.0 | 18.4 | 1.00 | 0.88 / 1.01 | 18 / 7586 |
+| 390×844 | flow | MEDIUM | 1.500 | 60.0 | 18.4 | 1.40 | 1.02 / 1.09 | 45 / 20553 |
+| 390×844 | thermal | MEDIUM | 1.500 | 60.0 | 17.7 | 1.20 | 0.86 / 0.92 | 21 / 9570 |
+| 390×844 | xray | MEDIUM | 1.500 | 60.0 | 17.5 | 4.00 | 1.25 / 2.08 | 143 / 60391 |
+
+Старт 003 Titanium desktop ULTRA 61 calls / 47118 tris, FPS 60, GPU p95 7.30 ms; 006 closed Titanium Midnight 61 / 47078, 60 FPS, p95 6.95 ms, lazy-loaded internals false. 006 OPEN 136 / 62341, p95 5.00 ms (другой ракурс, без floor; не линейная оценка стоимости модели), X-RAY 143 / 62179, p95 9.04 ms. 136 draws +62k triangles ниже 150/300k цели; все основные steady modes <14 ms p95.
+
+Короткая матрица 1.4 s на ширинах 320,375,390,430,768,1024,1280,1440,1920:
+- Chromium closed: 60.0–60.1 FPS, rAF p95 worst 18.5 ms; GPU timer доступен 9/9.
+- Chromium open: 60.0–60.1 FPS, rAF p95 worst 18.5 ms; GPU timer доступен 9/9.
+- WebKit closed: 60.0–60.1 FPS, rAF p95 worst 19.0 ms; GPU timer доступен 0/9.
+- WebKit open: 60.0–60.4 FPS, rAF p95 worst 19.0 ms; GPU timer доступен 0/9.
+
+Три коротких Chromium closed GPU p95 выброса: 375px 18.13, 1024px 16.06, 1920px 15.19 ms (18 queries; медианы 1.04/1.10/2.62 ms; rAF около 60 FPS). Не скрываем разброс холодных/коротких замеров. Основная steady таблица — независимые 3.2 s after ready, более длинная выборка. WebKit GPU timing недоступен, вместо выдуманного значения указан null.
+
+Restore: реальные WEBGL_lose_context и rebuild app, image MAE 0.0, SHA-256 before/after одинаковый 8736f6a4de08ec1d96e94cda695ec007b0c2233ddb71a981172206e24d2dcfa0; initial geoms/textures 136/11 → 136/11. 12 циклов всех вариантов/PCB/Xray/thermal/flow и 10 секунд наблюдения ~15.8 s: после warmup 153/17, стабильный последний ряд. Отдельные 6 cycles после context loss: 145/14 →145/14, max rAF pending 1. Артист: independent 3 cleanup cycles 50/5→50/5. Это проверенная выборка, не абсолютное доказательство отсутствия утечек.
+
+44 файла изолированного dev pack 2 612 524 B; production 13/13, 216 355 B unchanged; локально суммарный gzip JS 486 000 B, не фактический сетевой transfer. Internal world raw 23 337 B. Production runtime не загружает 3D до интеграции 009, повторный production Lighthouse не нужен, побайтная идентичность подтверждена.
