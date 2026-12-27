@@ -1,16 +1,19 @@
 import {slab,capPlane,canvasMap,displayArt,disposeTree} from './laptop-shapes.js';
 import {keyboard} from './laptop-keys.js';
 import {sideWalls} from './laptop-ports.js';
+import {SERVICE_SCREWS} from './mechanical-spec.js';
 
 export const VARIANTS=Object.freeze({
  graphite:{name:'Obsidian Graphite',body:'#414954',pad:'#454f5b',trim:'#75818d',key:'#171c23',insert:'#455262'},
  titanium:{name:'Titanium Precision',body:'#929da6',pad:'#919ca2',trim:'#becbd1',key:'#252b31',insert:'#485361'},
- midnight:{name:'Midnight Circuit',body:'#1e3047',pad:'#263851',trim:'#4a657c',key:'#101b2c',insert:'#254366'}
+ midnight:{name:'Midnight Circuit',body:'#1e3047',pad:'#263851',trim:'#4a657c',key:'#101b2c',insert:'#254366'},
+ 'titanium-midnight':{name:'Titanium Midnight',body:'#89949f',pad:'#576d82',trim:'#b1c8da',key:'#111a29',insert:'#254366'}
 });
 export function createLaptop(T) {
  const group=new T.Group();group.name='Tech Precision / serviceable notebook';
  const parts={};const register=(key,parent=group)=>{const g=new T.Group();g.name=key;g.userData.component=key;parts[key]=g;parent.add(g);return g;};
  const chassis=register('chassis'),bottom=register('bottom'),keys=register('keyboard'),pad=register('trackpad'),hinges=register('hinges'),ports=register('ports'),feet=register('feet'),screws=register('screws'),vents=register('vents');
+ const mechanical=register('mechanical');mechanical.visible=false;
  const display=register('display');display.name='display / hinge-axis pivot';display.position.set(0,.218,-.993);display.userData.disassemblyAxis=[0,1,0];
  const m=(color,metalness=0,roughness=.45)=>new T.MeshStandardMaterial({color,metalness,roughness});
  const mats={shell:m('#414954',.85,.3),trim:m('#75818d',.94,.26),pad:m('#454f5b',.42,.37),key:new T.MeshPhysicalMaterial({color:'#171c23',metalness:0,roughness:.71,specularIntensity:.21}),rubber:m('#171a1f',.02,.82),socketMetal:m('#434b55',.78,.44),void:m('#06080b',.03,.86),gold:m('#bd9654',.83,.34),portInsert:m('#455262',.08,.56),glass:m('#080e17',.38,.16),lens:m('#1b3c58',.71,.14),led:new T.MeshBasicMaterial({color:0x9fe0eb,toneMapped:false})};mats.socketMetal.side=T.DoubleSide;
@@ -22,7 +25,7 @@ export function createLaptop(T) {
  const block=(p,w,d,h,r,x,y,z,mat,name,bev=.004)=>set(p,slab(T,w,d,h,r,bev),mat,x,y,z,name);
  const inst=(p,geo,mat,transforms,name)=>{const a=new T.InstancedMesh(geo,mat,transforms.length),o=new T.Object3D();transforms.forEach(([x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0],i)=>{o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.rotation.set(rx,ry,rz);o.updateMatrix();a.setMatrixAt(i,o.matrix)});a.name=name;p.add(a);return a;};
  const w=3.2,d=2.12,h=.112,cy=.108,r=.084,b=.011;
- set(chassis,slab(T,w,d,h,r,b,9,true),mats.shell,0,cy,0,'C-cover / milled aluminium');sideWalls(T,ports,mats,w,d,cy,h,r,b);
+ set(chassis,slab(T,w,d,h,r,b,9,true,true),mats.shell,0,cy,0,'C-cover / milled aluminium');sideWalls(T,ports,mats,w,d,cy,h,r,b);
  block(bottom,3.187,2.105,.007,.084,0,.048,0,mats.void,'service seam / D-cover',.001);
  block(bottom,3.179,2.098,.023,.082,0,.034,0,mats.bottom,'removable bottom cover',.007);
  bottom.userData.disassemblyAxis=[0,-1,0];screws.userData.disassemblyAxis=[0,-1,0];
@@ -41,7 +44,13 @@ export function createLaptop(T) {
  // glyph and disassembly direction are legible at inspection scale, not a logo.
  const stamp=canvasMap(T,448,128,(c)=>{c.strokeStyle='#9aa5ae';c.fillStyle='#959faa';c.lineWidth=3;c.strokeRect(7,22,44,44);c.beginPath();c.moveTo(16,54);c.lineTo(41,32);c.moveTo(34,31);c.lineTo(43,30);c.lineTo(42,40);c.stroke();c.font='500 23px monospace';c.fillText('SERVICE PANEL   /   01',67,47);c.font='15px monospace';c.fillText('OPEN  ·  8 CAPTIVE FASTENERS',68,75);});
  const tag=set(bottom,new T.PlaneGeometry(.61,.174),new T.MeshBasicMaterial({map:stamp,transparent:true,opacity:.58,depthWrite:false,toneMapped:false}),0,.0218,.335,'underside laser etch / service reference');tag.rotation.x=Math.PI/2;
- const fix=[[-1.46,-.90],[0,-.92],[1.46,-.9],[-1.48,.02],[1.48,.02],[-1.45,.89],[0,.91],[1.45,.89]];
+ const fix=SERVICE_SCREWS.map(({position:[x,y,z]})=>[x,z]);
+ screws.userData.attachments=SERVICE_SCREWS;
+ // Thin underside ceiling and mounting bosses; hidden with the closed cover.
+ block(mechanical,3.126,2.046,.009,.071,0,.155,0,mats.shell,'inner deck ceiling / wall thickness',.002);
+ inst(mechanical,new T.CylinderGeometry(.025,.034,.087,12),mats.socketMetal,fix.map(([x,z])=>[x,.1055,z]),'D-cover screw bosses');
+ inst(mechanical,new T.CylinderGeometry(.012,.012,.003,12),mats.void,fix.map(([x,z])=>[x,.0605,z]),'threaded seat openings');
+ const markers=inst(mechanical,new T.TorusGeometry(.045,.004,6,16),new T.MeshBasicMaterial({color:'#53cfff',depthTest:false}),fix.map(([x,z])=>[x,.055,z,1,1,1,Math.PI/2]),'attachment markers');markers.visible=false;markers.renderOrder=5;
  inst(screws,new T.CylinderGeometry(.025,.025,.004,16),mats.socketMetal,fix.map(([x,z])=>[x,.0215,z]),'captive steel service screws');
  const cuts=[];for(const [x,z] of fix)for(const angle of [0,Math.PI/2])cuts.push([x,.0192,z,1,1,1,0,angle]);inst(screws,new T.BoxGeometry(.026,.001,.005),mats.void,cuts,'driver recesses / cruciform');
  for(const x of [-1.12,1.12]){const hinge=set(hinges,new T.CylinderGeometry(.047,.047,.438,28),mats.shell,x,.212,-.987,'hinge knuckle');hinge.rotation.z=Math.PI/2;
@@ -66,7 +75,7 @@ export function createLaptop(T) {
  function setWireframe(v){wire=!!v;materialSet.forEach(mat=>{if('wireframe'in mat)mat.wireframe=wire;});}
  function dispose(){if(freed)return;freed=true;disposeTree(group,maps.values());maps.clear();}
  setVariant('graphite');setLidAngle(108);
- return {group,parts,setLidAngle,setVariant,setWireframe,dispose,keyCount:keyInfo.count,
+ return {group,parts,setLidAngle,setVariant,setWireframe,dispose,keyCount:keyInfo.count,screwMounts:SERVICE_SCREWS,attachmentMarkers:markers,
   setBodyColor(hex){if(/^#[0-9a-f]{6}$/i.test(hex))mats.shell.color.set(hex);},
   setFinish(x){mats.shell.roughness=Math.min(.85,Math.max(.12,Number(x)||.43));}};
 }

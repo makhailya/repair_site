@@ -7,7 +7,7 @@ export function outline(w,d,r,steps=6) {
   }
   return p;
 }
-export function slab(T,w,d,h,r,bevel=.004,steps=6,openSides=false) {
+export function slab(T,w,d,h,r,bevel=.004,steps=6,openSides=false,openBottom=false) {
   const geo=new T.BufferGeometry(),pts=[],idx=[];bevel=Math.min(bevel,h*.48);
   const levels=[[bevel,-h/2],[bevel*.293,-h/2+bevel*.293],[0,-h/2+bevel],[0,h/2-bevel],[bevel*.293,h/2-bevel*.293],[bevel,h/2]];
   const n=4*(steps+1);
@@ -18,6 +18,7 @@ export function slab(T,w,d,h,r,bevel=.004,steps=6,openSides=false) {
     const a=l*n+i,b=l*n+(i+1)%n,c=b+n,e=a+n;idx.push(a,e,b,b,e,c);
   }
   for(const [l,sign] of [[0,-1],[levels.length-1,1]]){
+    if(openBottom&&sign<0)continue;
     const c=pts.length/3, y=levels[l][1];pts.push(0,y,0);
     // Duplicate perimeter so bevel normals never smear over the deck/cover.
     for(let i=0;i<n;i++)pts.push(...pts.slice((l*n+i)*3,(l*n+i)*3+3));
@@ -41,7 +42,8 @@ export function displayArt(T,variant) {
   const pal={
     graphite:{base:'#071325',shadow:'#0e2339',metal:[133,186,225],rim:[230,245,251]},
     titanium:{base:'#0d1b25',shadow:'#293c45',metal:[182,194,194],rim:[249,238,215]},
-    midnight:{base:'#050b1b',shadow:'#10234a',metal:[73,134,233],rim:[149,235,255]}
+    midnight:{base:'#050b1b',shadow:'#10234a',metal:[73,134,233],rim:[149,235,255]},
+    'titanium-midnight':{base:'#080e20',shadow:'#172b45',metal:[127,174,225],rim:[221,242,250]}
   }[variant];
   const rgb=(a)=>'rgb('+a.map(v=>Math.max(0,Math.min(255,Math.round(v)))).join(',')+')';
   return canvasMap(T,1024,640,(c,W,H)=>{

@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-# Production packaging remains unchanged for REPAIR-3D-000..003.
+# Production packaging remains unchanged for REPAIR-3D-000..006.
 BASE = ('dev/scene-lab/index.html', 'dev/scene-lab/lab.css', 'dev/scene-lab/lab.js',
         'dev/scene-lab/poster.webp', 'dev/scene-lab/poster-mobile.webp',
         'js/scene/config.js', 'js/scene/camera.js', 'js/scene/app.js',
@@ -14,7 +14,8 @@ BASE = ('dev/scene-lab/index.html', 'dev/scene-lab/lab.css', 'dev/scene-lab/lab.
         'js/vendor/three/three.core.js', 'js/vendor/three/three.module.js',
         'js/vendor/three/addons/controls/OrbitControls.js')
 CORE = ('host.js', 'loop.js', 'quality.js', 'lifecycle.js', 'scroll.js', 'gpu-timer.js')
-WORLD = ('laptop.js', 'laptop-keys.js', 'laptop-ports.js', 'laptop-shapes.js', 'studio.js')
+WORLD = ('laptop.js', 'laptop-keys.js', 'laptop-ports.js', 'laptop-shapes.js', 'studio.js', 'mechanical-spec.js', 'inspection.js', 'effects.js',
+         'internals.js', 'internals-shapes.js', 'internals-pcb.js', 'internals-cooling.js')
 
 
 def package(output: Path, *, partial=False):

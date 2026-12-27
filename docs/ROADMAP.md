@@ -6,9 +6,9 @@
 | 001 | Независимое ядро Three, SceneHost, FrameLoop, quality, lifecycle |
 | 002 | Изолированная Scene Lab, камеры, контролы, чистый кадр, presets |
 | 003 | Реалистичная внешняя модель, три варианта, visual acceptance и QA; СТОП |
-| 004 | Внутренние узлы, аккумулятор, SSD/RAM/Wi-Fi, разъёмы, шлейфы; визуальная проверка размещения и pivot |
-| 005 | PCB, дорожки, контактные площадки, CPU, конденсаторы, геометрия крепежа |
-| 006 | Охлаждение, радиатор, физически правдоподобные медные трубки, вентилятор |
+| 004 ✓ | Внутренние узлы, аккумулятор, SSD/RAM/Wi-Fi, разъёмы, шлейфы; envelope/pivots |
+| 005 ✓ | PCB Graphite/Deep Blue, CPU/SMD/contacts/trace data, Circuit Flow |
+| 006 ✓ | Охлаждение, радиатор/трубки/вентилятор, thermal/airflow, variant D, Lab acceptance; СТОП |
 | 007 | Абсолютный exploded progress 0..1, винты/крышка/модули, точный reverse |
 | 008 | Кинематографические camera poses/переходы без дрейфа |
 | 009 | Hero: HTML-first CTA, laptop 3/4, lazy start, poster |

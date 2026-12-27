@@ -4,7 +4,8 @@ import {canvasMap} from './laptop-shapes.js';
 const looks={
  graphite:{back:'#121922',floor:'#1a2025',key:'#fff5e8',fill:'#b9d8f1',rim:'#c6d9ee',power:1.04},
  titanium:{back:'#1e2931',floor:'#333b3d',key:'#fff7ed',fill:'#d9e8ef',rim:'#e7f7ff',power:1.1},
- midnight:{back:'#0c1527',floor:'#121d29',key:'#e3ecff',fill:'#8fb1ff',rim:'#46acff',power:1.08}
+ midnight:{back:'#0c1527',floor:'#121d29',key:'#e3ecff',fill:'#8fb1ff',rim:'#46acff',power:1.08},
+ 'titanium-midnight':{back:'#14212c',floor:'#28343f',key:'#f7f5ed',fill:'#c0d8f6',rim:'#83baff',power:1.08}
 };
 function lightTent(T,renderer) {
  const room=new T.Scene();room.background=new T.Color().setRGB(.12,.15,.19);
