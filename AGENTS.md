@@ -1,0 +1,8 @@
+# AGENTS.md — Tech Precision 3D / Inside the Machine
+
+- Репозиторий repair_site, статический GitHub Pages project subpath `/repair_site/`. Фактическая production-ветка `codex/task-001-local-seo`; checkout `site-current` на a5ba009. Разработка — `feature/tech-precision-3d`, отдельный worktree. Не push/merge/PR/deploy и не изменять Pages без прямого разрешения владельца. Другие checkout/сайты неприкосновенны.
+- Работать на русском, основной источник контекста `docs/PROGRESS.md`, затем задача `docs/TASKS.md`. Контент existing index.html, услуги (22), диагностика (5), контакты/SEO/FAQ сохранять. REPAIR-3D-000..003 не меняют публичный пакет. Не начинать 004 до визуальной приёмки.
+- Один WebGLRenderer/контекст/FrameLoop; static HTML-first, lazy import, адаптивное качество, BFCache, dispose, reduced motion/Save-Data, пауза. Не перехватывать прокрутку. Разделять реальное GPU время, CPU submission и rAF.
+- Three r188 локально; независимый репозиторий, никаких runtime-зависимостей от massage_site, CDN, React, платных сервисов. User Agent не влияет на качество. Не использовать чужие марки/логотипы. Все внешние материалы с лицензиями.
+- `python3 scripts/package_site.py <новый каталог вне репо>` + `python3 scripts/check_site.py <каталог>`; `python3 scripts/package_scene_lab.py <изолированный каталог>/repair_site`; `npm test`; `npm run test:browser`. Артефакты только в `~/Develop/archive/agent-runs/repair_site/`.
+- Scene Lab и debug никогда не включать в production package; текущий deployment legacy branch root, до согласованного релиза 022 потребуется явно безопасная публикация allowlist, не менять Pages сейчас.
