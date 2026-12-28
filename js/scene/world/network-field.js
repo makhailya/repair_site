@@ -5,7 +5,7 @@ const smooth=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
 const material=(color,metalness=.1)=>new T.MeshStandardMaterial({color,roughness:.48,metalness});
 function piece(g,geom,mat,x,y,z){const m=new T.Mesh(geom,mat);m.position.set(x,y,z);g.add(m);return m;}
 export function createField(mode,coverage,placement,buildCoverage){
- const group=new T.Group(),shells=new T.Group(),links=new T.Group(),devices=new T.Group(),apt=new T.Group();group.add(shells,links,devices,apt);
+ const group=new T.Group(),shells=new T.Group(),links=new T.Group(),devices=new T.Group(),apt=new T.Group();group.name=coverage?"CoverageIllustration":"ConnectedHomeWorld";shells.name="VolumetricSignal";links.name="DeviceDataStreams";devices.name="HomeDevices";group.add(shells,links,devices,apt);
  const dark=material('#344354',.45),edge=material('#8396a4',.55),blue=material('#1e718c');const box=new T.BoxGeometry();
  const block=(g,x,y,z,w,h,d,m)=>{const a=piece(g,box,m,x,y,z);a.scale.set(w,h,d);return a;};
  const coords=[[ -3.0,.66,1.3],[2.85,.64,1.39],[1.85,.88,-2.34],[-2.25,.75,-2.05],[.20,.36,2.62]];
@@ -23,9 +23,11 @@ export function createField(mode,coverage,placement,buildCoverage){
  const vol=piece(shells,new T.SphereGeometry(1,36,16,0,Math.PI*2,0,Math.PI*.52),shader,0,.16,0);
  const arcs=[];for(let i=0;i<3;i++){const m=new T.MeshBasicMaterial({color:'#65c5ef',transparent:true,opacity:0,depthWrite:false});const a=piece(shells,new T.TorusGeometry(1,.010,5,72),m,0,.18+i*.105,0);a.rotation.x=Math.PI/2;arcs.push(a);}
  if(coverage&&buildCoverage)buildCoverage({apt,block,dark,edge,placement});
- function update(p,t,mobile){const start=smooth(.61,.74,p);shader.uniforms.uPower.value=start;shader.uniforms.uTime.value=t;vol.visible=(mode==='volume'||mode==='hybrid')&&start>0&&!coverage;vol.scale.set(3.28*start,2.35*start,2.66*start);
+ function update(p,t,mobile,highlight=-1){const start=smooth(.61,.74,p);shader.uniforms.uPower.value=start;shader.uniforms.uTime.value=t;vol.visible=(mode==='volume'||mode==='hybrid')&&start>0&&!coverage;vol.scale.set(3.28*start,2.35*start,2.66*start);
  arcs.forEach((a,i)=>{a.visible=mode==='waves'&&start>0&&!coverage;const s=1.75+i*.54+.055*Math.sin(t*.6+i);a.scale.set(s*start,s*start,1);a.material.opacity=(.65-i*.10)*start;});
- apt.visible=coverage;for(let i=0;i<5;i++){const f=coverage?1:smooth(.745+i*.037,.794+i*.037,p);const v=f>.001&&(!mobile||i<3)&&(!coverage||i<3);nodes[i].visible=v;nodes[i].scale.setScalar(coverage?.72:.80*f);screens[i].emissiveIntensity=f*.63;rays[i].visible=v&&!coverage&&(mode==='streams'||mode==='hybrid');rays[i].material.opacity=f*.70;pulses[i][1].visible=rays[i].visible;pulses[i][0].getPoint((t*.30+i*.205)%1,pulses[i][1].position);}
+ apt.visible=coverage;for(let i=0;i<5;i++){const f=coverage?1:smooth(.745+i*.037,.794+i*.037,p);const v=f>.001&&(!mobile||i<3)&&(!coverage||i<3);nodes[i].visible=v;nodes[i].scale.setScalar(coverage?.72:.80*f);screens[i].emissiveIntensity=f*(i===highlight?1.42:.63);rays[i].visible=v&&!coverage&&(mode==='streams'||mode==='hybrid');rays[i].material.opacity=f*(i===highlight?1:.70);pulses[i][1].visible=rays[i].visible;pulses[i][0].getPoint((t*.30+i*.205)%1,pulses[i][1].position);}
  }
- return {group,update};
+ const point=new T.Vector3();
+ function pick(camera,x,y){if(!camera)return -1;let best=.28,selected=-1;for(let i=0;i<nodes.length;i++){if(!nodes[i].visible)continue;nodes[i].getWorldPosition(point);point.y+=.24;point.project(camera);if(point.z< -1||point.z>1)continue;const d=Math.hypot(point.x-x,point.y+y);if(d<best){best=d;selected=i;}}return selected;}
+ return {group,update,pick};
 }
