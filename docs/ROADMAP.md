@@ -36,3 +36,6 @@ Hero, motion, Hybrid/ Product, native sticky, captions/callouts/Explorer, Bento 
 
 ### 015–016 · локальная приёмка
 Пользователь разрешил продолжение после 014. Precision Workbench (A/B), улучшенная квартира (A/B/C, только opt-in), сохранённый доступный FAQ, Cinematic Finale (A/B/C), контакты и подвал. Остановка после 016 для личной визуальной приёмки. Не начинать 017 и не публиковать. Отныне один полный ZIP с HANDOFF.md.
+
+### 017–021 · Release Candidate 1
+Фиксация Titanium Midnight / Deep Blue PCB / Hybrid Desktop, Stack Mobile B, Titanium Network Hybrid, Workbench A, Finale Signature 180/130. 017 — короткие viewport, landscape и крупный текст, общая Coverage по запросу; 018 — профилирование cold navigation и atomic buffer resize; 019 — расширенная регрессия, доступность, замеры; 020 — независимый реальный художественный аудит; 021 — exact reproducible release artifact, private restore и план Pages. Стоп на RC1; 022 только после физической приёмки и отдельного разрешения.

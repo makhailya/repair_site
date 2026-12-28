@@ -1,0 +1,19 @@
+# Tech Precision 3D 2.0 RC1 — план безопасного выпуска и отката
+
+**Не исполнять при 017–021.** Отдельное разрешение владельца на 022 обязательно. Фактически: GitHub default и production branch `codex/task-001-local-seo`, legacy Pages root этой ветки, предыдущий публичный SHA `a5ba0098e4227f92b2992f52bfe560a9b2f42909`. Не использовать main. Настройки Pages в 017–021 только прочитаны.
+
+## Публикация 022 после приёмки
+1. Сверить remote HEAD/branch, clean production checkout и feature, SHA принятого RC и два private bundle, восстановить оба в temp и сверить manifest. Сохранить публичные 13 SHA. Если production сдвинулся — остановить выпуск до сверки.
+2. **Stage A: workflow-only migration.** Создать отдельную ветку из текущего production SHA; добавить только предварительно проверенный `docs/release/pages-rc1.workflow.yml` как `.github/workflows/pages.yml`. В PR должно быть ровно это изменение. Workflow ручной (workflow_dispatch), без push-trigger. Push этой ветки и отдельный PR в `codex/task-001-local-seo`, CI, проверка diff. Squash merge этого небольшого PR с разрешения на 022. Legacy root сохраняет прежний контент; сверить 13 публичных SHA. Workflow должен появиться на default branch, иначе ручной dispatch недоступен.
+3. Только затем изменить Pages source на GitHub Actions; сразу выполнить workflow_dispatch с `source_sha=a5ba0098e4227f92b2992f52bfe560a9b2f42909`. Дождаться успешного deploy и HTTP200/SHA всех 13 файлов, HTTPS, 404/маршрутов, canonical и контактов. Если не вышло — вернуть legacy source **до RC merge**; проверить публичную страницу. Не публиковать RC, пока известный старый артефакт не восстановлен через Actions.
+4. Push принятого feature SHA, PR только в production branch, CI и ревью. Сравнить tree с RC, разрешить конфликт только workflow-only файла Stage A (сохранить workflow). Проверить чистую allowlist-сборку exact PR head; запрещено отправлять корень checkout в Pages. После успешного CI выполнить squash merge. Сверить новый production SHA и manifest с RC; расхождение в published bytes — остановка.
+5. Dispatch workflow с фактическим новым production SHA. Выждать successful deployment, проверить HTTPS, все 64 файла, исключённые пути 404, WebGL/mobile/static, живые SEO/контакты, Lighthouse. Верифицировать Pages setting=Actions и deployment SHA. Привести локальный production checkout в соответствие fast-forward, feature/worktree и bundle сохранить. Не force push.
+
+## Откат после Stage A
+- До merge RC: можно вернуть legacy source `codex/task-001-local-seo:/` только если root по-прежнему содержит прежние production bytes. Проверить 13 публичных файлов.
+- После merge RC: **не переключать legacy source на корень**, там dev/source и тесты. Немедленно выполнить проверенный workflow dispatch со старым SHA a5ba009; это публикует только известные 13 файлов. Подтвердить deploy и SHA. Workflow проверяет, что выбранный commit — ancestor production. Не выбирать произвольный unreviewed SHA.
+- Для восстановления кода после отката — открыть отдельный согласованный revert именно фактического squash-коммита RC на production, дождаться CI/merge и ещё раз deploy проверенного artifact. Workflow-only commit оставить. Если Actions недоступен, сначала восстановить безопасный legacy root отдельным проверенным revert и сверить manifest; лишь затем по отдельному согласованию вернуть legacy source.
+- Private bundles за пределами repo проверены фактическим клонированием. Восстановление только в новом temp/worktree, никакого reset/force push существующей ветки.
+
+## Проверки
+План использует версии действий из реально применённого ранее проекта Warm Serenity: checkout v7.0.1, configure-pages v6.0.0, upload-pages-artifact v5.0.0, deploy-pages v5.0.1. Перед 022 заново сверить доступность версий, permissions, environment protection и CI; локальная проверка YAML не заменяет hosted run. Workflow template не находится в .github/workflows и не может запустить публикацию.

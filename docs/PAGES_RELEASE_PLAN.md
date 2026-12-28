@@ -13,3 +13,6 @@
 Пакет 014: 58 production-файлов; Router Lab/Home Coverage и старые лаборатории только в отдельном 74-файловом dev package. Перед релизом вновь сверить точный manifest, production deployment и no-dev allowlist.
 
 016: локальная candidate-сборка содержит 64 файла, Lab 80. Coverage доступен исключительно при явном opt-in query и открытии details, модуль/постер не инициализируют WebGL автоматически. До отдельного выбора владельца и разрешения на выпуск не менять production/Pages/workflow. Повторно сверить выбранный RC manifest и список опубликованных файлов перед релизом.
+
+## RC1 (017–021)
+Read-only фактически подтверждены: default branch и production `codex/task-001-local-seo`, legacy Pages root branch, remote SHA a5ba0098e4227f92b2992f52bfe560a9b2f42909. Подробный точный порядок миграции и rollback: `docs/ROLLBACK_PLAN.md`. Template `docs/release/pages-rc1.workflow.yml` — НЕ активный workflow; manual-only, source_sha exact production ancestor, artifact only, два воспроизводимых build/check. До отдельного разрешения 022 не переносить в .github/workflows, не менять Pages и remote.

@@ -37,3 +37,10 @@
 - [x] Finale: тот же laptop/AssemblyController/Camera Director, реальные компоненты возвращаются на места; три screen режима и три длины; доступные контакты и MAX независимо от анимации.
 - [x] Footer: сохранены реальные ссылки на массажный сайт и контакты, электронная линия и возврат наверх.
 - [ ] Личная визуальная приёмка владельца на физическом iPhone, выбор Coverage / Workbench A или B / screen и длины Finale. 017 только по новому заданию; до отдельного согласия никакой публикации.
+
+### REPAIR-3D-017–021
+- [x] Coverage native details в router, три позиции, точное пояснение, Escape/close + focus return, lazy same context. Static poster без WebGL.
+- [x] Mobile: независимые canvas/caption на narrow, short landscape nonsticky, safe-area, крупный текст/zoom 200% отключает pinned motion без потери текста и контактов, возврат к normal.
+- [x] 018: инструментирование User Timing (?profile=1), устранение двойного resize framebuffer через Three r188 setDrawingBufferSize, без изменения DPR/материалов.
+- [x] 020: художественный аудит Astra с реальными 016/RC1 кадрами; два P1 устранены, P2 compact landscape documented.
+- [ ] 019–021: финальные численные результаты, непрерывный стресс, reproducible artifact, подтверждённая передача и физическая приёмка владельца; не выполнять 022 до отдельного разрешения.

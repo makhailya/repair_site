@@ -53,7 +53,7 @@ test('015–016 new scenes, 18 width/engine profiles, actual shared laptop final
  for(const [name,b] of [['Chromium',cb],['WebKit',wk]])for(const w of [320,375,390,430,768,1024,1280,1440,1920]){
  const {c,p,errors,bad,requests}=await open(b,w,w<=430?844:900);try{await hero(p);await clean(p);assert.ok(!requests.some(r=>/workbench-world|coverage-world|finale-screen/.test(r)));await p.evaluate(()=>{const a=window.__repairCinematic.getApp();window.__model016=a.model;window.__ctx016=a.host.renderer.getContext();window.__loop016=a.loop;window.__screen016=a.model.parts.display.getObjectByName('16:9 calibrated display').material;});
  for(const [n,q] of [['laptop',.95],['diagnostics',.3],['router',.85],['workbench',.2],['workbench',.8],['finale',0],['finale',.3],['finale',.55],['finale',.72],['finale',1],['finale',.2],['workbench',.8],['router',.2],['diagnostics',.7],['laptop',0]]){await at(p,n,q);await clean(p);assert.ok(await p.evaluate(()=>{const a=window.__repairCinematic.getApp();return a.model===window.__model016&&a.host.renderer.getContext()===window.__ctx016&&a.loop===window.__loop016;}));if(n==='finale'){await p.waitForFunction(q=>Math.abs(window.__repairCinematic.getState().app.worldState.progress-q)<.025,q);const s=await state(p);assert.ok(s.app.worldState.sharedLaptop);if(q===1)assert.ok(s.app.worldState.assemblyProgress<.015);}}
- assert.ok(await p.evaluate(()=>window.__repairCinematic.getApp().model.parts.display.getObjectByName('16:9 calibrated display').material===window.__screen016));assert.equal(await p.locator('#coverage-experiment').isVisible(),false);assert.ok(!requests.some(r=>r.includes('coverage-world')));assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);console.log('FINALE_MATRIX',name,w);
+ assert.ok(await p.evaluate(()=>window.__repairCinematic.getApp().model.parts.display.getObjectByName('16:9 calibrated display').material===window.__screen016));assert.equal(await p.locator('#coverage-experiment').isVisible(),true);assert.equal(await p.locator('#coverage-details').getAttribute('open'),null);assert.ok(!requests.some(r=>r.includes('coverage-world')));assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);console.log('FINALE_MATRIX',name,w);
  }finally{await c.close();}}
 });
 
@@ -86,4 +86,35 @@ test('016 three finale durations and displays, both workbench compositions, dire
 test('016 finale context restore and pause, return to Hero restores original material',async()=>{
  const {c,p,errors}=await open(cb,390,844,'?finaleScreen=signature');try{await hero(p);await at(p,'finale',.68);await p.evaluate(()=>{window.__loss016=window.__repairCinematic.getApp().host.renderer.getContext().getExtension('WEBGL_lose_context');window.__loss016.loseContext();});await p.waitForFunction(()=>window.__repairCinematic.getState().app?.status==='context-lost');await p.waitForTimeout(300);await p.evaluate(()=>window.__loss016.restoreContext());await p.waitForFunction(()=>window.__repairCinematic.getState().app?.status==='ready'&&document.querySelector('#finale-viewport').classList.contains('world-ready'),null,{timeout:25000});assert.ok(Math.abs((await state(p)).worldProgress-.68)<.04);assert.equal(await p.locator('canvas').count(),1);await p.evaluate(()=>dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true})));assert.equal((await state(p)).app.suspended,true);await p.evaluate(()=>dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));assert.equal((await state(p)).app.suspended,false);await p.locator('#animation-toggle').click();await p.waitForTimeout(150);assert.equal(await p.locator('canvas').count(),0);assert.equal(await p.locator('.world-story-enabled').count(),0);await clean(p);assert.deepEqual(errors,[]);
  }finally{await c.close();}
+});
+
+test('RC1 native Coverage: closed by default, lazy shared context and Escape focus return',async()=>{
+ for(const [b,w,h] of [[cb,1440,900],[wk,320,568]]){
+  const {c,p,errors,bad,requests}=await open(b,w,h);try{
+   await hero(p);assert.equal(await p.locator('#coverage-details').getAttribute('open'),null);
+   assert.ok(!requests.some(r=>r.includes('coverage-world')||r.includes('coverage.webp')));
+   await p.evaluate(()=>{window.__ctxRC=window.__repairCinematic.getApp().host.renderer.getContext();});
+   await p.locator('#coverage-title').scrollIntoViewIfNeeded();await p.locator('#coverage-title').focus();await p.keyboard.press('Enter');
+   assert.notEqual(await p.locator('#coverage-details').getAttribute('open'),null);await at(p,'coverage',1);
+   for(const v of ['corner','center','ap']){await p.locator('#coverage-placement').selectOption(v);await p.waitForFunction(v=>window.__repairCinematic.getState().app.worldState?.placement===v,v);}
+   assert.ok(await p.evaluate(()=>window.__ctxRC===window.__repairCinematic.getApp().host.renderer.getContext()));
+   await p.locator('#coverage-close').focus();await p.keyboard.press('Escape');
+   assert.equal(await p.locator('#coverage-details').getAttribute('open'),null);assert.equal(await p.evaluate(()=>document.activeElement.id),'coverage-title');
+   await at(p,'workbench',.5);await clean(p);assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
+  }finally{await c.close();}
+ }
+ const {c,p,requests}=await open(cb,390,844,'?static=1');try{
+  await p.locator('#coverage-title').click();assert.ok(await p.locator('#coverage-viewport .world-poster').isVisible());assert.equal(await p.locator('canvas').count(),0);assert.ok(!requests.some(r=>r.includes('coverage-world')));
+ }finally{await c.close();}
+});
+
+test('RC1 200% text enlargement releases sticky story and preserves all Hero CTA',async()=>{
+ for(const b of [cb,wk]){
+  const {c,p,errors}=await open(b,390,844);try{await hero(p);
+   await p.evaluate(()=>document.documentElement.style.fontSize='200%');
+   await p.waitForFunction(()=>document.documentElement.hasAttribute('data-large-text')&&document.querySelectorAll('canvas').length===0);
+   const size=await p.evaluate(()=>{const stage=document.querySelector('#cinematic-stage').getBoundingClientRect(),cta=document.querySelector('.hero__actions .button--primary').getBoundingClientRect();return {stageBottom:stage.bottom,ctaBottom:cta.bottom,ctaHeight:cta.height,width:innerWidth,scrollWidth:document.documentElement.scrollWidth};});console.log('TEXT_200',JSON.stringify(size));assert.ok(size.ctaBottom<=size.stageBottom+1&&size.ctaHeight>=44&&size.scrollWidth<=size.width,JSON.stringify(size));
+   await p.evaluate(()=>document.documentElement.style.fontSize='');await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-large-text'));await p.evaluate(()=>scrollTo(0,0));await hero(p);assert.deepEqual(errors,[]);
+  }finally{await c.close();}
+ }
 });

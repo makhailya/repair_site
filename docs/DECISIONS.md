@@ -43,3 +43,10 @@
 - D-015.3: FAQ штатные details/summary, CSS feature detection для плавности, семантика и работа без JS сохраняются.
 - D-016.1: Finale использует тот же AssemblyController/Camera Director/корень модели, обратимый piecewise smooth progress, единый renderer/context/FrameLoop. Никакой второй модели. Статический экран A и собственные процедурные B/C, Signature рекомендован. 180svh desktop / 130svh mobile, сравнение 130/180/220. Контакты доступны без прохождения, mobile CTA за пределами canvas и aria-hidden.
 - D-016.2: Полный ZIP на каждом этапе, включая проверенную сборку, source, HANDOFF.md, все кадры, видео, метрики, diff, SHA и открытые вопросы. Без приватных файлов/кеша/зависимостей; не заменять облегчённым.
+
+## 017–021 · RC1
+- D-017.1: Coverage теперь native disclosure непосредственно после истории router, закрыт при обычном входе. Прямая ссылка раскрывает, выбор позиции на том же renderer; отдельная кнопка закрытия/Escape возвращают фокус к summary. Caption скрыт только здесь как дублирующий пояснение.
+- D-017.2: На narrow canvas диагностики/роутера/Workbench и подпись физически разделены; в short landscape сцены nonsticky, Hero компактный (no fake progress), Finale не 72 px. Полная scroll история в portrait; не обещаем полные фазы compact landscape.
+- D-017.3: Root font ≥24px или CSS zoom >1.5 → обычный HTML-first layout и отсутствие sticky/GPU. Изменение из ResizeObserver только через rAF; scale normal восстанавливает пользовательское motion preference. Safe-area и wrapping без скрытия реального контента.
+- D-018.1: Three r188 setPixelRatio внутри вызывает setSize(old logical dimensions); прежний resize повторно выделял буфер. Используем атомарный setDrawingBufferSize(width,height,dpr), shadow-only quality не вызывает лишний resize. Реальные измерения профиля не смешиваем с GPU time; ?profile=1 сохраняет User Timing фаз только для QA.
+- D-021.1: default/production branch подтверждена read-only: codex/task-001-local-seo, legacy root. Локальный manual-only workflow template вне .github/workflows; миграция Stage A workflow-only, восстановление прежнего 13-файлового artifact до RC merge. Private bundles исключены из ZIP.
