@@ -32,8 +32,8 @@ export function initCinematic({motionAllowed=()=>true}={}){
  if(!story||!stage||!viewport)return;
  const params=new URLSearchParams(location.search),media=matchMedia('(max-width: 859px)'),navType=performance.getEntriesByType('navigation')[0]?.type,storageKey='repair.cinematicPosition';
  const coverage=$('coverage-experiment'),coverageDetails=$('coverage-details'),coverageSelect=$('coverage-placement');
- const coverageEnabled=params.get('coverage')==='1';
- if(coverage&&coverageEnabled){coverage.hidden=false;coverageSelect.value=valid(params.get('placement'),['corner','center','ap'],'corner');coverageDetails.open=params.get('coverageOpen')==='1'||location.hash==='#coverage-experiment';}
+ const coverageEnabled=Boolean(coverage&&coverageDetails&&coverageSelect);
+ if(coverage&&coverageEnabled){coverageSelect.value=valid(params.get('placement'),['corner','center','ap'],'corner');coverageDetails.open=params.get('coverageOpen')==='1'||location.hash==='#coverage-experiment';}
  const secondary=[
   {name:'diagnostics',story:document.querySelector('[data-world-story="diagnostics"]'),viewport:$('diagnostics-viewport'),preset:valid(params.get('diagnostics'),['laser','circuit','thermal','hybrid'],'hybrid'),titles:['Идентификация','Сканирование платы','Анализ узла','Работа с компонентами','Проверка'],descriptions:['Вы сообщаете модель и симптомы.','Обсуждаем задачу и необходимые проверки.','Уточняем объём работ и стоимость.','Выполняю согласованные работы.','Смотрим, решена ли исходная проблема.']},
   {name:'router',story:document.querySelector('[data-world-story="router"]'),viewport:$('router-viewport'),variant:valid(params.get('router'),['graphite','titanium','midnight'],'titanium'),wifi:valid(params.get('wifi'),['waves','volume','streams','hybrid'],'hybrid'),titles:['Midnight Network','Раскрытие антенн','Подключение Ethernet','Индикаторы сети','Wi-Fi','Домашние устройства','Домашняя сеть'],descriptions:['Современный домашний маршрутизатор.','Антенны раскрываются вокруг независимых шарниров.','Кабель подключается к порту WAN.','Питание, WAN, LAN и Wi-Fi.','Сигнал распространяется в пространстве.','Ноутбук, смартфон, телевизор и другие устройства.','Домашняя сеть объединяет совместимые устройства.']},
@@ -78,7 +78,7 @@ export function initCinematic({motionAllowed=()=>true}={}){
    if(!prepared||token!==worldSwitch||wantedWorld!==name||!app||!permitted()||overlap(w.viewport)<20)return;
    const p=worldProgress(w);root.classList.remove('cinematic-ready');hideCallouts();
    for(const other of secondary)other.viewport.classList.toggle('world-ready',false);
-   if(app.showWorld(name,w.viewport.querySelector('.finale-render')||w.viewport,p,optionsFor(w))){currentWorld=name;worldCaption(w,p);w.viewport.classList.add('world-ready');}
+   if(app.showWorld(name,w.viewport.querySelector('.finale-render,.world-render')||w.viewport,p,optionsFor(w))){currentWorld=name;worldCaption(w,p);w.viewport.classList.add('world-ready');}
   }catch(e){w.viewport.setAttribute('data-world-fallback',String(e?.message||e));}finally{if(token===worldSwitch)pendingWorld=null;}
  }
  function chooseWorld(){
@@ -139,7 +139,7 @@ export function initCinematic({motionAllowed=()=>true}={}){
    configure();
    // Only activate the long story after the renderer is actually constructible.
    const initial=restore?progress:restoreProgress??0;progress=initial;updateCaption(progress);
-   app=createApp(secondaryBoot?(secondaryByName.get(world).viewport.querySelector('.finale-render')||secondaryByName.get(world).viewport):viewport,settings(),onState,()=>{const saved=progress,was=currentWorld;drop({collapse:false});progress=saved;boot({restore:true,world:was});},{site:true,intro:!seen&&initial===0,onPick:id=>choose(id),onHover:id=>{hovered=id||'NONE';calloutDirty=true;},onFrame:f=>renderCallouts(f.timestamp)});
+   app=createApp(secondaryBoot?(secondaryByName.get(world).viewport.querySelector('.finale-render,.world-render')||secondaryByName.get(world).viewport):viewport,settings(),onState,()=>{const saved=progress,was=currentWorld;drop({collapse:false});progress=saved;boot({restore:true,world:was});},{site:true,intro:!seen&&initial===0,onPick:id=>choose(id),onHover:id=>{hovered=id||'NONE';calloutDirty=true;},onFrame:f=>renderCallouts(f.timestamp)});
    seen=true;if(!secondaryBoot)setStory(true,{preserve:false});measure();updateCaption(progress);
    if(restoreProgress!==null){const top=scrollY+story.getBoundingClientRect().top;window.scrollTo({top:top-stickyTop+range()*restoreProgress,behavior:'instant'});restoreProgress=null;}
    else if(!secondaryBoot)update();
@@ -166,7 +166,13 @@ export function initCinematic({motionAllowed=()=>true}={}){
  configure();measure();configureWorlds(permitted());
  const worldVisibility=new IntersectionObserver(scheduleWorld,{threshold:[0,.25,.5,.75,1]});for(const w of secondary)worldVisibility.observe(w.viewport);worldVisibility.observe(viewport);
  if(outsideAnchors.has(location.hash))requestAnimationFrame(()=>{document.querySelector(location.hash)?.scrollIntoView({block:'start',behavior:'instant'});scheduleWorld();});
- coverageDetails?.addEventListener('toggle',()=>{if(coverageEnabled)scheduleWorld();});
+ const coverageClose=$('coverage-close'),coverageSummary=$('coverage-title');
+ if(coverageClose)coverageClose.hidden=false;
+ function closeCoverage(){if(!coverageDetails?.open)return;coverageDetails.open=false;coverageSummary?.focus({preventScroll:true});coverageSummary?.scrollIntoView({block:'nearest',behavior:'instant'});}
+ coverageClose?.addEventListener('click',closeCoverage);
+ coverageDetails?.addEventListener('keydown',e=>{if(e.key==='Escape'&&coverageDetails.open){e.preventDefault();e.stopPropagation();closeCoverage();}});
+ coverageDetails?.addEventListener('toggle',()=>{if(!coverageEnabled)return;if(!coverageDetails.open&&pendingWorld==='coverage'){worldSwitch++;pendingWorld=null;}scheduleWorld();});
+ window.addEventListener('hashchange',()=>{if(location.hash==='#coverage-experiment'&&coverageDetails){coverageDetails.open=true;scheduleWorld();}});
  coverageSelect?.addEventListener('change',()=>{if(currentWorld==='coverage'&&app)app.setWorldProgress(1,optionsFor(secondaryByName.get('coverage')));scheduleWorld();});
  scheduleWorld();
  // Diagnostic readout for local QA only; no HUD, external dependencies or user-agent gating.

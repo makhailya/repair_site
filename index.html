@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ремонт компьютеров и техники в Балтыме и Верхней Пышме</title>
   <meta name="description" content="Диагностика и ремонт компьютеров и ноутбуков, настройка Windows и домашнего Wi-Fi. Илья Маханек, Балтым и Верхняя Пышма.">
   <link rel="canonical" href="https://makhailya.github.io/repair_site/">
@@ -225,7 +225,7 @@
         </div>
         <div class="world-visual-story">
           <div class="world-viewport diagnostic-viewport" id="diagnostics-viewport" aria-hidden="true">
-            <img class="world-poster" src="assets/images/cinematic/diagnostics.webp" width="1000" height="749" loading="lazy" decoding="async" alt="">
+            <div class="world-render"><img class="world-poster" src="assets/images/cinematic/diagnostics.webp" width="1000" height="749" loading="lazy" decoding="async" alt=""></div>
             <div class="world-caption"><span class="world-kicker">01 / 05</span><span class="world-title">Идентификация</span><progress max="1" value="0"></progress><p class="world-detail">Вы сообщаете модель и симптомы.</p><small>Иллюстрация процесса диагностики</small></div>
           </div>
         </div>
@@ -256,18 +256,17 @@
 
         <div class="world-visual-story">
           <div class="router-focus__visual world-viewport" id="router-viewport" aria-hidden="true">
-            <img class="world-poster" src="assets/images/cinematic/router.webp" width="1000" height="749" loading="lazy" decoding="async" alt="">
+            <div class="world-render"><img class="world-poster" src="assets/images/cinematic/router.webp" width="1000" height="749" loading="lazy" decoding="async" alt=""></div>
             <div class="world-caption"><span class="world-kicker">01 / 07</span><span class="world-title">Midnight Network</span><progress max="1" value="0"></progress><p class="world-detail">Современный домашний маршрутизатор.</p><small>Иллюстрация домашней сети</small></div>
           </div>
         </div>
       </div>
       </div>
-    </section>
 
-    <section class="section shell coverage-experiment" id="coverage-experiment" aria-labelledby="coverage-title" hidden>
+      <section class="coverage-experiment" id="coverage-experiment" aria-labelledby="coverage-title">
       <details id="coverage-details">
         <summary id="coverage-title">Посмотреть покрытие Wi-Fi</summary>
-        <p>Демонстрационная иллюстрация, не инженерный расчёт. Реальное покрытие зависит от квартиры и оборудования.</p>
+        <p>Схематичная демонстрация покрытия. Реальный сигнал зависит от оборудования, планировки и материалов стен.</p>
         <label class="coverage-select">Расположение роутера
           <select id="coverage-placement"><option value="corner">A — в углу квартиры</option><option value="center">B — ближе к центру</option><option value="ap">C — дополнительная точка доступа</option></select>
         </label>
@@ -277,7 +276,9 @@
             <div class="world-caption"><span class="world-kicker">01 / 01</span><span class="world-title">Home Coverage</span><progress max="1" value="0"></progress><p class="world-detail">Сравнение расположения источника сигнала.</p><small>Условная визуализация, без измерений</small></div>
           </div></div></div>
         </div>
+        <button type="button" class="button button--secondary coverage-close" id="coverage-close" hidden>Закрыть покрытие</button>
       </details>
+      </section>
     </section>
 
     <section class="section shell about" id="area" aria-labelledby="about-title">
@@ -285,7 +286,7 @@
       <div class="about__stage world-stage">
         <div class="world-visual-story">
           <div class="world-viewport about-viewport" id="workbench-viewport" aria-hidden="true">
-            <img class="world-poster" src="assets/images/cinematic/workbench.webp" width="685" height="514" loading="lazy" decoding="async" alt="">
+            <div class="world-render"><img class="world-poster" src="assets/images/cinematic/workbench.webp" width="685" height="514" loading="lazy" decoding="async" alt=""></div>
             <div class="world-caption"><span class="world-kicker">01 / 03</span><span class="world-title">Precision Workbench</span><progress max="1" value="0"></progress><p class="world-detail">Инструменты для точной работы.</p><small>Художественная модель рабочего пространства</small></div>
           </div>
         </div>
