@@ -1,0 +1,13 @@
+{
+  "name": "tech-precision-3d-dev",
+  "private": true,
+  "description": "Local dev-only Tech Precision 3D Scene Lab tests",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test --test-concurrency=1 tests/browser/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  },
+  "type": "module"
+}

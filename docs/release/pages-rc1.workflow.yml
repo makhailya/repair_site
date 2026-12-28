@@ -1,0 +1,65 @@
+# REVIEW TEMPLATE ONLY. Not an active .github/workflows file.
+# Stage A in approved 022: copy to .github/workflows/pages.yml in a workflow-only
+# PR from the existing production branch. Never copy other RC files in Stage A.
+name: Publish verified repair site artifact
+"on":
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact reviewed production-ancestor commit SHA (40 hex)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: repair-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/codex/task-001-local-seo'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout production history
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: codex/task-001-local-seo
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select exact reviewed production ancestor
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$SOURCE_SHA^{commit}"
+          git merge-base --is-ancestor "$SOURCE_SHA" HEAD
+          git checkout --detach "$SOURCE_SHA"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6.0.0
+      - name: Build and verify reproducibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/package_site.py "$RUNNER_TEMP/repair-pages-a"
+          python3 scripts/check_site.py "$RUNNER_TEMP/repair-pages-a"
+          python3 scripts/package_site.py "$RUNNER_TEMP/repair-pages-b"
+          python3 scripts/check_site.py "$RUNNER_TEMP/repair-pages-b"
+          diff -qr "$RUNNER_TEMP/repair-pages-a" "$RUNNER_TEMP/repair-pages-b"
+          cd "$RUNNER_TEMP/repair-pages-a"
+          find . -type f -print0 | sort -z | xargs -0 sha256sum
+      - name: Upload allowlisted files only
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: ${{ runner.temp }}/repair-pages-a
+      - name: Deploy exact verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1

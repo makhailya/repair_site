@@ -22,7 +22,24 @@ MASSAGE = (
     "assets/images/social.jpg", "assets/images/social-selector.jpg",
     "assets/images/social-selector.svg", "assets/images/repair-devices.svg",
 )
-REPAIR = ("css/repair.css", "js/repair.js", "assets/images/social-repair.jpg")
+REPAIR = ("css/repair.css", "js/repair.js", "js/site-cinematic.js", "assets/images/social-repair.jpg")
+# Explicit runtime-only allowlist; never ship development laboratories or controls.
+SCENE_CORE = ("host.js", "loop.js", "quality.js", "lifecycle.js", "gpu-timer.js")
+SCENE_WORLD = ("laptop.js", "laptop-keys.js", "laptop-ports.js", "laptop-shapes.js", "studio.js",
+               "mechanical-spec.js", "inspection.js", "effects.js", "internals.js", "internals-shapes.js",
+               "internals-pcb.js", "internals-cooling.js", "site-ambient.js", "diagnostics-world.js",
+               "router-world.js", "router-model.js", "network-field.js", "workbench-world.js", "finale-screen.js", "coverage-world.js")
+SCENE_MECHANICS = ("assembly-timeline.js", "attachment-graph.js", "screw-motion.js",
+                   "assembly-controller.js", "assembly-presets.js", "director.js", "explorer.js", "cover-shadow.js")
+REPAIR_3D = (
+    "js/scene/app.js", "js/scene/config.js", "js/scene/camera.js",
+    "js/vendor/three/LICENSE", "js/vendor/three/three.module.js", "js/vendor/three/three.core.js",
+    *tuple(f"js/scene/core/{name}" for name in SCENE_CORE),
+    *tuple(f"js/scene/world/{name}" for name in SCENE_WORLD),
+    *tuple(f"js/scene/mechanics/{name}" for name in SCENE_MECHANICS),
+    *tuple(f"assets/images/cinematic/{name}.webp" for name in
+           ("hero-desktop", "hero-mobile", "computers", "phones", "software", "network", "diagnostics", "router", "workbench", "finale", "coverage")),
+)
 
 
 def https_base(value):
@@ -51,7 +68,7 @@ def main():
         parser.error("Repair destination must be on a separate site")
 
     files = COMMON + (MASSAGE + ("assets/images/social-repair.jpg",) if massage
-                      else REPAIR + ("assets/images/repair-devices.svg",))
+                      else REPAIR + REPAIR_3D + ("assets/images/repair-devices.svg",))
     if massage and not args.repair_url:
         files += ("repair/index.html", "css/repair.css")
     for name in files:

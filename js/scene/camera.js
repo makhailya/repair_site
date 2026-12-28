@@ -1,0 +1,26 @@
+/** Camera poses fit both landscape and portrait. No camera state accumulated from scroll. */
+const poses={
+ CINEMATIC:{pos:[-4.8,3.55,5.75],target:[0,.8,-.22],fov:36},
+ FRONT:{pos:[0,2.1,6.6],target:[0,.85,-.1],fov:36},
+ REAR:{pos:[-3.5,2.8,-6.5],target:[0,.75,-.24],fov:36},
+ SIDE:{pos:[6.5,1.65,.2],target:[0,.65,0],fov:35},
+ TOP:{pos:[0,7.2,.001],target:[0,.25,0],fov:36},
+ BOTTOM:{pos:[3.0,-5.9,3.6],target:[0,.1,0],fov:36},
+ ORBIT:{pos:[4.9,3.55,5.8],target:[0,.75,-.1],fov:36},
+ MACRO:{pos:[1.1,2.8,2.75],target:[0,.19,.05],fov:35},
+ PORTS:{pos:[-3.35,.8,.42],target:[-1.56,.18,-.05],fov:43},
+ EXPLODED:{pos:[4.8,4.2,5.9],target:[0,.65,-.1],fov:36},
+ MOBILE:{pos:[-3.4,2.75,5.95],target:[0,.72,-.16],fov:38},
+ INTERNAL:{pos:[-.25,-5.7,1.3],target:[0,.07,0],fov:34},
+ MOTHERBOARD:{pos:[.32,-3.15,-.49],target:[.32,.09,-.29],fov:42},
+ CPU:{pos:[-.52,-.88,-.35],target:[-.225,.093,-.57],fov:42},
+ RAM:{pos:[.8,-1.23,-.33],target:[.615,.088,-.61],fov:41},
+ SSD:{pos:[.92,-1.12,.28],target:[.705,.081,.094],fov:38},
+ WIFI:{pos:[-.43,-.92,.28],target:[-.205,.08,.092],fov:38},
+ BATTERY:{pos:[.45,-2.35,.97],target:[0,.055,.62],fov:38},
+ COOLING:{pos:[-.9,-2.1,-.38],target:[-.54,.062,-.72],fov:39},
+ FAN:{pos:[-1.08,-1.24,-.26],target:[-.865,.053,-.55],fov:39},
+ HEATPIPE:{pos:[-.58,-1.9,-.35],target:[-.34,.063,-.74],fov:35},
+ PCB_MACRO:{pos:[.76,-1.24,-.08],target:[.32,.08,-.29],fov:40},
+};
+export function poseFor(mode,aspect=1.5,composition='ASSEMBLED'){const internalMobile=mode==='MOBILE'&&composition!=='ASSEMBLED';const p=internalMobile?{pos:[-.25,-4.9,1.35],target:[0,.07,0],fov:38}:poses[mode]||poses.CINEMATIC;const target=p.target;const portrait=mode==='MOBILE'&&aspect<.85;const fov=portrait?52:p.fov;const scale=Math.max(1,Math.min(portrait?1.62:2.15,(portrait ? .82 : 1.12)/Math.max(.46,aspect)));return {pos:p.pos.map((v,i)=>target[i]+(v-target[i])*scale),target:[...target],fov};}
