@@ -67,121 +67,36 @@ addEventListener("resize", scheduleNavigation);
 addEventListener("pageshow", scheduleNavigation);
 scheduleNavigation();
 
-function startCircuitLights(stage) {
-  if (!CSS.supports("width", "1cqw") || !Element.prototype.animate) return [];
-
-  const { width, height } = stage.querySelector(".hero-art").viewBox.baseVal;
-  const animations = [...stage.querySelectorAll(".circuit-light")].map((light, index) => {
-    const trace = document.getElementById(`trace-${light.dataset.trace}`);
-    const length = trace.getTotalLength();
-    // Sample the SVG paths once. The browser moves small HTML layers along
-    // those points without repainting the SVG or measuring it on every frame.
-    const frames = Array.from({ length: 97 }, (_, step) => {
-      const progress = step / 96;
-      const point = trace.getPointAtLength(length * progress);
-      return {
-        transform: `translate3d(${point.x / width * 100}cqw, ${point.y / height * 100}cqh, 0)`,
-        opacity: Math.min(1, progress * 13, (1 - progress) * 13),
-      };
-    });
-    return light.animate(frames, {
-      duration: 10500 + index * 1900,
-      delay: -2100 - index * 2200,
-      iterations: Infinity,
-    });
-  });
-  stage.setAttribute("data-circuit-ready", "");
-  return animations;
+// HTML remains complete without this enhancement. No 3D module is loaded for static preferences.
+const root=document.documentElement;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
+const connection=navigator.connection;
+const motionToggle=document.querySelector('#animation-toggle')||document.querySelector('.motion-toggle');
+const motionKey='repair.decorativeMotion';
+let paused=false,lastMotion=null;
+try{paused=localStorage.getItem(motionKey)==='paused';}catch{}
+const params=new URLSearchParams(location.search);
+const motionAllowed=()=>!paused&&!reduced.matches&&!connection?.saveData&&params.get('static')!=='1'&&params.get('quality')!=='STATIC';
+const motionRegions=[...document.querySelectorAll('[data-motion]')],motionVisible=new Set();
+function syncMotion(){
+ const enabled=motionAllowed();
+ root.toggleAttribute('data-motion-paused',!enabled);
+ if(motionToggle){motionToggle.hidden=reduced.matches||Boolean(connection?.saveData)||params.get('static')==='1'||params.get('quality')==='STATIC';motionToggle.setAttribute('aria-pressed',String(enabled));}
+ for(const region of motionRegions){const running=enabled&&!document.hidden&&motionVisible.has(region);region.toggleAttribute('data-motion-running',running);if(running)region.setAttribute('data-motion-ready','');else for(const key of ['--tilt-x','--tilt-y','--shine-x','--shine-y'])region.style.removeProperty(key);}
+ if(lastMotion!==enabled){lastMotion=enabled;dispatchEvent(new CustomEvent('repair-motion',{detail:{enabled}}));}
 }
-
-if ("IntersectionObserver" in window) {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
-  const toggle = document.querySelector(".motion-toggle");
-  const regions = [...document.querySelectorAll("[data-motion]")];
-  const hero = document.querySelector(".hero");
-  const heroVisual = hero.querySelector("[data-motion]");
-  const visible = new Set();
-  let circuitLights;
-  let paused = false;
-  let pointerFrame = 0;
-  const motionKey = "repair.decorativeMotion";
-
-  try {
-    paused = localStorage.getItem(motionKey) === "paused";
-  } catch {
-    // The control still works for the current page when storage is disabled.
-  }
-
-  function resetPointer() {
-    cancelAnimationFrame(pointerFrame);
-    pointerFrame = 0;
-    heroVisual.style.removeProperty("--move-x");
-    heroVisual.style.removeProperty("--move-y");
-  }
-
-  function syncMotion() {
-    const enabled = !reduced.matches && !paused;
-    document.documentElement.toggleAttribute("data-motion-paused", !enabled);
-    toggle.hidden = reduced.matches;
-    toggle.setAttribute("aria-pressed", String(enabled));
-    for (const region of regions) {
-      const running = enabled && !document.hidden && visible.has(region);
-      if (running) region.setAttribute("data-motion-ready", "");
-      region.toggleAttribute("data-motion-running", running);
-    }
-    const heroRunning = heroVisual.hasAttribute("data-motion-running");
-    if (heroRunning) circuitLights ??= startCircuitLights(heroVisual);
-    for (const light of circuitLights ?? []) {
-      if (heroRunning && light.playState === "paused") light.play();
-      if (!heroRunning && light.playState === "running") light.pause();
-    }
-    if (!heroRunning || !finePointer.matches) resetPointer();
-  }
-
-  const motionObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) visible.add(entry.target);
-      else visible.delete(entry.target);
-    }
-    syncMotion();
-  });
-  regions.forEach(region => motionObserver.observe(region));
-
-  toggle.addEventListener("click", () => {
-    paused = !paused;
-    try {
-      localStorage.setItem(motionKey, paused ? "paused" : "playing");
-    } catch {
-      // Storage is optional.
-    }
-    syncMotion();
-  });
-  document.addEventListener("visibilitychange", syncMotion);
-  reduced.addEventListener("change", syncMotion);
-  finePointer.addEventListener("change", syncMotion);
-  syncMotion();
-
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      if (!paused && !reduced.matches && !document.hidden) {
-        entry.target.setAttribute("data-entered", "");
-      }
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.08 });
-  document.querySelectorAll("[data-reveal]").forEach(node => revealObserver.observe(node));
-
-  hero.addEventListener("pointermove", event => {
-    if (pointerFrame || !finePointer.matches || event.pointerType !== "mouse"
-      || !heroVisual.hasAttribute("data-motion-running")) return;
-    pointerFrame = requestAnimationFrame(() => {
-      pointerFrame = 0;
-      const rect = hero.getBoundingClientRect();
-      heroVisual.style.setProperty("--move-x", `${((event.clientX - rect.left) / rect.width - 0.5) * 14}px`);
-      heroVisual.style.setProperty("--move-y", `${((event.clientY - rect.top) / rect.height - 0.5) * 10}px`);
-    });
-  }, { passive: true });
-  hero.addEventListener("pointerleave", resetPointer);
+motionToggle?.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem(motionKey,paused?'paused':'playing');}catch{}syncMotion();});
+reduced.addEventListener('change',syncMotion);connection?.addEventListener?.('change',syncMotion);document.addEventListener('visibilitychange',syncMotion);finePointer.addEventListener('change',syncMotion);
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)motionVisible.add(entry.target);else motionVisible.delete(entry.target);}syncMotion();});motionRegions.forEach(n=>observer.observe(n));
+ const reveal=new IntersectionObserver(entries=>{for(const entry of entries){if(motionAllowed())entry.target.toggleAttribute('data-entered',entry.isIntersecting);else entry.target.removeAttribute('data-entered');}},{threshold:.08});document.querySelectorAll('[data-reveal]').forEach(n=>reveal.observe(n));
 }
+for(const card of document.querySelectorAll('.service-card')){
+ let rect=null;
+ card.addEventListener('pointerenter',()=>{rect=card.getBoundingClientRect();});
+ card.addEventListener('pointermove',e=>{if(!rect||e.pointerType!=='mouse'||!finePointer.matches||!motionAllowed())return;const x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width)),y=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height));card.style.setProperty('--tilt-x',((.5-y)*4).toFixed(2)+'deg');card.style.setProperty('--tilt-y',((x-.5)*4).toFixed(2)+'deg');card.style.setProperty('--shine-x',(x*100).toFixed(1)+'%');card.style.setProperty('--shine-y',(y*100).toFixed(1)+'%');},{passive:true});
+ card.addEventListener('pointerleave',()=>{rect=null;for(const key of ['--tilt-x','--tilt-y','--shine-x','--shine-y'])card.style.removeProperty(key);});
+}
+syncMotion();
+if(document.querySelector('#cinematic-story'))import('./site-cinematic.js').then(({initCinematic})=>initCinematic({motionAllowed})).catch(()=>root.setAttribute('data-cinematic-fallback','module'));

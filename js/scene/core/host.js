@@ -70,7 +70,7 @@ export class SceneHost {
       renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: true,
-        alpha: false,
+        alpha: Boolean(options.transparent),
         depth: true,
         stencil: false,
         powerPreference: 'high-performance',
@@ -91,7 +91,7 @@ export class SceneHost {
     renderer.toneMappingExposure = 1.08;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
-    renderer.setClearColor(0x080d16, 1);
+    renderer.setClearColor(0x080d16, options.transparent ? 0 : 1);
 
     this._registry.add(() => {
       safeDispose(() => renderer.renderLists?.dispose?.());

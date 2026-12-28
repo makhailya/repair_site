@@ -28,3 +28,6 @@
 
 ### 007–008 · этап приёмки
 Реализовать только Scene Lab и Scroll Lab: разборка/сборка, три композиции, два стиля Camera Director, mobile framing, Explorer, тесты. После приёмки — отдельное решение о 009. Production, remote, Pages не менять.
+
+### 009–011 · настоящая главная, локальная визуальная приёмка
+Hero, motion, Hybrid/ Product, native sticky, captions/callouts/Explorer, Bento и статические fallback, безопасная упаковка, SEO и тестирование. После 011 остановиться. 012 — только отдельное задание. Не меняем Pages и production branch до отдельного согласия.

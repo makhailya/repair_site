@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-# Production packaging remains unchanged for REPAIR-3D-000..006.
+# Dev package extends the exact production allowlist; labs and OrbitControls are dev-only.
 BASE = ('dev/scene-lab/index.html', 'dev/scene-lab/lab.css', 'dev/scene-lab/lab.js',
         'dev/scene-lab/poster.webp', 'dev/scene-lab/poster-mobile.webp',
         'dev/scroll-lab/index.html', 'dev/scroll-lab/scroll.css', 'dev/scroll-lab/scroll.js',
@@ -16,10 +16,10 @@ BASE = ('dev/scene-lab/index.html', 'dev/scene-lab/lab.css', 'dev/scene-lab/lab.
         'js/vendor/three/addons/controls/OrbitControls.js')
 CORE = ('host.js', 'loop.js', 'quality.js', 'lifecycle.js', 'scroll.js', 'gpu-timer.js')
 WORLD = ('laptop.js', 'laptop-keys.js', 'laptop-ports.js', 'laptop-shapes.js', 'studio.js', 'mechanical-spec.js', 'inspection.js', 'effects.js',
-         'internals.js', 'internals-shapes.js', 'internals-pcb.js', 'internals-cooling.js')
+         'internals.js', 'internals-shapes.js', 'internals-pcb.js', 'internals-cooling.js', 'site-ambient.js')
 
 
-MECHANICS = ('assembly-timeline.js', 'attachment-graph.js', 'screw-motion.js', 'assembly-controller.js', 'assembly-presets.js', 'director.js', 'explorer.js', 'guides.js')
+MECHANICS = ('assembly-timeline.js', 'attachment-graph.js', 'screw-motion.js', 'assembly-controller.js', 'assembly-presets.js', 'director.js', 'explorer.js', 'guides.js', 'cover-shadow.js')
 
 def package(output: Path, *, partial=False):
     files = BASE + tuple(f'js/scene/core/{name}' for name in CORE) + tuple(f'js/scene/world/{name}' for name in WORLD) + tuple(f'js/scene/mechanics/{name}' for name in MECHANICS)

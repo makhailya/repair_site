@@ -9,7 +9,7 @@ export const VARIANTS=Object.freeze({
  midnight:{name:'Midnight Circuit',body:'#1e3047',pad:'#263851',trim:'#4a657c',key:'#101b2c',insert:'#254366'},
  'titanium-midnight':{name:'Titanium Midnight',body:'#89949f',pad:'#576d82',trim:'#b1c8da',key:'#111a29',insert:'#254366'}
 });
-export function createLaptop(T) {
+export function createLaptop(T,{initialVariant="graphite",compactArt=false}={}) {
  const group=new T.Group();group.name='Tech Precision / serviceable notebook';
  const parts={};const register=(key,parent=group)=>{const g=new T.Group();g.name=key;g.userData.component=key;parts[key]=g;parent.add(g);return g;};
  const chassis=register('chassis'),bottom=register('bottom'),keys=register('keyboard'),pad=register('trackpad'),hinges=register('hinges'),ports=register('ports'),feet=register('feet'),screws=register('screws'),vents=register('vents');
@@ -70,11 +70,11 @@ export function createLaptop(T) {
  const dot=set(chassis,new T.SphereGeometry(.006,8,5),mats.led,1.602,.111,.39,'charge indicator');dot.scale.set(.32,.68,1.8);
  const materialSet=new Set();group.traverse(o=>{if(o.material)materialSet.add(o.material)});let chosen='',wire=false,freed=false;
  function setVariant(id){if(!Object.hasOwn(VARIANTS,id))id='graphite';const v=VARIANTS[id];for(const k of ['shell','trim','key','pad','portInsert'])mats[k].color.set(v[{shell:'body',trim:'trim',key:'key',pad:'pad',portInsert:'insert'}[k]]);
-  mats.bottom.color.set(v.body).lerp(new T.Color('#778592'),.18);if(!maps.has(id))maps.set(id,displayArt(T,id));screenMat.map=maps.get(id);screenMat.needsUpdate=chosen==='';chosen=id;return id;}
+  mats.bottom.color.set(v.body).lerp(new T.Color('#778592'),.18);if(!maps.has(id))maps.set(id,displayArt(T,id,{compact:compactArt}));screenMat.map=maps.get(id);screenMat.needsUpdate=chosen==='';chosen=id;return id;}
  function setLidAngle(deg){const a=Math.min(135,Math.max(0,Number.isFinite(+deg)?+deg:105));display.rotation.x=-a*Math.PI/180;return a;}
  function setWireframe(v){wire=!!v;materialSet.forEach(mat=>{if('wireframe'in mat)mat.wireframe=wire;});}
  function dispose(){if(freed)return;freed=true;disposeTree(group,maps.values());maps.clear();}
- setVariant('graphite');setLidAngle(108);
+ setVariant(initialVariant);setLidAngle(108);
  return {group,parts,setLidAngle,setVariant,setWireframe,dispose,keyCount:keyInfo.count,screwMounts:SERVICE_SCREWS,attachmentMarkers:markers,
   setBodyColor(hex){if(/^#[0-9a-f]{6}$/i.test(hex))mats.shell.color.set(hex);},
   setFinish(x){mats.shell.roughness=Math.min(.85,Math.max(.12,Number(x)||.43));}};

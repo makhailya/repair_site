@@ -114,6 +114,21 @@ def check():
             if fragment and target in pages:
                 require(any(attrs.get("id") == fragment for _, attrs in pages[target].tags),
                         f"Broken anchor: {relative}: {reference}")
+    if (ROOT / "js/site-cinematic.js").is_file():
+        from package_site import COMMON, REPAIR, REPAIR_3D
+        allowed = set(COMMON + REPAIR + REPAIR_3D + ("assets/images/repair-devices.svg",))
+        if (ROOT / "robots.txt").is_file():
+            allowed.add("robots.txt")
+        actual = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*") if p.is_file()}
+        require(actual == allowed, f"Production allowlist mismatch: missing {allowed - actual}; extra {actual - allowed}")
+        for key in actual:
+            target = ROOT / key
+            require(not target.is_symlink(), f"Symlink in production: {key}")
+            if key.endswith(".js") and not key.startswith("js/vendor/"):
+                for imp in re.findall(r"(?:\bfrom\s*|\bimport\s*\()\s*['\"]([^'\"]+)['\"]", target.read_text()):
+                    require(imp.startswith("."), f"Nonlocal runtime import {key}: {imp}")
+                    local = (target.parent / imp).resolve()
+                    require(local.is_relative_to(ROOT) and local.is_file(), f"Missing runtime import {key}: {imp}")
     print(f"OK: {len(pages)} HTML pages, {len(locs)} sitemap URLs, local links and JSON-LD")
 
 

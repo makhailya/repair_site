@@ -15,3 +15,10 @@
 - [x] Three presets × portrait/landscape, two camera styles, native scroll lengths, reversible Scene Lab controls, Component Explorer.
 - [x] Test 100 cycles, 1000 random progress states, twenty visual cycles, actual context restore and legacy regression.
 - [ ] Owner visual acceptance on physical iPhone (not claimed complete); choose composition and camera. 009 after explicit owner direction only.
+
+### REPAIR-3D-009–011
+- [x] 009 HTML-first cinematic Hero, alpha poster, adaptive camera, original display shader/intro; mobile A/B.
+- [x] 010 native sticky reversible 007–008, Hybrid Cinematic, captions from actual services, projected callouts, optional raycast Explorer, skip/MAX.
+- [x] 011 four original alpha WebP Bento, hover CSS-depth, existing 22 services and 5 diagnostic steps, router/FAQ/contacts/SEO.
+- [x] Runtime allowlist, no OrbitControls/debug guides/dev/ in production; independent dev package; safe Pages publication plan.
+- [ ] Личная визуальная приёмка на физическом iPhone, решение о дальнейшей разработке и отдельно о публикации.

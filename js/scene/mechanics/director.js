@@ -36,6 +36,17 @@ const engineering=[
  [.852,[.04,.29,.26],[.44,2.78,1.73],38,'wide'],
  product.at(-1)
 ];
+// The site uses the calm Product arc plus three specific mechanical beats:
+// a single captive screw, battery connector, and the exposed CPU / copper.
+const hybrid=[
+ ...product.filter(row=>row[0]<=.20),
+ engineering.find(row=>row[0]===.23),
+ ...product.filter(row=>row[0]>.23&&row[0]<=.46),
+ engineering.find(row=>row[0]===.51),
+ ...product.filter(row=>row[0]>.51&&row[0]<.79),
+ engineering.find(row=>row[0]===.78),
+ ...product.filter(row=>row[0]>=.866)
+];
 const finals={
  stack:[[0,1.42,-.45],[-2.85,2.55,6.45],36,'wide'],
  orbital:[[0,1.44,-.27],[.54,5.63,6.45],37,'wide'],
@@ -98,7 +109,7 @@ export function createDirector(T,camera){
   destination.copy(aim).addScaledVector(vz,d);camera.position.lerp(destination,weight);
  }
  function build(style,preset,aspect){
-  const mobile=aspect<.86,rows=style==='engineering'?engineering:product;
+  const mobile=aspect<.86,rows=style==='engineering'?engineering:style==='hybrid'?hybrid:product;
   const final=(mobile?portraitFinals:finals)[preset]||(mobile?portraitFinals:finals).stack;
   const keys=[...rows,[1,...final]].map(([p,target,arm,fov,kind],i)=>{
    const aim=new T.Vector3(...target);let pos=aim.clone().add(new T.Vector3(...arm));
@@ -120,7 +131,7 @@ export function createDirector(T,camera){
   let t=clamp((p-a.p)/(b.p-a.p));t=t*t*(3-2*t);
   camera.position.lerpVectors(a.pos,b.pos,t);camera.quaternion.copy(a.quat).slerp(b.quat,t);
   const f=a.fov+(b.fov-a.fov)*t;if(camera.aspect!==aspect||camera.fov!==f){camera.aspect=aspect;camera.fov=f;camera.updateProjectionMatrix();}
-  baseAim.lerpVectors(a.aim,b.aim,t);const mobile=aspect<.86,eng=style==='engineering';
+  baseAim.lerpVectors(a.aim,b.aim,t);const mobile=aspect<.86,eng=style==='engineering'||style==='hybrid';
   frameSubjects(turning,p,preset,mobile,envelope(p,.106,.133,.182,.199),style,baseAim);
   // Keep the entire footprint in engineering establishing shots, while the
   // deliberate screw and battery-connector macro beats may crop the deck.

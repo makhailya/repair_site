@@ -36,7 +36,7 @@ export function canvasMap(T,w,h,paint,colour=true) {
   const c=document.createElement('canvas');c.width=w;c.height=h;paint(c.getContext('2d'),w,h);
   const map=new T.CanvasTexture(c);map.colorSpace=colour?T.SRGBColorSpace:T.NoColorSpace;map.anisotropy=4;return map;
 }
-export function displayArt(T,variant) {
+export function displayArt(T,variant,{compact=false}={}) {
   // Parametric light study: three nested sheets of anodised foil. Extend the
   // strips far beyond the display so neither end can look like a clipped tile.
   const pal={
@@ -46,7 +46,7 @@ export function displayArt(T,variant) {
     'titanium-midnight':{base:'#080e20',shadow:'#172b45',metal:[127,174,225],rim:[221,242,250]}
   }[variant];
   const rgb=(a)=>'rgb('+a.map(v=>Math.max(0,Math.min(255,Math.round(v)))).join(',')+')';
-  return canvasMap(T,1024,640,(c,W,H)=>{
+  return canvasMap(T,compact?768:1024,compact?480:640,(c,W,H)=>{
     const glow=c.createRadialGradient(W*.81,H*.22,0,W*.68,H*.36,W*.88);glow.addColorStop(0,pal.shadow);glow.addColorStop(1,pal.base);c.fillStyle=glow;c.fillRect(0,0,W,H);
     // Each strip independently twists. Its bright rolled upper edge is a
     // continuous silhouette, not an emissive line pasted on top of a gradient.
@@ -55,7 +55,7 @@ export function displayArt(T,variant) {
         const arc=mid+.143*Math.cos(t*7.9+phase)-.39*t+.055*Math.sin(t*3.1+phase);
         const sweep=(.096+.26*(.5+.5*Math.cos(t*5.25+phase+v*.78)))*scale;
         return H*(arc+v*sweep+.032*Math.sin(Math.PI*v)*Math.sin(t*7+phase));};
-      const bands=82,seg=108,X=i=>-48+(W+96)*i/seg;
+      const bands=compact?44:82,seg=compact?64:108,X=i=>-48+(W+96)*i/seg;
       for(let j=bands-1;j>=0;j--){const v=j/bands,vl=(j+1.25)/bands;
         const val=(.38+.96*Math.exp(-Math.pow((v-.15)/.19,2))+.22*Math.pow(v,3))*gain;
         const mix=Math.exp(-Math.pow((v-.04)/.065,2))*.72;

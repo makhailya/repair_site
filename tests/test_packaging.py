@@ -1,4 +1,4 @@
-"""Production remains separate from the dev-only Tech Precision Lab."""
+"""Production runtime is allowlisted separately from dev-only Tech Precision Labs."""
 from pathlib import Path
 import hashlib
 import subprocess
@@ -23,7 +23,12 @@ def test_isolated_lab_package_preserves_all_production_bytes(tmp_path):
     run('package_scene_lab.py', lab)
     run('check_scene_lab.py', lab)
     baseline, combined = files(public), files(lab)
-    assert len(baseline) == 13
+    assert "js/site-cinematic.js" in baseline
+    assert "js/vendor/three/three.module.js" in baseline
+    assert "js/vendor/three/addons/controls/OrbitControls.js" not in baseline
+    assert "js/scene/mechanics/guides.js" not in baseline
+    assert "js/scene/core/scroll.js" not in baseline
+    assert not any(k.startswith("dev/") for k in baseline)
     assert all(combined[k] == v for k, v in baseline.items())
     assert 'dev/scene-lab/index.html' in combined
     assert 'dev/scene-lab/index.html' not in baseline
