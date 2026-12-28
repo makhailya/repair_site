@@ -22,3 +22,10 @@
 - [x] 011 four original alpha WebP Bento, hover CSS-depth, existing 22 services and 5 diagnostic steps, router/FAQ/contacts/SEO.
 - [x] Runtime allowlist, no OrbitControls/debug guides/dev/ in production; independent dev package; safe Pages publication plan.
 - [ ] Личная визуальная приёмка на физическом iPhone, решение о дальнейшей разработке и отдельно о публикации.
+
+### REPAIR-3D-012–014 — локальная приёмка
+- [x] 012: Hero poster/first-frame match и умеренное увеличение mobile B; hover shine, пять исходных этапов, общие PCB/cooling resources, spatial Laser/Circuit/Thermal/Hybrid, абсолютные состояния, static/sticky сравнение.
+- [x] 013: три корпуса Graphite Pro / Titanium Network / Midnight Performance, четыре шарнира, 4 LAN + 1 WAN, Power/WPS/Reset, LED, винты/ножки/стыки/маркировка. Абсолютная вставка RJ45 и закреплённый конец кабеля, сферический camera orbit, семь ракурсов.
+- [x] 014: Waves / Volume / Streams / Hybrid, Connected Home, OpenWrt illustrative, dev-only Home Coverage corner/center, опциональный hover/tap без scroll interception, общие quality/pause/restore.
+- [x] 18 ширин×движков для новых миров, 36 переключений со стабильными resources, 30 циклов механики маршрутизатора по 101 точке, весь исходный functional regression, Axe и ручные выборки контраста.
+- [ ] Личная визуальная приёмка на физическом iPhone, выбор пресета и решение о дальнейшем этапе. Никаких push/merge/PR/deploy; 015 не начат.

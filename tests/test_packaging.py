@@ -31,6 +31,10 @@ def test_isolated_lab_package_preserves_all_production_bytes(tmp_path):
     assert not any(k.startswith("dev/") for k in baseline)
     assert all(combined[k] == v for k, v in baseline.items())
     assert 'dev/scene-lab/index.html' in combined
+    assert 'dev/router-lab/index.html' in combined
+    assert 'dev/router-lab/coverage.js' not in baseline
+    assert 'js/scene/world/diagnostics-world.js' in baseline
+    assert 'js/scene/world/router-world.js' in baseline
     assert 'dev/scene-lab/index.html' not in baseline
     assert all(not p.startswith(('.git', 'docs/', 'tests/', 'scripts/')) for p in combined)
 

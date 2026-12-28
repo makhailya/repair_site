@@ -42,3 +42,16 @@ python3 -m http.server 8252 --bind 127.0.0.1 --directory "$root"
 - ?mobileHero=a|b, ?labels=0, ?transition=calm, ?quality=ULTRA|HIGH|MEDIUM|LOW|AUTO.
 
 Desktop по умолчанию Orbital/Hybrid 400svh, mobile Stack/Product 300svh. Вариант B (CTA до модели) по умолчанию. Все 22 услуги, контакты, FAQ, URL, локальный SEO и JSON-LD сохранены. GitHub Pages сейчас legacy-source; перед публикацией нужен отдельный согласованный переход только на allowlist-артефакт: [план](docs/PAGES_RELEASE_PLAN.md).
+
+## REPAIR-3D-012–014 — Digital Diagnostics & Connected Home
+
+Три мира на настоящей странице: ноутбук → диагностика → домашняя сеть. Один переносимый canvas/SceneHost/FrameLoop; CSS sticky и нативный скролл, статические изображения остаются, пока мир не готов. Новые объекты создаются только при приближении к соответствующему разделу; домашние устройства и поле — после 60% истории роутера. Все тексты услуг, оговорки, SEO и MAX сохранены.
+
+- `#diagnostics` — пять существующих этапов и визуальная диагностика. `?diagnostics=laser|circuit|thermal|hybrid#diagnostics`, `?diagLayout=static#diagnostics` — сравнение пресетов/компоновок.
+- `#router-focus` — четыре направления услуг. `?router=graphite|titanium|midnight&wifi=waves|volume|streams|hybrid#router-focus`. По умолчанию Titanium Network + Hybrid B/C; `?routerView=home|openwrt|ports|leds|front|rear|top|threequarter|mobile#router-focus` — отдельный ракурс.
+- `dev/router-lab/?variant=titanium&view=ports` — семь контрольных ракурсов, прогресс, воспроизведение, три модели и режимы.
+- `dev/router-lab/?world=diagnostics&preset=thermal&progress=.75` — диагностика.
+- `dev/router-lab/?world=coverage&placement=corner` и `placement=center` — эксперимент квартиры, только dev. Не радиочастотный расчёт; никаких dBm, температур, скоростей или гарантированного покрытия.
+- `?static=1`, reduced-motion, Save-Data, пауза, no-JS/no-WebGL: исходные HTML-тексты, FAQ и CTA остаются доступны. Никаких внешних runtime-зависимостей.
+
+Сборка как выше, labs-only расширение строго по allowlist. Действующий Pages не менялся. После 014 — визуальная приёмка владельца, 015 только отдельной задачей.

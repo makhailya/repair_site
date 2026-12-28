@@ -83,3 +83,46 @@ Restore: реальные WEBGL_lose_context и rebuild app, image MAE 0.0, SHA-
 26 реальных M4 профилей (11 desktop Chromium ULTRA, 11 mobile viewport 390 DPR3 MEDIUM, 4 WebKit HIGH) rAF 59.88–60.13 FPS, Chromium GPU p95 максимум 7.26 ms desktop / 1.97 ms mobile viewport, WebKit GPU timer unavailable. CPU submit одиночного кадра до 3.60 ms, max draw 152 / triangles 85143. Hero 60/47076 (прозрачный floor), финал desktop 148/81113, scroll p95 7.11 ms, explorer 26/27862. 6 quality tiers и 4 pause/resume, synthetic BFCache, offscreen pause — PASS.
 Axe 18 фаз 0 violations, 90 фактических выборок контраста UI 90/90, incomplete градиенты/aria-label не выдаём за полный аудит. 20/20 browser (15 прежних + 5 сайта), 15/15 Node, 2/2 pytest, Ruff. Физический iPhone не измерялся.
 Production-пакет feature 52 файла (2 684 406 B); dev pack 64 файла (2 822 739 B). 13 уже публичных SHA production совпали. Изменения Pages запрещены до отдельной приёмки.
+
+## 012–014 · Digital Diagnostics & Connected Home (28.12.2026)
+Расширенный Lighthouse, те же 6.5s pauseAfterLoad/FCP, тот же Mac, штатная simulate throttling. 5 Mobile + 5 Desktop, все 10/10 загрузили scene/app.js и three.module.js; все 10/10 не запрашивали internals.js, diagnostics-world.js, router-world.js/network-field.js при начальном открытии. 011 используется как контролируемый исходный baseline.
+
+| Метрика | 011 | 014 |
+|---|---:|---:|
+| Mobile performance (все 5) | 99 | 99 |
+| Desktop performance (все 5) | 100 | 100 |
+| Mobile LCP p50 / worst, ms | 1580.89 / 1581.48 | 1580.48 / 1581.47 |
+| Mobile TBT p50 / worst, ms | 97.5 / 112 | 99 / 114 |
+| Desktop LCP p50 / worst, ms | 406.16 / 413.09 | 485.36 / 486.50 |
+| Desktop TBT, ms | 0 | 0 |
+| Accessibility / Best Practices / SEO | 100/100/100 | 100/100/100 (10/10) |
+| CLS | 0 | 0 (10/10) |
+
+Desktop LCP вырос ~79ms после большей точной alpha hero-картинки, не ухудшив score; Mobile LCP практически идентичен. Целевые Lighthouse, LCP <2.5s, TBT <150ms, CLS0 соблюдены.
+
+33 проверенных M4-профиля: 14 Chromium 1440×900 DPR2 ULTRA, 14 Chromium 390×844 DPR3 MEDIUM, 5 WebKit 390×844 DPR2 HIGH. Chromium 59.80–60.04 FPS, WebKit 57.24–60.02 (57.24 при резких переключениях), WebKit GPU таймер не поддерживается (null). Измеряли реальный EXT_disjoint_timer_query_webgl2, а не CPU submit. Максимум 5.964 ms GPU p95 desktop / 2.188 ms mobile viewport, до 152 calls и 85 143 triangles (как 011). Последний измеренный CPU submit до 3.3/2.7ms — не сравнивать с max одиночного кадра 011; rAF p95 ≤18.4/18.5ms Chromium, max27ms WebKit при переключениях.
+
+| Сцена | GPU p95 desktop, ms | mobile viewport, ms |
+|---|---:|---:|
+| Hero | 2.426 | 0.682 |
+| Разборка reveal | 5.132 | 1.596 |
+| Диагностика | 2.128 | 1.194 |
+| Сканер | 2.238 | 1.243 |
+| Анализ | 2.581 | 1.359 |
+| Thermal | 2.220 | 1.269 |
+| Роутер / антенны | 1.434 | 0.896 |
+| Ethernet | 2.089 | 1.055 |
+| Wi-Fi | 1.628 | 0.941 |
+| Connected Home | 1.677 | 0.948 |
+| OpenWrt | 2.343 | 1.192 |
+| Home Coverage (dev) | 3.015 | 0.475 |
+| Полная прогретая прокрутка | 5.178 | 1.848 |
+| Быстрые переходы | 5.964 | 2.188 |
+
+Полная прогретая прокрутка 59.83/60.00/59.33 FPS Chromium desktop/mobile viewport/WebKit; 18 быстрых переключений 59.82/59.80/57.24 FPS. В этих прогретых прогонах Chromium longtask observer не зафиксировал >50ms задач. Сопоставимые Hero 011→014 3.114→2.426 ms desktop/0.691→0.682 mobile GPU p95, reveal 5.601→5.132/1.704→1.596 (одинаковые draw/triangles); профиль полного сайта 014 шире, чем скролл Hero в 011, max профилей не трактуем как строго одинаковый benchmark.
+
+Отдельный замер Astra 960×660/DPR1, 64 GPU queries: Wi-Fi waves .738, volume .823, streams .746, hybrid .803 ms p95; coverage .813; diagnostics laser 1.059, circuit 1.056, thermal 1.074 ms. Все 59.97–60.09 FPS, не физический телефон. 
+36 переключений после полного прогрева: 219 geometries / 20 textures / 33 programs, тот же UUID environment/PMREM, грубый Chromium heap после GC 15.2 MB → 15.2 MB во всех 12 проверках. Никаких дополнительных render targets в новых мирах. Учтена одноразовая lazy-аллокация после первого перехода, не выдаётся за прогрессирующий leak.
+25/25 browser (20 011 + 5 новых), 15/15 Node, 2/2 pytest, Ruff. Axe 34 фазы 0 нарушений; 151/151 фактических выборок цветов поверх отрендеренных фонов, min 6.207:1 при требуемом 4.5 или 3; min запас 1.707. Incomplete color-contrast/label-content-name-mismatch дополнительно рассмотрены; не заявляем физический iPhone или полный WCAG аудит.
+Feature production 58 файлов / 2 823 776 B (+139 370 B, +5.19% от 011); Lab 74 / 2 971 431 B. 13/13 публичных production-файлов HTTP200 SHA256 exact; remote production a5ba009, remote feature отсутствует.
+Холодный реальный проход с первого Hero до конца страницы за 10.5s, без предварительной загрузки новых миров: Chromium desktop 59.81 FPS / p95 17.8ms / max33.4ms, mobile viewport 59.81 /18 /33.4; 4 lazy imports (internals/diagnostics/router/network field), ровно один canvas, все три мира сменились. По одной long task 56/51ms при первой загрузке мира. WebKit 59.14 FPS / p95 18ms / единичный max95ms; PerformanceObserver longtask недоступен/не сообщил записей, GPU query недоступен. Прогретые проходы без Long Task >50ms Chromium. Это desktop Mac + мобильные viewport, а не физический iPhone.
