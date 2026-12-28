@@ -5,3 +5,6 @@
 - Onest/Unbounded — существующие local OFL fonts, license files `assets/fonts/OFL-*.txt` не менялись.
 - Public inspiration links в DESIGN_SYSTEM; ни код, ни ассеты этих каталогов не скачаны/скопированы.
 - 004–006: оригинальная процедурная PCB и внутренние узлы, labels/texture atlases, solder/trace artwork, fan and cooling; сторонних 3D или фото не использовано. Референсы топологии, не копирование: https://www.ifixit.com/Guide/How%2Bto%2BRepaste%2Ba%2BLaptop/158549 ; https://www.ifixit.com/Guide/Dell+Latitude+5401+Fan+and+Heat+Sink+Assembly+Replacement/216741 ; https://www.ifixit.com/Guide/ASUS+Laptop+Battery+SSD+and+RAM+Removal/189755 ; https://guides.frame.work/Guide/Upgrade%2Busing%2BBottom%2BCover%2BUpgrade%2BKit/774.
+
+## 009–011
+Шесть alpha WebP в assets/images/cinematic: hero-desktop/mobile — рендер оригинальной собственной модели 008; computers — существующая RAM/SSD; phones, software, network — оригинальные процедурные модели и материалы, отрендеренные локально Three.js. Авторская экспериментальная графика проекта, без сторонних изображений, брендов или видео. Обои дисплея — существующая оригинальная процедурная текстура с shader-искажением в реальном времени; не загружаются внешние видео/текстуры. Three.js остаётся локальной лицензированной зависимостью; файл LICENSE включён в allowlist.
