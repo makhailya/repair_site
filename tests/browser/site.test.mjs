@@ -1,3 +1,4 @@
+import {installCinematicQA} from './qa-fixture.mjs';
 import {before,after,test} from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
@@ -6,7 +7,7 @@ const root=resolve(import.meta.dirname,'../..'),temp=fs.mkdtempSync(join(tmpdir(
 const MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.woff2':'font/woff2','.svg':'image/svg+xml','.jpg':'image/jpeg','.xml':'application/xml'};
 before(async()=>{execFileSync('python3',[join(root,'scripts/package_site.py'),join(temp,'repair_site')]);execFileSync('python3',[join(root,'scripts/check_site.py'),join(temp,'repair_site')]);server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1');let p=join(temp,decodeURIComponent(u.pathname));if(!p.startsWith(temp+'/'))return res.writeHead(404).end();if(p.endsWith('/'))p+='index.html';if(!fs.existsSync(p)||!fs.statSync(p).isFile())return res.writeHead(404).end();res.setHeader('content-type',MIME[p.slice(p.lastIndexOf('.'))]||'application/octet-stream');fs.createReadStream(p).pipe(res);});await new Promise(r=>server.listen(0,'127.0.0.1',r));base='http://127.0.0.1:'+server.address().port+'/repair_site/';cb=await chromium.launch({headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});wk=await webkit.launch({headless:true});});
 after(async()=>{await cb?.close();await wk?.close();await new Promise(r=>server?.close(r));fs.rmSync(temp,{recursive:true,force:true});});
-async function open(b,w=1440,h=900,opts={},suffix=''){const c=await b.newContext({viewport:{width:w,height:h},isMobile:w<=430,hasTouch:w<=430,deviceScaleFactor:1,...opts}),p=await c.newPage(),errors=[],bad=[],requests=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)bad.push([r.status(),r.url()])});p.on('request',r=>requests.push(r.url()));await p.goto(base+suffix);return {c,p,errors,bad,requests};}
+async function open(b,w=1440,h=900,opts={},suffix=''){const c=await b.newContext({viewport:{width:w,height:h},isMobile:w<=430,hasTouch:w<=430,deviceScaleFactor:1,...opts}),p=await c.newPage(),errors=[],bad=[],requests=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)bad.push([r.status(),r.url()])});p.on('request',r=>requests.push(r.url()));await installCinematicQA(c,base);await p.goto(base+suffix);return {c,p,errors,bad,requests};}
 const st=p=>p.evaluate(()=>window.__repairCinematic?.getState());
 const ready=p=>p.waitForFunction(()=>window.__repairCinematic?.getState().app?.status==='ready'&&document.documentElement.classList.contains('cinematic-ready'),null,{timeout:25000});
 const at=async(p,x)=>{await p.evaluate(x=>window.__repairCinematic.setProgress(x),x);await p.waitForFunction(x=>Math.abs(window.__repairCinematic.getState().progress-x)<.012,x,{timeout:10000});};
@@ -35,4 +36,26 @@ test('011 Component Explorer real click/tap + keyboard, visible service cards an
 });
 test('static fallback: reduced-motion, Save-Data, explicit STATIC, no JS, no WebGL',async()=>{
  for(const mode of ['static','reduced','save','no-js','no-webgl']){const c=await cb.newContext({viewport:{width:390,height:844},reducedMotion:mode==='reduced'?'reduce':'no-preference',javaScriptEnabled:mode!=='no-js'});if(mode==='save')await c.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true,addEventListener(){},removeEventListener(){}}}));if(mode==='no-webgl')await c.addInitScript(()=>{const f=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:f.call(this,t,...a);}});const p=await c.newPage(),requests=[];p.on('request',r=>requests.push(r.url()));try{await p.goto(base+(mode==='static'?'?quality=STATIC':''));await p.waitForTimeout(mode==='no-webgl'?3500:2100);assert.equal(await p.locator('canvas').count(),0);await preserved(p);assert.ok(await p.locator('.cinematic-poster img').isVisible());assert.ok(await p.evaluate(()=>document.querySelector('#cinematic-story').offsetHeight<innerHeight*1.5));if(mode!=='no-webgl')assert.ok(!requests.some(u=>u.includes('/js/vendor/three/')));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}finally{await c.close();}}
+});
+
+test('production without QA instrumentation: native scroll, Coverage, pause',async()=>{
+ for(const b of [cb,wk]){
+  const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),p=await c.newPage(),errors=[],bad=[];
+  p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)bad.push([r.status(),r.url()])});
+  try{
+   await p.goto(base);await p.waitForFunction(()=>document.documentElement.classList.contains('cinematic-ready'));
+   assert.equal(await p.evaluate(()=>typeof window.__repairCinematic),'undefined');
+   await p.evaluate(()=>scrollTo(0,document.querySelector('#cinematic-story').offsetHeight*.64));
+   await p.waitForFunction(()=>document.documentElement.classList.contains('cinematic-progressing'));
+   assert.equal(await p.locator('canvas').count(),1);
+   await p.locator('#coverage-title').scrollIntoViewIfNeeded();await p.locator('#coverage-title').click();
+   await p.locator('#coverage-viewport').scrollIntoViewIfNeeded();
+   await p.waitForFunction(()=>document.querySelector('#coverage-viewport').classList.contains('world-ready'));
+   await p.locator('#coverage-placement').selectOption('ap');await p.locator('#coverage-close').click();
+   assert.equal(await p.locator('#coverage-details').getAttribute('open'),null);
+   await p.locator('#animation-toggle').click();await p.waitForFunction(()=>document.querySelectorAll('canvas').length===0);
+   assert.equal(await p.evaluate(()=>typeof window.__repairCinematic),'undefined');
+   await preserved(p);assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
+  }finally{await c.close();}
+ }
 });

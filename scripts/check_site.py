@@ -124,6 +124,8 @@ def check():
         for key in actual:
             target = ROOT / key
             require(not target.is_symlink(), f"Symlink in production: {key}")
+            if key.endswith((".js", ".html", ".css")):
+                require(b"__repairCinematic" not in target.read_bytes(), f"QA interface in production: {key}")
             if key.endswith(".js") and not key.startswith("js/vendor/"):
                 for imp in re.findall(r"(?:\bfrom\s*|\bimport\s*\()\s*['\"]([^'\"]+)['\"]", target.read_text()):
                     require(imp.startswith("."), f"Nonlocal runtime import {key}: {imp}")

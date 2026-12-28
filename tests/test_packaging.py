@@ -51,3 +51,18 @@ def test_packager_refuses_existing_destination(tmp_path):
     result = subprocess.run([sys.executable, str(ROOT / 'scripts/package_scene_lab.py'), str(target)], capture_output=True)
     assert result.returncode != 0
     assert marker.read_text() == 'do not overwrite'
+
+
+def test_production_validation_rejects_leaked_cinematic_qa_interface(tmp_path):
+    public = tmp_path / "public"
+    run("package_site.py", public)
+    run("check_site.py", public)
+    assert all(b"__repairCinematic" not in p.read_bytes()
+               for p in public.rglob("*") if p.suffix in (".js", ".html", ".css"))
+    target = public / "js/site-cinematic.js"
+    with target.open("ab") as stream:
+        stream.write(b"\nwindow.__repairCinematic = {};\n")
+    result = subprocess.run([sys.executable, str(ROOT / "scripts/check_site.py"), str(public)],
+                            capture_output=True, text=True)
+    assert result.returncode != 0
+    assert "QA interface in production: js/site-cinematic.js" in result.stderr
