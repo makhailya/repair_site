@@ -43,4 +43,5 @@
 - [x] Mobile: независимые canvas/caption на narrow, short landscape nonsticky, safe-area, крупный текст/zoom 200% отключает pinned motion без потери текста и контактов, возврат к normal.
 - [x] 018: инструментирование User Timing (?profile=1), устранение двойного resize framebuffer через Three r188 setDrawingBufferSize, без изменения DPR/материалов.
 - [x] 020: художественный аудит Astra с реальными 016/RC1 кадрами; два P1 устранены, P2 compact landscape documented.
-- [ ] 019–021: финальные численные результаты, непрерывный стресс, reproducible artifact, подтверждённая передача и физическая приёмка владельца; не выполнять 022 до отдельного разрешения.
+- [x] 019–021: 31 browser group, 42 viewport, 14 fallback, 48 Axe, 97 contrast; 16.18min stress, 15 extended Lighthouse, 41 GPU profiles, двойная воспроизводимая сборка и plan rollback.
+- [ ] Личная физическая iPhone-приёмка; 022 только по отдельному заданию.
