@@ -13,6 +13,7 @@ export class SceneHost {
     if (!options || !options.container) throw new Error('SceneHost requires a container');
     this.container = options.container;
     this.quality = options.quality;
+    this._profile = Boolean(options.transparent) && new URLSearchParams(location.search).get("profile") === "1";
     this.onResize = options.onResize || null;
     this.onContextLost = options.onContextLost || null;
     this.onContextRestored = options.onContextRestored || null;
@@ -140,8 +141,12 @@ export class SceneHost {
     const changed = width !== this._size.width || height !== this._size.height || pixelRatio !== this._size.pixelRatio;
     if (!changed) return false;
     this._size = { width, height, pixelRatio };
-    this.renderer.setPixelRatio(pixelRatio);
-    this.renderer.setSize(width, height, false);
+    // Three r188 setPixelRatio() itself calls setSize(oldWidth,oldHeight).
+    // One atomic resize avoids a second backing-buffer allocation every
+    // scene transition and when the Explorer changes the canvas height.
+    const start = this._profile ? performance.now() : 0;
+    this.renderer.setDrawingBufferSize(width, height, pixelRatio);
+    if (this._profile) performance.measure("repair:buffer.resize", {start,end:performance.now()});
     if (this.onResize) {
       try {
         this.onResize(this.getSize());
@@ -170,7 +175,7 @@ export class SceneHost {
     const type = SHADOW_TYPES[profile.shadows.type] ?? THREE.PCFShadowMap;
     this.renderer.shadowMap.enabled = Boolean(profile.shadows.enabled);
     this.renderer.shadowMap.type = type;
-    this._size.pixelRatio = 0; // force re-apply even if dimensions are unchanged
+    // A shadow-only change does not require reallocating the drawing buffer.
     const changed = this.resize();
     return changed;
   }
