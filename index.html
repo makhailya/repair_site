@@ -57,7 +57,7 @@
 }
 </script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <header class="site-header">
     <div class="shell glass">
@@ -264,11 +264,31 @@
       </div>
     </section>
 
+    <section class="section shell coverage-experiment" id="coverage-experiment" aria-labelledby="coverage-title" hidden>
+      <details id="coverage-details">
+        <summary id="coverage-title">Посмотреть покрытие Wi-Fi</summary>
+        <p>Демонстрационная иллюстрация, не инженерный расчёт. Реальное покрытие зависит от квартиры и оборудования.</p>
+        <label class="coverage-select">Расположение роутера
+          <select id="coverage-placement"><option value="corner">A — в углу квартиры</option><option value="center">B — ближе к центру</option><option value="ap">C — дополнительная точка доступа</option></select>
+        </label>
+        <div class="world-story coverage-story world-story-static" data-world-story="coverage">
+          <div class="world-stage"><div class="world-visual-story"><div class="world-viewport coverage-viewport" id="coverage-viewport" aria-hidden="true">
+            <img class="world-poster" src="assets/images/cinematic/coverage.webp" width="1000" height="529" loading="lazy" decoding="async" alt="">
+            <div class="world-caption"><span class="world-kicker">01 / 01</span><span class="world-title">Home Coverage</span><progress max="1" value="0"></progress><p class="world-detail">Сравнение расположения источника сигнала.</p><small>Условная визуализация, без измерений</small></div>
+          </div></div></div>
+        </div>
+      </details>
+    </section>
+
     <section class="section shell about" id="area" aria-labelledby="about-title">
-      <div class="about__art" aria-hidden="true">
-        <div class="about__chip"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18V6l7 7 7-7v12M8 18h.01m8 0h.01"/></svg></span></div>
-        <svg viewBox="0 0 480 300" fill="none"><path d="M0 63h82l45 45h63m100 76h66l45 45h79M0 237h88l58-58h44m100-63h43l53-53h94M114 0v38l22 22h48l28 28m158 212v-37l-39-39h-54l-28-28" stroke="currentColor"/><circle cx="240" cy="150" r="111" stroke="currentColor" stroke-dasharray="2 7"/><circle cx="240" cy="150" r="91" stroke="currentColor"/></svg>
-      </div>
+      <div class="world-story about-story" data-world-story="workbench">
+      <div class="about__stage world-stage">
+        <div class="world-visual-story">
+          <div class="world-viewport about-viewport" id="workbench-viewport" aria-hidden="true">
+            <img class="world-poster" src="assets/images/cinematic/workbench.webp" width="685" height="514" loading="lazy" decoding="async" alt="">
+            <div class="world-caption"><span class="world-kicker">01 / 03</span><span class="world-title">Precision Workbench</span><progress max="1" value="0"></progress><p class="world-detail">Инструменты для точной работы.</p><small>Художественная модель рабочего пространства</small></div>
+          </div>
+        </div>
       <div class="about__copy" data-reveal>
         <p class="eyebrow">О мастере</p>
         <h2 id="about-title">Илья Маханек</h2>
@@ -276,11 +296,13 @@
         <p>Уточните удобный формат обращения по телефону или в мессенджере.</p>
         <a class="text-link" href="#contacts">Как связаться<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
       </div>
+      </div>
+      </div>
     </section>
 
     <section class="section shell faq" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Частые вопросы</h2>
-      <div class="faq__items">
+      <div class="faq__items" data-reveal>
         <details>
           <summary>Можно ли установить SSD или добавить память?</summary>
           <p>Да, замена SSD и оперативной памяти входит в список услуг. Сообщите модель компьютера или ноутбука, чтобы обсудить совместимость.</p>
@@ -293,7 +315,8 @@
     </section>
 
     <section class="section shell contact-section" id="contacts" aria-labelledby="contact-title">
-      <div class="contact-panel">
+      <div class="world-story finale-story" data-world-story="finale">
+      <div class="contact-panel world-stage" data-motion>
         <div class="contact-panel__copy">
           <p class="eyebrow"><span class="signal" aria-hidden="true"></span>Балтым · Верхняя Пышма</p>
           <h2 id="contact-title">Расскажите,<br>что случилось</h2>
@@ -306,26 +329,31 @@
             <a href="https://www.avito.ru/verhnyaya_pyshma/predlozheniya_uslug/kompyuternyy_master_pyshma_baltym_ekb_s_vyezdom_2504339999" target="_blank" rel="noopener noreferrer">Объявление на Авито<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
           </nav>
         </div>
-        <svg class="contact-art" viewBox="0 0 470 390" fill="none" aria-hidden="true">
-          <g stroke="#618de2">
-            <circle cx="272" cy="195" r="149" stroke-dasharray="2 8"/><circle cx="272" cy="195" r="128" opacity=".45"/><circle cx="272" cy="195" r="107" opacity=".34"/>
-            <path d="M0 121h102l39 39h65m-206 90h95l28-28h70m151-71h64l42-42h20m-130 110h58l36 36h36M200 47v53l28 28m104 260v-83l-29-29" opacity=".6"/>
-            <circle cx="102" cy="121" r="4" fill="#14284c"/><circle cx="95" cy="250" r="4" fill="#14284c"/><circle cx="408" cy="151" r="4" fill="#14284c"/>
-          </g>
-          <rect x="207" y="130" width="130" height="130" rx="34" fill="#14264a" stroke="#80aaff" stroke-opacity=".8"/>
-          <path d="M236 224v-58l36 35 36-35v58m-61 0h.01m50 0h.01" stroke="#bce2ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <div class="world-visual-story">
+          <div class="finale-sticky">
+            <div class="world-viewport finale-viewport" id="finale-viewport" aria-hidden="true">
+              <div class="finale-render" id="finale-render">
+                <img class="world-poster" src="assets/images/cinematic/finale.webp" width="665" height="439" loading="lazy" decoding="async" alt="">
+              </div>
+              <div class="world-caption"><span class="world-kicker">01 / 06</span><span class="world-title">Возвращение деталей</span><progress max="1" value="0"></progress><p class="world-detail">Собираем устройство в обратном порядке.</p><small>Иллюстрация сборки, не результат диагностики</small></div>
+            </div>
+            <div class="finale-mobile-cta"><a class="button button--primary" href="https://max.ru/u/f9LHodD0cOIB7mhF1W9egVANSVlksXalcjjn6Z7frRyfU5WS0oW3mKRy0R8" target="_blank" rel="noopener noreferrer">Обсудить ремонт в MAX</a></div>
+          </div>
+        </div>
+      </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-motion>
+    <svg class="footer-circuit" viewBox="0 0 1000 60" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10h270l40 40h380l40-40h270"/><path class="footer-circuit-pulse" d="M0 10h270l40 40h380l40-40h270" pathLength="100"/></svg>
     <div class="shell footer__layout">
       <a class="wordmark" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18V6l7 7 7-7v12M8 18h.01m8 0h.01"/></svg></span><span>© 2026 MAKHAILYA</span></a>
       <nav aria-label="Разделы сайта">
         <a href="#services">Услуги</a>
         <a href="#diagnostics">Диагностика</a>
         <a href="#contacts">Контакты</a>
+        <a href="#top" class="footer__top">Наверх ↑</a>
         <a class="footer__external-link" href="https://makhailya.github.io/massage_site/">
           Массаж
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">

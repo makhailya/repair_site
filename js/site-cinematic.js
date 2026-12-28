@@ -25,22 +25,29 @@ const components={
 };
 const labelsFor=p=>p>=.9?['motherboard','ram','ssd']:p>=.7?['fan','heatpipe','cpu']:p>=.6?['ram','ssd','wifi']:p>=.5?['battery']:p>=.4?['motherboard','ram','ssd']:[];
 const valid=(value,options,fallback)=>options.includes(value)?value:fallback;
-const outsideAnchors=new Set(['#services','#diagnostics','#router-focus','#area','#faq','#contacts']);
+const outsideAnchors=new Set(['#services','#diagnostics','#router-focus','#area','#faq','#contacts','#coverage-experiment']);
 const $=id=>document.getElementById(id);
 export function initCinematic({motionAllowed=()=>true}={}){
  const root=document.documentElement,story=$('cinematic-story'),stage=$('cinematic-stage'),viewport=$('cinematic-viewport'),overlay=$('cinematic-callouts'),lineSvg=overlay?.querySelector('svg'),panel=$('cinematic-explorer'),select=$('component-select'),desc=$('component-description'),close=$('component-close');
  if(!story||!stage||!viewport)return;
  const params=new URLSearchParams(location.search),media=matchMedia('(max-width: 859px)'),navType=performance.getEntriesByType('navigation')[0]?.type,storageKey='repair.cinematicPosition';
+ const coverage=$('coverage-experiment'),coverageDetails=$('coverage-details'),coverageSelect=$('coverage-placement');
+ const coverageEnabled=params.get('coverage')==='1';
+ if(coverage&&coverageEnabled){coverage.hidden=false;coverageSelect.value=valid(params.get('placement'),['corner','center','ap'],'corner');coverageDetails.open=params.get('coverageOpen')==='1'||location.hash==='#coverage-experiment';}
  const secondary=[
   {name:'diagnostics',story:document.querySelector('[data-world-story="diagnostics"]'),viewport:$('diagnostics-viewport'),preset:valid(params.get('diagnostics'),['laser','circuit','thermal','hybrid'],'hybrid'),titles:['Идентификация','Сканирование платы','Анализ узла','Работа с компонентами','Проверка'],descriptions:['Вы сообщаете модель и симптомы.','Обсуждаем задачу и необходимые проверки.','Уточняем объём работ и стоимость.','Выполняю согласованные работы.','Смотрим, решена ли исходная проблема.']},
-  {name:'router',story:document.querySelector('[data-world-story="router"]'),viewport:$('router-viewport'),variant:valid(params.get('router'),['graphite','titanium','midnight'],'titanium'),wifi:valid(params.get('wifi'),['waves','volume','streams','hybrid'],'hybrid'),titles:['Midnight Network','Раскрытие антенн','Подключение Ethernet','Индикаторы сети','Wi-Fi','Домашние устройства','Домашняя сеть'],descriptions:['Современный домашний маршрутизатор.','Антенны раскрываются вокруг независимых шарниров.','Кабель подключается к порту WAN.','Питание, WAN, LAN и Wi-Fi.','Сигнал распространяется в пространстве.','Ноутбук, смартфон, телевизор и другие устройства.','Домашняя сеть объединяет совместимые устройства.']}
+  {name:'router',story:document.querySelector('[data-world-story="router"]'),viewport:$('router-viewport'),variant:valid(params.get('router'),['graphite','titanium','midnight'],'titanium'),wifi:valid(params.get('wifi'),['waves','volume','streams','hybrid'],'hybrid'),titles:['Midnight Network','Раскрытие антенн','Подключение Ethernet','Индикаторы сети','Wi-Fi','Домашние устройства','Домашняя сеть'],descriptions:['Современный домашний маршрутизатор.','Антенны раскрываются вокруг независимых шарниров.','Кабель подключается к порту WAN.','Питание, WAN, LAN и Wi-Fi.','Сигнал распространяется в пространстве.','Ноутбук, смартфон, телевизор и другие устройства.','Домашняя сеть объединяет совместимые устройства.']},
+  ...(coverageEnabled?[{name:'coverage',story:document.querySelector('[data-world-story="coverage"]'),viewport:$('coverage-viewport'),placement:coverageSelect.value,titles:['Home Coverage'],descriptions:['Сравнение расположения источника сигнала.']}]:[]),
+  {name:'workbench',story:document.querySelector('[data-world-story="workbench"]'),viewport:$('workbench-viewport'),variant:valid(params.get('workbench'),['compact','top'],'compact'),titles:['Precision Workbench','Точность в деталях','Рабочее пространство'],descriptions:['Инструменты для точной работы.','Аккуратное соединение сменной биты.','Внимание к устройству и его деталям.']},
+  {name:'finale',story:document.querySelector('[data-world-story="finale"]'),viewport:$('finale-viewport'),screen:valid(params.get('finaleScreen'),['working','ready','signature'],'signature'),titles:['Возвращение деталей','Материнская плата и охлаждение','Память и подключение','Крышка и крепления','Открытие ноутбука','Завершение истории'],descriptions:['Собираем устройство в обратном порядке.','Плата и охлаждение возвращаются в корпус.','RAM, SSD, Wi-Fi и аккумулятор возвращаются на место.','Крышка и винты в посадочных местах.','Ноутбук возвращается в рабочую позицию.','Расскажите, что случилось.']}
  ].filter(w=>w.story&&w.viewport);
  const secondaryByName=new Map(secondary.map(w=>[w.name,w]));
- let currentWorld='laptop',wantedWorld='laptop',pendingWorld=null,worldSwitch=0,worldFrame=0;
- const nameAt=(w,p)=>w.name==='diagnostics'?Math.min(4,Math.floor(p*5)):p<.15?0:p<.30?1:p<.45?2:p<.60?3:p<.75?4:p<.90?5:6;
- const optionsFor=w=>({mobile:media.matches,view:w.name==='router'?valid(params.get('routerView'),['story','home','openwrt','ports','leds','front','rear','top','threequarter','mobile'],'story'):'story'});
+ let currentWorld='laptop',wantedWorld='laptop',pendingWorld=null,worldSwitch=0,worldFrame=0,directContact=location.hash==='#contacts'&&!params.has('finaleScreen')&&!params.has('finaleLength');
+ const nameAt=(w,p)=>w.name==='diagnostics'?Math.min(4,Math.floor(p*5)):w.name==='workbench'?Math.min(2,Math.floor(p*3)):w.name==='coverage'?0:w.name==='finale'?p<.15?0:p<.35?1:p<.55?2:p<.70?3:p<.85?4:5:p<.15?0:p<.30?1:p<.45?2:p<.60?3:p<.75?4:p<.90?5:6;
+ const optionsFor=w=>({mobile:media.matches,view:w.name==='router'?valid(params.get('routerView'),['story','home','openwrt','ports','leds','front','rear','top','threequarter','mobile'],'story'):'story',screen:w.screen,placement:coverageSelect?.value||w.placement,assembly:configuredAssembly(),director:configuredDirector()});
  function worldProgress(w){
-  const mobile=media.matches,track=mobile?w.story.querySelector('.world-visual-story'):w.story,sticky=mobile?w.viewport:w.story.querySelector('.world-stage'),r=track.getBoundingClientRect();
+  if(w.name==='coverage')return 1;
+  const mobile=media.matches,track=mobile?w.story.querySelector('.world-visual-story'):w.story,sticky=mobile?(w.name==='finale'?w.story.querySelector('.finale-sticky'):w.viewport):w.story.querySelector('.world-stage'),r=track.getBoundingClientRect();
   const top=(Number.parseFloat(getComputedStyle(sticky).top)||stickyTop||76);
   const distance=track.offsetHeight-sticky.offsetHeight;
   return distance>20?clamp((top-r.top)/distance):clamp((innerHeight-r.top)/(innerHeight+r.height));
@@ -52,7 +59,7 @@ export function initCinematic({motionAllowed=()=>true}={}){
   caption.querySelector('progress').value=p;const detail=caption.querySelector('.world-detail');if(detail){const t=w.name==='router'&&p>.895&&p<.95?'Возможности OpenWrt зависят от модели и совместимости роутера.':w.descriptions[idx];if(detail.textContent!==t)detail.textContent=t;}
  }
  function configureWorlds(on){
-  for(const w of secondary){w.story.classList.toggle('world-story-enabled',on);w.story.classList.toggle('world-story-static',params.get('diagLayout')==='static'&&w.name==='diagnostics');if(!on){w.viewport.classList.remove('world-ready');w.story.querySelectorAll('[data-current]').forEach(n=>n.removeAttribute('data-current'));}}
+  for(const w of secondary){w.story.classList.toggle('world-story-enabled',on);w.story.classList.toggle('world-story-static',w.name==='coverage'||params.get('diagLayout')==='static'&&w.name==='diagnostics');if(!on){w.viewport.classList.remove('world-ready');w.story.querySelectorAll('[data-current]').forEach(n=>n.removeAttribute('data-current'));}}
  }
  function overlap(element){const r=element.getBoundingClientRect();return Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(stickyTop,r.top));}
  async function switchWorld(name){
@@ -71,14 +78,14 @@ export function initCinematic({motionAllowed=()=>true}={}){
    if(!prepared||token!==worldSwitch||wantedWorld!==name||!app||!permitted()||overlap(w.viewport)<20)return;
    const p=worldProgress(w);root.classList.remove('cinematic-ready');hideCallouts();
    for(const other of secondary)other.viewport.classList.toggle('world-ready',false);
-   if(app.showWorld(name,w.viewport,p,optionsFor(w))){currentWorld=name;worldCaption(w,p);w.viewport.classList.add('world-ready');}
+   if(app.showWorld(name,w.viewport.querySelector('.finale-render')||w.viewport,p,optionsFor(w))){currentWorld=name;worldCaption(w,p);w.viewport.classList.add('world-ready');}
   }catch(e){w.viewport.setAttribute('data-world-fallback',String(e?.message||e));}finally{if(token===worldSwitch)pendingWorld=null;}
  }
  function chooseWorld(){
   if(!permitted())return;
   let next=null,best=0;
   if(!anchorSkip&&overlap(viewport)>20){next='laptop';best=overlap(viewport);}
-  for(const w of secondary){const score=overlap(w.viewport);if(score>best&&score>20){best=score;next=w.name;}}
+  for(const w of secondary){if(w.name==='coverage'&&!coverageDetails?.open||w.name==='finale'&&directContact)continue;const score=overlap(w.viewport);if(score>best&&score>20){best=score;next=w.name;}}
   if(!next){if(pendingWorld){worldSwitch++;pendingWorld=null;}return;}
   if(next!==wantedWorld){wantedWorld=next;worldSwitch++;pendingWorld=null;}
   if(app&&readyEnvironment&&currentWorld!==next&&pendingWorld!==next)switchWorld(next);
@@ -98,7 +105,7 @@ export function initCinematic({motionAllowed=()=>true}={}){
  if(params.get('transition')==='calm')root.classList.add('cinematic-calm');
  try{if(['reload','back_forward'].includes(navType)&&!location.hash){const saved=JSON.parse(sessionStorage.getItem(storageKey)||'null');if(saved?.inside&&Number.isFinite(saved.progress))restoreProgress=clamp(saved.progress);}}catch{}
  function permitted(){return !disposed&&!failure&&motionAllowed()&&quality!=='STATIC';}
- function configure(){root.style.setProperty('--story-height',length()+'svh');}
+ function configure(){root.style.setProperty('--story-height',length()+'svh');root.style.setProperty('--finale-height',valid(params.get('finaleLength'),['130','180','220'],media.matches?'130':'180')+'svh');}
  function measure(){stickyTop=Number.parseFloat(getComputedStyle(stage).top)||0;rect={width:Math.max(1,viewport.clientWidth),height:Math.max(1,viewport.clientHeight)};calloutDirty=true;}
  function range(){return Math.max(0,story.offsetHeight-stage.offsetHeight);}
  function scrollProgress(){if(!active)return 0;const top=story.getBoundingClientRect().top;const r=range();return r>0?clamp((stickyTop-top)/r):0;}
@@ -132,7 +139,7 @@ export function initCinematic({motionAllowed=()=>true}={}){
    configure();
    // Only activate the long story after the renderer is actually constructible.
    const initial=restore?progress:restoreProgress??0;progress=initial;updateCaption(progress);
-   app=createApp(secondaryBoot?secondaryByName.get(world).viewport:viewport,settings(),onState,()=>{const saved=progress,was=currentWorld;drop({collapse:false});progress=saved;boot({restore:true,world:was});},{site:true,intro:!seen&&initial===0,onPick:id=>choose(id),onHover:id=>{hovered=id||'NONE';calloutDirty=true;},onFrame:f=>renderCallouts(f.timestamp)});
+   app=createApp(secondaryBoot?(secondaryByName.get(world).viewport.querySelector('.finale-render')||secondaryByName.get(world).viewport):viewport,settings(),onState,()=>{const saved=progress,was=currentWorld;drop({collapse:false});progress=saved;boot({restore:true,world:was});},{site:true,intro:!seen&&initial===0,onPick:id=>choose(id),onHover:id=>{hovered=id||'NONE';calloutDirty=true;},onFrame:f=>renderCallouts(f.timestamp)});
    seen=true;if(!secondaryBoot)setStory(true,{preserve:false});measure();updateCaption(progress);
    if(restoreProgress!==null){const top=scrollY+story.getBoundingClientRect().top;window.scrollTo({top:top-stickyTop+range()*restoreProgress,behavior:'instant'});restoreProgress=null;}
    else if(!secondaryBoot)update();
@@ -146,8 +153,9 @@ export function initCinematic({motionAllowed=()=>true}={}){
  function schedule({immediate=false}={}){if(!permitted()||anchorSkip||app||loading||(!visible&&restoreProgress===null))return;if(immediate){boot();return;}if(timer||idle)return;const delay=Math.max(0,1800-performance.now());timer=setTimeout(()=>{timer=0;if(!permitted()||anchorSkip||!visible&&restoreProgress===null)return;if(window.requestIdleCallback)idle=requestIdleCallback(()=>{idle=0;boot();},{timeout:1200});else boot();},delay);}
  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible){if(anchorSkip)anchorDeparted=true;if(!app)cancelSchedule();}else{if(anchorSkip&&anchorDeparted&&story.getBoundingClientRect().top>=stickyTop-32){anchorSkip=false;anchorDeparted=false;}schedule({immediate:restoreProgress!==null});}});observer.observe(story);
  const resize=new ResizeObserver(()=>{measure();if(active)update();});resize.observe(viewport);
- document.addEventListener('click',e=>{const link=e.target.closest?.('a[href^="#"]');if(link&&outsideAnchors.has(link.hash)&&!app){anchorSkip=true;anchorDeparted=false;generation++;loading=false;cancelSchedule();}scheduleWorld();});
+ document.addEventListener('click',e=>{const link=e.target.closest?.('a[href^="#"]');if(link?.hash==='#contacts'){directContact=true;}if(link&&outsideAnchors.has(link.hash)&&!app){anchorSkip=true;anchorDeparted=false;generation++;loading=false;cancelSchedule();}scheduleWorld();});
  window.addEventListener('hashchange',()=>{if(!app&&outsideAnchors.has(location.hash)){anchorSkip=true;anchorDeparted=anchorDeparted||!visible||story.getBoundingClientRect().top<-50;cancelSchedule();}});
+ const unlockContact=()=>{if(directContact){directContact=false;scheduleWorld();}};window.addEventListener('wheel',unlockContact,{passive:true});window.addEventListener('touchstart',unlockContact,{passive:true});window.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key))unlockContact();});
  window.addEventListener('scroll',()=>{if(anchorSkip&&!active){const top=story.getBoundingClientRect().top;if(top<-50)anchorDeparted=true;else if(anchorDeparted&&top>=stickyTop-32){anchorSkip=false;anchorDeparted=false;}}if(active)update();else if(visible&&!anchorSkip){if(Math.abs(story.getBoundingClientRect().top)>12)schedule({immediate:true});else schedule();}scheduleWorld();},{passive:true});
  window.addEventListener('resize',()=>{if(active){configure();measure();const p=scrollProgress();progress=p;updateCaption(p);app?.applyChange(settings(),{deferRender:true});}else schedule();scheduleWorld();},{passive:true});
  media.addEventListener('change',()=>{configure();if(app){progress=scrollProgress();updateCaption(progress);app.applyChange(settings(),{deferRender:true});}});
@@ -158,8 +166,10 @@ export function initCinematic({motionAllowed=()=>true}={}){
  configure();measure();configureWorlds(permitted());
  const worldVisibility=new IntersectionObserver(scheduleWorld,{threshold:[0,.25,.5,.75,1]});for(const w of secondary)worldVisibility.observe(w.viewport);worldVisibility.observe(viewport);
  if(outsideAnchors.has(location.hash))requestAnimationFrame(()=>{document.querySelector(location.hash)?.scrollIntoView({block:'start',behavior:'instant'});scheduleWorld();});
+ coverageDetails?.addEventListener('toggle',()=>{if(coverageEnabled)scheduleWorld();});
+ coverageSelect?.addEventListener('change',()=>{if(currentWorld==='coverage'&&app)app.setWorldProgress(1,optionsFor(secondaryByName.get('coverage')));scheduleWorld();});
  scheduleWorld();
  // Diagnostic readout for local QA only; no HUD, external dependencies or user-agent gating.
- window.__repairCinematic={getState:()=>({progress,active,visible,loading,failure,selected,currentWorld,wantedWorld,worldProgress:secondaryByName.has(currentWorld)?worldProgress(secondaryByName.get(currentWorld)):progress,length:length(),assembly:configuredAssembly(),director:configuredDirector(),app:app?.getState()||null}),getApp:()=>app,setProgress:p=>{if(active){const top=scrollY+story.getBoundingClientRect().top;window.scrollTo({top:top-stickyTop+range()*clamp(p),behavior:'instant'});update();}},boot,setWorldProgress:(name,p)=>{const w=secondaryByName.get(name);if(!w)return;const track=media.matches?w.story.querySelector('.world-visual-story'):w.story,sticky=media.matches?w.viewport:w.story.querySelector('.world-stage');const top=Number.parseFloat(getComputedStyle(sticky).top)||stickyTop||76;scrollTo({top:scrollY+track.getBoundingClientRect().top-top+Math.max(0,track.offsetHeight-sticky.offsetHeight)*clamp(p),behavior:'instant'});scheduleWorld();}};
+ window.__repairCinematic={getState:()=>({progress,active,visible,loading,failure,selected,currentWorld,wantedWorld,worldProgress:secondaryByName.has(currentWorld)?worldProgress(secondaryByName.get(currentWorld)):progress,length:length(),assembly:configuredAssembly(),director:configuredDirector(),app:app?.getState()||null}),getApp:()=>app,setProgress:p=>{if(active){const top=scrollY+story.getBoundingClientRect().top;window.scrollTo({top:top-stickyTop+range()*clamp(p),behavior:'instant'});update();}},boot,setWorldProgress:(name,p)=>{const w=secondaryByName.get(name);if(!w)return;if(name==='finale')directContact=false;if(name==='coverage'&&coverageDetails)coverageDetails.open=true;const track=media.matches?w.story.querySelector('.world-visual-story'):w.story,sticky=media.matches?(w.name==='finale'?w.story.querySelector('.finale-sticky'):w.viewport):w.story.querySelector('.world-stage');const top=Number.parseFloat(getComputedStyle(sticky).top)||stickyTop||76;scrollTo({top:scrollY+track.getBoundingClientRect().top-top+Math.max(0,track.offsetHeight-sticky.offsetHeight)*clamp(p),behavior:'instant'});scheduleWorld();}};
  if(restoreProgress!==null)schedule({immediate:true});
 }

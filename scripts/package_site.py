@@ -28,7 +28,7 @@ SCENE_CORE = ("host.js", "loop.js", "quality.js", "lifecycle.js", "gpu-timer.js"
 SCENE_WORLD = ("laptop.js", "laptop-keys.js", "laptop-ports.js", "laptop-shapes.js", "studio.js",
                "mechanical-spec.js", "inspection.js", "effects.js", "internals.js", "internals-shapes.js",
                "internals-pcb.js", "internals-cooling.js", "site-ambient.js", "diagnostics-world.js",
-               "router-world.js", "router-model.js", "network-field.js")
+               "router-world.js", "router-model.js", "network-field.js", "workbench-world.js", "finale-screen.js", "coverage-world.js")
 SCENE_MECHANICS = ("assembly-timeline.js", "attachment-graph.js", "screw-motion.js",
                    "assembly-controller.js", "assembly-presets.js", "director.js", "explorer.js", "cover-shadow.js")
 REPAIR_3D = (
@@ -38,7 +38,7 @@ REPAIR_3D = (
     *tuple(f"js/scene/world/{name}" for name in SCENE_WORLD),
     *tuple(f"js/scene/mechanics/{name}" for name in SCENE_MECHANICS),
     *tuple(f"assets/images/cinematic/{name}.webp" for name in
-           ("hero-desktop", "hero-mobile", "computers", "phones", "software", "network", "diagnostics", "router")),
+           ("hero-desktop", "hero-mobile", "computers", "phones", "software", "network", "diagnostics", "router", "workbench", "finale", "coverage")),
 )
 
 

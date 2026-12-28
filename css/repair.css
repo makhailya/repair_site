@@ -1072,3 +1072,113 @@ html[data-motion-paused] .world-story-enabled .world-stage,html[data-motion-paus
 @media(max-width:859px) {
  .world-story-enabled:not(.world-story-static) .world-caption { background:linear-gradient(100deg,#101b29ed,#101b29d9); }
 }
+
+/* 015–016 Personal Brand / Cinematic Finale. Native scroll, same canvas,
+   visible real text throughout the scenes and complete no-script HTML. */
+.about { display:block; }
+.about__stage { display:grid; gap:clamp(22px,5vw,56px); align-items:center; }
+.about__copy { min-width:0; }
+.about-viewport { background:radial-gradient(ellipse at 50% 50%,#28405750,transparent 72%); }
+.contact-panel { display:grid; align-items:center; overflow:visible; isolation:isolate; }
+.contact-panel__copy { position:relative;max-width:none;min-width:0; }
+.finale-viewport { background:radial-gradient(ellipse at 55% 48%,#28527c40,transparent 72%); }
+.finale-story { --world-length:var(--finale-height,180svh); }
+.about-story { --world-length:150svh; }
+.coverage-experiment[hidden] { display:none!important; }
+.coverage-experiment details { border:1px solid #385178;border-radius:20px;padding:clamp(16px,3vw,26px);background:#121c2d; }
+.coverage-experiment summary { cursor:pointer; color:#cde7fb; font-weight:600; padding-block:8px; }
+.coverage-experiment p { color:var(--muted);max-width:60ch;margin:12px 0; }
+.coverage-select { display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:#e3effa; }
+.coverage-select select { background:#172843;color:#e5f1ff; border:1px solid #7596ab;border-radius:9px;padding:10px;min-height:44px;max-width:100%;font:inherit; }
+.coverage-viewport { max-height:72svh; min-height:240px; }
+.faq { position:relative; }
+.faq::before { content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(transparent,#80c4f46b,transparent);pointer-events:none; }
+.faq details { transition:border-color .22s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease); }
+.faq details[open] { background:linear-gradient(115deg,#203958,#111a2b 82%); border-color:#79b7f4; box-shadow:inset 0 1px #b5dfff1a; }
+.faq summary:focus-visible, .coverage-experiment summary:focus-visible, .coverage-select select:focus-visible, .footer__top:focus-visible { outline:2px solid #a1d6ff;outline-offset:3px; }
+@supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+ @media(prefers-reduced-motion:no-preference) {
+  html:not([data-motion-paused]) .faq details::details-content { interpolate-size:allow-keywords;contain:layout;overflow:clip;block-size:0;transition:block-size .28s var(--ease),content-visibility .28s allow-discrete; }
+  html:not([data-motion-paused]) .faq details[open]::details-content { block-size:auto; }
+ }
+}
+@supports ((animation-timeline:view()) and (animation-range:0% 100%)) {
+ @media(prefers-reduced-motion:no-preference) {
+  html:not([data-motion-paused]) .faq__items { animation:faq-scroll auto both;animation-timeline:view();animation-range:entry 0% entry 55%; }
+  @keyframes faq-scroll { from {opacity:.72;transform:translateY(12px)} to {opacity:1;transform:none} }
+ }
+}
+.contact-panel .button--primary { position:relative;overflow:hidden;isolation:isolate;box-shadow:0 6px 0 #31557c,0 16px 31px #020b19a8; min-height:48px; }
+.contact-panel .button--primary::before { content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#fff7 48%,transparent 66%);transform:translateX(-130%);pointer-events:none; }
+.contact-panel .button--primary:focus-visible { outline:3px solid #f1f8ff;outline-offset:4px; }
+.contact-panel .button--primary:active { transform:translateY(2px);box-shadow:0 3px 0 #31557c,0 9px 18px #020b19a8; }
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion-paused]) .contact-panel[data-motion-running] .button--primary::before { animation:contact-sweep 7s ease-in-out infinite; }
+ html:not([data-motion-paused]) .contact-panel .button--primary:is(:hover,:focus-visible)::before { animation:contact-sweep 1.1s ease-out 1; }
+ @keyframes contact-sweep { 0%,35% {transform:translateX(-130%)} 60%,100% {transform:translateX(130%)} }
+}
+.site-footer { position:relative;isolation:isolate;overflow:hidden; }
+.footer-circuit { width:100%;height:44px;position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;stroke:#80b8ec24;stroke-width:1; }
+.footer-circuit-pulse { stroke:#9ed7ff;stroke-width:2;stroke-dasharray:1.6 98.4;stroke-dashoffset:95;opacity:.65; }
+@media(prefers-reduced-motion:no-preference){html:not([data-motion-paused]) [data-motion-running] .footer-circuit-pulse{animation:trace-current 9s linear infinite}}
+@media(min-width:860px) {
+ .about__stage { grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); }
+ .contact-panel { grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr); }
+ .contact-panel__copy { max-width:none;padding:clamp(24px,4vw,48px); }
+ .about-story.world-story-enabled:not(.world-story-static),.finale-story.world-story-enabled:not(.world-story-static) { min-height:var(--world-length); }
+ .about-story.world-story-enabled .world-viewport,.finale-story.world-story-enabled .world-viewport { min-height:min(480px,65svh); }
+}
+@media(max-width:859px) {
+ .about__stage .about__copy { grid-row:1; }
+ .about__stage .world-visual-story { grid-row:2; }
+ .about-story.world-story-enabled:not(.world-story-static) .world-visual-story,.finale-story.world-story-enabled:not(.world-story-static) .world-visual-story { min-height:var(--world-length); }
+ .contact-panel { overflow:visible; }
+ .contact-panel__copy { max-width:none;padding:clamp(20px,5vw,36px); }
+ .finale-viewport,.about-viewport { height:auto;aspect-ratio:1.04; }
+ .world-story-enabled:not(.world-story-static) .finale-viewport,.world-story-enabled:not(.world-story-static) .about-viewport { height:calc(100svh - var(--header-offset) - 24px); }
+}
+@media(prefers-reduced-motion:reduce) {.faq details,.faq summary::after {transition:none!important;animation:none!important}}
+html[data-motion-paused] .faq details,html[data-motion-paused] .faq summary::after {transition:none!important;animation:none!important}
+/* A final sticky stage must fit the viewport so its 100% frame is reachable
+   even at the bottom of the document; do not extend the page with a spacer. */
+.contact-panel { background:radial-gradient(ellipse at 78% 53%,#25486b85,transparent 71%),#111f30; }
+@media(min-width:860px) {
+ .finale-story.world-story-enabled > .contact-panel { min-height:calc(100svh - var(--header-offset) - 25px); align-content:center; }
+ .finale-story.world-story-enabled .finale-viewport { min-height:min(600px,68svh); }
+ .about-story.world-story-enabled > .about__stage { min-height:calc(100svh - var(--header-offset) - 30px);align-content:center; }
+}
+.finale-mobile-cta { display:none; }
+@media(max-width:859px) {
+ .coverage-viewport { height:min(58svh,490px);aspect-ratio:auto;max-height:none; }
+ .finale-mobile-cta { display:flex;justify-content:center;position:sticky;bottom:10px;z-index:4;margin:-62px 12px 10px; }
+ .finale-mobile-cta .button { width:100%; min-height:48px; }
+ .finale-viewport.world-ready .world-caption { bottom:90px; }
+ .finale-story:not(.world-story-enabled) .finale-mobile-cta { position:relative;bottom:auto;margin:8px 12px 14px; }
+}
+/* The mobile action has its own row in the sticky stage instead of floating
+   through the rendered laptop. Both canvas and text keep separate space. */
+@media(max-width:859px) {
+ .finale-sticky { min-width:0; }
+ .finale-story.world-story-enabled:not(.world-story-static) .finale-sticky { position:sticky;top:calc(var(--header-offset) + 8px);height:calc(100svh - var(--header-offset) - 24px);display:grid;grid-template-rows:minmax(0,1fr) 58px;gap:6px; }
+ .finale-story.world-story-enabled:not(.world-story-static) .finale-sticky .finale-viewport { position:relative;top:auto;height:100%;min-height:0;max-height:none;aspect-ratio:auto; }
+ .finale-story .finale-mobile-cta { position:relative;bottom:auto;margin:0 12px 8px;align-self:center; }
+ .finale-story .finale-viewport.world-ready .world-caption { bottom:16px; }
+ html[data-motion-paused] .finale-story .finale-sticky { position:relative!important;top:auto!important;height:auto!important;display:block!important; }
+ html[data-motion-paused] .finale-story .finale-viewport { height:auto!important;aspect-ratio:1.04!important;max-height:52svh!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .finale-story .finale-sticky { position:relative!important;top:auto!important;height:auto!important;display:block!important; }
+ .finale-story .finale-viewport { height:auto!important;aspect-ratio:1.04!important;max-height:52svh!important; }
+}
+/* Separate render and readable caption rows, including the 320px stack. */
+.finale-viewport { display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;justify-items:stretch; }
+.finale-render { position:relative;min-width:0;min-height:0;width:100%;height:100%; }
+.finale-render > .world-poster,.finale-render > canvas { position:absolute;inset:0;width:100%;height:100%;object-fit:contain; }
+.finale-render > canvas { display:block;visibility:hidden;touch-action:pan-y pinch-zoom; }
+.finale-viewport.world-ready .finale-render > canvas { visibility:visible; }
+.finale-viewport.world-ready .finale-render > .world-poster { visibility:hidden; }
+.finale-viewport .world-caption { position:relative;inset:auto!important;margin:0 12px 12px;padding:10px 12px; }
+@media(max-width:859px) {
+ .finale-viewport.world-ready::before { z-index:3;top:15px; }
+ .finale-render { overflow:hidden; }
+}
