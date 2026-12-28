@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 # Dev package extends the exact production allowlist; labs and OrbitControls are dev-only.
-BASE = ('dev/scene-lab/index.html', 'dev/scene-lab/lab.css', 'dev/scene-lab/lab.js',
+BASE = ('dev/router-lab/index.html', 'dev/router-lab/lab.js', 'dev/router-lab/lab.css', 'dev/router-lab/coverage.js', 'dev/scene-lab/index.html', 'dev/scene-lab/lab.css', 'dev/scene-lab/lab.js',
         'dev/scene-lab/poster.webp', 'dev/scene-lab/poster-mobile.webp',
         'dev/scroll-lab/index.html', 'dev/scroll-lab/scroll.css', 'dev/scroll-lab/scroll.js',
         'js/scene/config.js', 'js/scene/camera.js', 'js/scene/app.js',

@@ -993,3 +993,82 @@ html:not([data-motion-paused]) { scroll-behavior: auto; }
 .cinematic-progressing .hero__copy { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;visibility:visible;pointer-events:none; }
 .cinematic-caption .cinematic-stage-title,#cinematic-step-description { opacity:var(--caption-opacity,1);transform:translateY(calc((1 - var(--caption-opacity,1))*5px)); }
 @media(prefers-reduced-motion:reduce){.cinematic-caption .cinematic-stage-title,#cinematic-step-description{opacity:1;transform:none}}
+
+/* 012–014 / one canvas migrates between fixed size viewports. Static HTML is
+   complete before enhancement; sticky distance only exists for enabled scenes. */
+.world-story { min-width:0; position:relative; }
+.world-stage { min-width:0; }
+.diagnostic-stage { display:grid; gap:clamp(20px,4vw,48px); align-items:center; }
+.diagnostic-stage .diagnostic-flow { grid-template-columns:1fr; padding-top:0; gap:10px; }
+.diagnostic-stage .diagnostic-track { left:14px; right:auto; top:21px; bottom:54px; width:19px;height:auto; }
+.diagnostic-stage .diagnostic-track::before { background:linear-gradient(#365486,#79b7f4 52%,#33446a); }
+.diagnostic-stage .diagnostic-flow li { min-height:70px; padding:12px 12px 12px 55px; }
+.diagnostic-stage .diagnostic-flow li::before { top:13px; left:6px; }
+.diagnostic-stage .diagnostic-flow li[data-current] { border-color:#79b7f4; background:linear-gradient(115deg,#203958,#101b2c); }
+.world-skip { display:inline-flex; align-items:center; min-height:44px; margin-top:10px;color:#c6e1f8;text-underline-offset:4px;font-size:.88rem; }
+.world-visual-story { min-width:0; position:relative; }
+.world-viewport { position:relative; width:100%; min-width:0; height:auto; aspect-ratio:4/3; padding:0; overflow:hidden; isolation:isolate; display:grid;place-items:center; background:radial-gradient(ellipse at 50% 48%,#28527c40,transparent 70%); }
+.world-viewport > .world-poster,.world-viewport > canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.world-viewport > canvas { visibility:hidden; display:block; touch-action:pan-y pinch-zoom; }
+.world-viewport.world-ready > canvas { visibility:visible; }
+.world-viewport.world-ready > .world-poster { visibility:hidden; }
+.world-caption { position:absolute; z-index:2; left:clamp(10px,2vw,24px); bottom:12px; right:12px; display:grid; grid-template-columns:auto 1fr; gap:5px 12px; align-items:center;pointer-events:none; }
+.world-caption .world-kicker { color:#b8d7f0; font-size:.72rem; letter-spacing:.09em; }
+.world-caption .world-title { color:#e4f0ff; font-size:clamp(.95rem,1.5vw,1.3rem); font-weight:600; }
+.world-caption progress { grid-column:1/-1; appearance:none; border:0; width:100%; height:3px; border-radius:4px; background:#385064; color:#a0d4f0; }
+.world-caption progress::-webkit-progress-bar { background:#385064; }
+.world-caption progress::-webkit-progress-value { background:#a0d4f0; }
+.world-caption progress::-moz-progress-bar { background:#a0d4f0; }
+.world-caption small { grid-column:1/-1; color:#b9c9dd; font-size:.73rem; }
+.world-viewport:not(.world-ready) .world-caption { display:none; }
+@media(min-width:860px) {
+ .diagnostic-stage { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); }
+ .world-story-enabled:not(.world-story-static) { min-height:185svh; }
+ .world-story-enabled:not(.world-story-static) > .world-stage { position:sticky; top:calc(var(--header-offset) + 10px); }
+ .world-story-enabled .world-viewport { min-height:min(480px,65svh); }
+ .router-focus__visual { min-height:0; aspect-ratio:4/3; }
+}
+@media(max-width:859px) {
+ .diagnostic-stage .world-visual-story { grid-row:1; }
+ .world-viewport { aspect-ratio:1.04; max-height:52svh; }
+ .world-story-enabled:not(.world-story-static) .world-visual-story { min-height:150svh; }
+ .world-story-enabled:not(.world-story-static) .world-viewport { position:sticky;top:calc(var(--header-offset) + 8px); }
+ .router-focus__panel:has(.world-visual-story) { overflow:visible; }
+ .world-viewport .world-caption { bottom:7px; }
+ .world-caption small { font-size:.69rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .world-story-enabled,.world-story-enabled .world-visual-story { min-height:0!important; }
+ .world-story-enabled .world-stage,.world-story-enabled .world-viewport { position:relative!important;top:auto!important; }
+}
+html[data-motion-paused] .world-story-enabled,html[data-motion-paused] .world-story-enabled .world-visual-story { min-height:0!important; }
+html[data-motion-paused] .world-story-enabled .world-stage,html[data-motion-paused] .world-story-enabled .world-viewport { position:relative!important;top:auto!important; }
+/* Refinement after real Chromium/WebKit review: keep the heading in the
+   desktop sticky scene and give the mobile scene its own readable story copy. */
+.diagnostic-heading { grid-column:1/-1; margin-bottom:0; }
+.world-caption .world-detail { grid-column:1/-1; color:#d5e5f5; font-size:clamp(.85rem,1.3vw,1.02rem); line-height:1.45; margin:4px 0; }
+.world-story-enabled .diagnostic-signal,.world-story-enabled .diagnostic-flow li::after { animation:none; }
+@media(min-width:860px) {
+ .diagnostic-stage { row-gap:18px; }
+ .diagnostic-stage .diagnostic-heading { margin-block:0; }
+ .diagnostic-stage .world-viewport { min-height:min(420px,55svh); }
+ .world-story-enabled .diagnostic-stage { min-height:min(720px,calc(100svh - var(--header-offset) - 25px)); align-content:center; }
+}
+@media(max-width:859px) {
+ .diagnostic-stage .diagnostic-heading { grid-row:1; }
+ .diagnostic-stage .world-visual-story { grid-row:2; }
+ .world-story-enabled:not(.world-story-static) .world-visual-story { min-height:180svh; }
+ .world-story-enabled:not(.world-story-static) .world-viewport { height:calc(100svh - var(--header-offset) - 24px); max-height:none; aspect-ratio:auto; border:1px solid #385178; border-radius:20px; }
+ .world-story-enabled:not(.world-story-static) .world-caption { bottom:clamp(20px,7svh,56px); left:16px; right:16px; background:radial-gradient(ellipse at center,#101b29e8,transparent); }
+ .world-caption .world-title { font-size:1.17rem; }
+ .world-caption .world-detail { font-size:.94rem; }
+ .world-viewport.world-ready::before { content:"TECH PRECISION 3D"; position:absolute; top:22px; left:16px; font-size:.72rem; color:#a4c7e5; letter-spacing:.14em; }
+ html[data-motion-paused] .world-story-enabled .world-viewport { height:auto;aspect-ratio:1.04;max-height:52svh; }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .service-card[data-motion-running] .service-card__visual::after { background:radial-gradient(ellipse at var(--shine-x,50%) var(--shine-y,45%),#c6e4ff35,transparent 58%); }
+}
+.world-caption { padding:9px 12px; border-radius:12px; background:linear-gradient(100deg,#101b29ed,#101b29d9); }
+@media(max-width:859px) {
+ .world-story-enabled:not(.world-story-static) .world-caption { background:linear-gradient(100deg,#101b29ed,#101b29d9); }
+}
