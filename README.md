@@ -55,3 +55,7 @@ Desktop по умолчанию Orbital/Hybrid 400svh, mobile Stack/Product 300s
 - `?static=1`, reduced-motion, Save-Data, пауза, no-JS/no-WebGL: исходные HTML-тексты, FAQ и CTA остаются доступны. Никаких внешних runtime-зависимостей.
 
 Сборка как выше, labs-only расширение строго по allowlist. Действующий Pages не менялся. После 014 — визуальная приёмка владельца, 015 только отдельной задачей.
+
+### Локальный этап 015–016
+Precision Workbench и обратимая финальная сборка **того же ноутбука** на одном SceneHost. Сравнение: `?workbench=compact#area` / `?workbench=top#area`; экран `?finaleScreen=working|ready|signature#contacts`, длительность `?finaleLength=130|180|220#contacts`. Экспериментальная миниатюра Wi-Fi: `?coverage=1&coverageOpen=1&placement=corner|center|ap#coverage-experiment`; не является инженерным измерением. Все альтернативы дополнительно в Router Lab. Контакты доступны независимо от анимации.
+Владелец получает один полный архив каждого этапа с HANDOFF.md, исходниками, сборкой, видеодемонстрациями, тестами и метриками. После 016 — остановка для приёмки, без публикации.

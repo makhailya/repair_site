@@ -35,6 +35,10 @@ def test_isolated_lab_package_preserves_all_production_bytes(tmp_path):
     assert 'dev/router-lab/coverage.js' not in baseline
     assert 'js/scene/world/diagnostics-world.js' in baseline
     assert 'js/scene/world/router-world.js' in baseline
+    for module in ('workbench-world.js', 'coverage-world.js', 'finale-screen.js'):
+        assert 'js/scene/world/' + module in baseline
+    for image in ('workbench.webp', 'coverage.webp', 'finale.webp'):
+        assert 'assets/images/cinematic/' + image in baseline
     assert 'dev/scene-lab/index.html' not in baseline
     assert all(not p.startswith(('.git', 'docs/', 'tests/', 'scripts/')) for p in combined)
 
