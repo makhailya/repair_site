@@ -28,6 +28,7 @@ export function createStudio(T,scene,renderer) {
  function setVariant(id){variant=Object.hasOwn(looks,id)?id:'graphite';const v=looks[variant];scene.background=new T.Color(v.back);scene.fog=new T.FogExp2(v.back,.082);ground.material.color.set(v.floor);update();}
  function setExposure(v){exposure=Math.max(.35,Math.min(2.5,+v||1));update();}
  function setLighting(v){power=Math.max(.25,Math.min(3,+v||1));update();}
+ function setAssemblyProgress(progress){const t=Math.max(0,Math.min(1,(progress-.095)/.045)),v=1-t*t*(3-2*t);ground.visible=contact.visible=v>0;const transparent=v<1;if(ground.material.transparent!==transparent){ground.material.transparent=transparent;ground.material.needsUpdate=true;}ground.material.opacity=v;contact.material.opacity=.76*v;}
  function dispose(){if(freed)return;freed=true;group.removeFromParent();scene.environment=original.env;scene.environmentIntensity=original.envI;scene.background=original.bg;scene.fog=original.fog;renderer.toneMapping=original.tone;renderer.toneMappingExposure=original.exposure;env.dispose();shadow.dispose();for(const o of [ground,contact]){o.geometry.dispose();o.material.dispose();}for(const o of [key,fill,rim,bounce,hemi])o.dispose();}
- setVariant(variant);return {group,setVariant,setLighting,setExposure,setFloorVisible(v){ground.visible=contact.visible=!!v},dispose};
+ setVariant(variant);return {group,setVariant,setLighting,setExposure,setFloorVisible(v){setAssemblyProgress(0);ground.visible=contact.visible=!!v},setAssemblyProgress,dispose};
 }

@@ -25,3 +25,6 @@
 | 020 | Финальный визуальный аудит и сравнение |
 | 021 | Release candidate, backup, rollback, exact pack QA |
 | 022 | Только после отдельного разрешения: PR, CI, Pages, публичная сверка |
+
+### 007–008 · этап приёмки
+Реализовать только Scene Lab и Scroll Lab: разборка/сборка, три композиции, два стиля Camera Director, mobile framing, Explorer, тесты. После приёмки — отдельное решение о 009. Production, remote, Pages не менять.

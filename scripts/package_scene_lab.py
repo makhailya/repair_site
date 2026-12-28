@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Production packaging remains unchanged for REPAIR-3D-000..006.
 BASE = ('dev/scene-lab/index.html', 'dev/scene-lab/lab.css', 'dev/scene-lab/lab.js',
         'dev/scene-lab/poster.webp', 'dev/scene-lab/poster-mobile.webp',
+        'dev/scroll-lab/index.html', 'dev/scroll-lab/scroll.css', 'dev/scroll-lab/scroll.js',
         'js/scene/config.js', 'js/scene/camera.js', 'js/scene/app.js',
         'js/vendor/three/LICENSE', 'js/vendor/three/README.md',
         'js/vendor/three/three.core.js', 'js/vendor/three/three.module.js',
@@ -18,8 +19,10 @@ WORLD = ('laptop.js', 'laptop-keys.js', 'laptop-ports.js', 'laptop-shapes.js', '
          'internals.js', 'internals-shapes.js', 'internals-pcb.js', 'internals-cooling.js')
 
 
+MECHANICS = ('assembly-timeline.js', 'attachment-graph.js', 'screw-motion.js', 'assembly-controller.js', 'assembly-presets.js', 'director.js', 'explorer.js', 'guides.js')
+
 def package(output: Path, *, partial=False):
-    files = BASE + tuple(f'js/scene/core/{name}' for name in CORE) + tuple(f'js/scene/world/{name}' for name in WORLD)
+    files = BASE + tuple(f'js/scene/core/{name}' for name in CORE) + tuple(f'js/scene/world/{name}' for name in WORLD) + tuple(f'js/scene/mechanics/{name}' for name in MECHANICS)
     if partial:
         files = tuple(f for f in files if f not in ('dev/scene-lab/poster.webp', 'dev/scene-lab/poster-mobile.webp'))
     if any((ROOT / f).resolve() != ROOT / f or not (ROOT / f).is_file() for f in files):

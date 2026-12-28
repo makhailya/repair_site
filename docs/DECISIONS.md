@@ -14,3 +14,10 @@
 - **D-011** PCB local procedural artwork + instanced geometry; selected traces are same polylines as artwork, no opaque screen-wide neon. LOD only microscopic arrays; no arbitrary mesh decimation on user-facing macro.
 - **D-012** Thermal/Fan graphical effects, not thermodynamic computation. Rotor velocity exponential smoothing, angular rate visually slowed (8.6 rad/s upper visual cap), no independent rAF. Cool blue→red overlay opt-in with disclosure; airborne particles stylized.
 - **D-013** Restore full app and camera on actual GL context loss. After restoring, initially unrendered geometry is expected to upload on first use; distinguish warmup allocation from leak (warm all variants/components before comparison).
+
+## ADR · 007–008
+- Механика — абсолютные координаты и собственные оси; никакого накопления delta-трансформаций. Презентационная модель, не точная CAD/сервисная инструкция.
+- Корень делает плавный поворот X +π, локальный -Y означает извлечение из днища. Внутренние порты находятся внутри стенки; предварительный продольный выход PCB +Z .035, затем подъём. Сохраняется положение всех семи портов по сборке. Не разрываем припаянные компоненты.
+- Восемь D-винтов captive, ход .021, два оборота, stagger .006; крышка не исчезает, хранится сбоку. Финальный путь крыши проходит через очищенную плоскость над аккумулятором. Для крепежа и шлейфов — service nodes, объединение только внутри одной движущейся детали.
+- Camera Director без собственного таймера. Базовая камера 006 при p=0; два стиля и отдельные мобильные раскладки. Зона выбора компонента в Explorer — только разобранное состояние; доступный select и Escape, не блокировать touch-scroll.
+- Три длины Scroll Lab — исследовательские, не production. Не выбирать финальный вариант за владельца. Отчёт о broad-phase не равен mesh collision/physics.

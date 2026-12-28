@@ -8,7 +8,7 @@ import sys
 import tempfile
 import hashlib
 
-from package_scene_lab import BASE, CORE, WORLD, ROOT
+from package_scene_lab import BASE, CORE, WORLD, MECHANICS, ROOT
 
 
 def manifest(root):
@@ -22,7 +22,7 @@ def check(root):
         subprocess.run([sys.executable, str(ROOT / 'scripts/package_site.py'), str(public)], check=True)
         subprocess.run([sys.executable, str(ROOT / 'scripts/check_site.py'), str(public)], check=True)
         baseline = manifest(public)
-    expected = set(baseline) | set(BASE) | {f'js/scene/core/{p}' for p in CORE} | {f'js/scene/world/{p}' for p in WORLD}
+    expected = set(baseline) | set(BASE) | {f'js/scene/core/{p}' for p in CORE} | {f'js/scene/world/{p}' for p in WORLD} | {f'js/scene/mechanics/{p}' for p in MECHANICS}
     actual = manifest(root)
     assert set(actual) == expected, (sorted(expected - set(actual)), sorted(set(actual) - expected))
     assert all(actual[k] == v for k, v in baseline.items()), 'Production files differ'

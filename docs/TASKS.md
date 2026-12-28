@@ -9,3 +9,9 @@
 - 004: geometric datum, отдельный D-cover, 8 captive screw attachment points, 7 I/O сопряжений, оригинальная внутренняя архитектура в 13 sibling parts, y-boundary и broad-phase AABB major components, независимые SO-DIMM pivots/M.2 screw. Чёрная герметичная 3-cell battery/BMS, RAM, M.2, WiFi, speakers, cables. Case visibility/isolates/X-ray/attachments и новые macro poses.
 - 005: два цвета Graphite/Deep Blue PCB, traces/lands/6 mounts/SMD/solder/VRM/silkscreen. Circuit Flow exact eight selected traces as shared data, brightness/speed/density/tint/individual effects. Human visual review.
 - 006: centrifugal fan 24 bent blades, separate rotor around Y, copper flattened tubes, thermal plate, 42 fins, actual exhaust alignment, power cable, speed ramps, illustrative thermal/airflow. New Titanium Midnight variant, mode URLs and clean, no heavy import with assembled. QA both engines nine widths, actual GPU/rAF/CPU profiles closed/open/macro/fan/flow/thermal/xray, dispose and context restore. Full/lite artifacts, 8 silent videos, TTL LAN. Stop after 006, no 007, no remote writes.
+
+### REPAIR-3D-007–008 — dev acceptance
+- [x] Absolute assembly controller, captive screw sequence, D-cover, battery/connector, RAM/SSD/Wi-Fi, joined cooling/heatpipe, fan, motherboard/ports.
+- [x] Three presets × portrait/landscape, two camera styles, native scroll lengths, reversible Scene Lab controls, Component Explorer.
+- [x] Test 100 cycles, 1000 random progress states, twenty visual cycles, actual context restore and legacy regression.
+- [ ] Owner visual acceptance on physical iPhone (not claimed complete); choose composition and camera. 009 after explicit owner direction only.

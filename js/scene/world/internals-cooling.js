@@ -1,5 +1,5 @@
 import {block,batch,cable,disc,label,labelMap} from './internals-shapes.js';
-export function createCooling(T,parts,m,anchors){
+export function createCooling(T,parts,m,anchors,service){
  const fan=parts.fan,heat=parts.heatpipe,cooling=parts.cooling,fx=-.865,fz=-.55;fan.position.set(fx,.095,fz);anchors.fan=[fx,.053,fz];anchors.cooling=[-.54,.062,-.72];anchors.heatpipe=[-.34,.063,-.74];
  // Original centrifugal blower: die-cast rear shell, circular inlet, tangential exhaust.
  disc(T,fan,m.dark,0,.019,0,.344,.028);
@@ -28,11 +28,13 @@ export function createCooling(T,parts,m,anchors){
    attr.needsUpdate=true;pipe.geometry.computeVertexNormals();
  }
  // Fan power harness terminates at the motherboard edge, not at a fictitious floating port.
- block(T,cooling,m.dark,-.432,.112,-.304,.086,.018,.062,.007);
- for(const [i,mat] of [m.dark,m.red,m.silverWire].entries())cable(T,cooling,[[-.55,.093,-.47+i*.011],[-.508,.086,-.43+i*.012],[-.483,.094,-.35+i*.012],[-.432,.108,-.315+i*.011]],mat,.0045);
+ const connector=service(cooling,'coolingConnector');
+ block(T,connector,m.dark,-.432,.112,-.304,.086,.018,.062,.007);
+ for(const [i,mat] of [m.dark,m.red,m.silverWire].entries())cable(T,connector,[[-.55,.093,-.47+i*.011],[-.508,.086,-.43+i*.012],[-.483,.094,-.35+i*.012],[-.432,.108,-.315+i*.011]],mat,.0045);
  const fins=[];for(let i=0;i<42;i++)fins.push([-1.043+i*.011,.098,-1.003,1,1,1]);batch(T,cooling,new T.BoxGeometry(.0045,.067,.095),m.fins,fins,'radiator fins towards rear vent');
  block(T,heat,m.copperDark,-.83,.061,-.989,.44,.006,.033,.004);
- batch(T,heat,new T.CylinderGeometry(.025,.025,.009,14),m.steel,[[-.44,.061,-.74],[-.018,.061,-.74],[-.44,.061,-.40],[-.018,.061,-.40]],'spring mounting screws');
- batch(T,heat,new T.BoxGeometry(.028,.003,.006),m.dark,[[-.44,.058,-.74],[-.018,.058,-.74],[-.44,.058,-.40],[-.018,.058,-.40]],'spring screwdriver slots');
+ const screws=service(heat,'coolingScrews');
+ batch(T,screws,new T.CylinderGeometry(.025,.025,.009,14),m.steel,[[-.44,.061,-.74],[-.018,.061,-.74],[-.44,.061,-.40],[-.018,.061,-.40]],'spring mounting screws');
+ batch(T,screws,new T.BoxGeometry(.028,.003,.006),m.dark,[[-.44,.058,-.74],[-.018,.058,-.74],[-.44,.058,-.40],[-.018,.058,-.40]],'spring screwdriver slots');
  return {fanRotor:rot,thermalPath:path.map(([x,y,z])=>[x,y-.025,z]),flowPaths:[[[fx,.034,fz+.13],[fx,.055,fz],[fx,.096,fz-.19],[-.78,.108,-.94],[-.78,.108,-1.09]]]};
 }

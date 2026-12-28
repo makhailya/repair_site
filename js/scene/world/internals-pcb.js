@@ -33,10 +33,29 @@ export function boardArtwork(T,id){
   for(let i=0;i<1800;i++){const x=rand()*W,y=rand()*H;c.fillStyle=rand()<.5?'rgba(188,203,185,.07)':'rgba(0,0,0,.12)';c.fillRect(x,y,1+rand()*2,1.3);}
   c.strokeStyle=blue?'#6599a2':'#758c76';c.lineWidth=2.1;
   for(const trace of SELECTED_TRACES){c.beginPath();trace.forEach(([x,z],i)=>i?c.lineTo(X(x),Z(z)):c.moveTo(X(x),Z(z)));c.stroke();for(const [x,z] of [trace[0],trace.at(-1)]){c.beginPath();c.arc(X(x),Z(z),3.7,0,Math.PI*2);c.fillStyle='#a5a58b';c.fill();}}
+  // Local solder-mask value and baked *contact* penumbrae, only for the
+  // permanently soldered hardware. Removable modules never leave ghost AO.
+  const tone=c.createLinearGradient(0,H,W,0);tone.addColorStop(0,'rgba(2,10,19,.17)');tone.addColorStop(.55,'rgba(11,31,42,.02)');tone.addColorStop(1,'rgba(61,98,109,.075)');c.fillStyle=tone;c.fillRect(0,0,W,H);
+  const fixed=[[-.94,.07],[-.68,.06],[.20,-.73],[.20,-.48],[1.25,-.15],[-1.36,-.26],...Array.from({length:7},(_,i)=>[.067,-.827+i*.069])];
+  for(const [x,z] of fixed){const xx=X(x),yy=Z(z);c.save();c.translate(xx+1,yy+1);c.scale(1,.79);const g=c.createRadialGradient(0,0,10,0,0,38);g.addColorStop(0,'rgba(3,10,12,.42)');g.addColorStop(.62,'rgba(5,12,16,.22)');g.addColorStop(1,'rgba(5,12,16,0)');c.fillStyle=g;c.fillRect(-39,-39,78,78);c.restore();}
   // Copper pads, test points and component outlines are deliberately diagrammatic.
   const markers=[[-.42,-.57,'U01'],[.46,-.81,'JMEM'],[.64,.21,'JSSD'],[-.26,.17,'JWLAN'],[-1.49,-.42,'JIO1'],[1.28,-.48,'JIO2'],[-.11,.25,'JBAT'],[.26,-.32,'TP 04'],[1.02,-.75,'TP 08']];
   c.strokeStyle='rgba(218,228,218,.58)';c.fillStyle='#b8c5bd';c.font='500 13px monospace';
   for(const [x,z,label] of markers){const xx=X(x),yy=Z(z);c.strokeRect(xx,yy,40,17);c.save();c.translate(xx+20,yy-5);c.rotate(Math.PI);c.textAlign='center';c.fillText(label,0,0);c.restore();}
   c.font='600 18px monospace';c.save();c.translate(X(.25),Z(.265));c.rotate(Math.PI);c.textAlign='center';c.fillText('TP-14  /  MAINBOARD  REV 01',0,0);c.restore();c.save();c.translate(X(.76),Z(-.85));c.rotate(Math.PI);c.font='12px monospace';c.textAlign='center';c.fillText('MODEL STUDY  •  SERVICE SERIES',0,0);c.restore();c.restore();
  });
+}
+
+// A single, linear-data texture carries mask relief in red and roughness in
+// green. Woven laminate is deliberately lower contrast than plated traces;
+// neither pass changes a mesh, its bounds or the position of a solder joint.
+export function boardFinish(T) {
+ return canvasMap(T,768,384,(c,W,H)=>{
+  const X=x=>(x+1.55)/3.1*W,Z=z=>(.30-z)/1.20*H;
+  c.fillStyle='rgb(120,196,128)';c.fillRect(0,0,W,H);
+  for(let y=0;y<H;y+=4){c.fillStyle=y%8?'rgb(122,194,128)':'rgb(117,199,128)';c.fillRect(0,y,W,1);}
+  for(let x=0;x<W;x+=5){c.fillStyle='rgba(137,201,128,.38)';c.fillRect(x,0,1,H);}
+  c.strokeStyle='rgb(173,146,128)';c.fillStyle='rgb(187,112,128)';c.lineWidth=1.5;
+  for(const path of SELECTED_TRACES){c.beginPath();path.forEach(([x,z],i)=>i?c.lineTo(X(x),Z(z)):c.moveTo(X(x),Z(z)));c.stroke();for(const [x,z] of [path[0],path.at(-1)]){c.beginPath();c.arc(X(x),Z(z),2.1,0,Math.PI*2);c.fill();}}
+ },false);
 }

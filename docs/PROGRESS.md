@@ -10,3 +10,6 @@
 - Изолированная dev сборка 44 files; production unchanged. Preview local/LAN TTL 12h, архивы вне репозитория `~/Develop/archive/agent-runs/repair_site/2026-12-28-repair-3d-004-006/`. 22 финальных PNG, восемь роликов H.264 без звука, обе PCB, все ракурсы, raw metrics, full/lite ZIP. Никаких push/PR/merge/deployment.
 
 После визуальной приёмки можно начать REPAIR-3D-007: reversible absolute normalized 0..1, винты D01..08 отдельно, снятие D-cover, независимые pivots RAM A/B, M.2 screw, SSD/WiFi/cooling/battery; последовательность с физическими направлениями, no accumulated drift. Не начинать сейчас.
+
+## 007–008 (28.12.2026)
+По новому ТЗ владелец явно разрешил продолжение 007–008; отдельная ветка `feature/tech-precision-3d`. Реализованы абсолютная механика, крышка/винты, коннекторы, узлы, три независимые финальные раскладки, Camera Director, интерактивный выбор, Scroll Lab. Продакшн не затронут; 009 не начат. Подробный финальный отчёт и артефакты: `~/Develop/archive/agent-runs/repair_site/2026-12-28-repair-3d-007-008/`.

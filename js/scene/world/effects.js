@@ -30,5 +30,5 @@ export function createEffects(T,model){
     if(air.visible){for(let i=0;i<air.count;i++){const f=(phase*(.2+.65*speed)+i/air.count)%1;const spread=(i%4-1.5)*.045;obj.position.copy(airPath.getPointAt(f));obj.position.x+=spread;obj.position.y-=.022;obj.rotation.set(0,0,0);obj.scale.set(.55,.35,1.7+.8*speed);obj.updateMatrix();air.setMatrixAt(i,obj.matrix);}air.instanceMatrix.needsUpdate=true;}
   }
   function getState(){return {fanSpeed:speed,fanAngle,phase,visible:enabled,flow:lines.visible||dots.visible||zones.visible||leds.visible,thermal:heatTube.visible,airflow:air.visible,paths:paths.length,flowDensity:settings?.flowDensity};}
-  return {group,apply,step,getState,dispose(){disposeTree(group);}};
+  return {group,apply,step,getState,stopFan(){speed=fanAngle=0;if(model.fanRotor)model.fanRotor.rotation.y=0;},dispose(){disposeTree(group);}};
 }
